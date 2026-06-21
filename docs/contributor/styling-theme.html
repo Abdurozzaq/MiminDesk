@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styling & Theme — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Styling & Theme Customization</h1>
+
+      <h2>CSS Architecture</h2>
+      <pre><code>src/public/input.css          → Tailwind source + @layer components
+tailwind.config.js            → darkMode: 'class', content paths, fonts
+src/public/dist/style.css     → Compiled output (committed/served)
+src/public/css/auth.css       → Extra styles for login/register</code></pre>
+
+      <h2>Compile CSS</h2>
+      <pre><code># Development (watch mode)
+npm run tailwind
+
+# Production (minified)
+npx tailwindcss -i ./src/public/input.css -o ./src/public/dist/style.css --minify</code></pre>
+
+      <h2>Custom Component Classes (input.css)</h2>
+      <table>
+        <tr><th>Class</th><th>Usage</th></tr>
+        <tr><td><code>.glass-card</code></td><td>Card with glass/blur effect</td></tr>
+        <tr><td><code>.neumorph-btn</code></td><td>Primary orange button</td></tr>
+        <tr><td><code>.neumorph-btn-cyan</code></td><td>Secondary cyan button</td></tr>
+        <tr><td><code>.retro-input</code></td><td>Styled form input</td></tr>
+        <tr><td><code>.retro-label</code></td><td>Form label styling</td></tr>
+        <tr><td><code>.app-sidebar</code></td><td>Sidebar container</td></tr>
+      </table>
+
+      <h2>Color Scheme</h2>
+      <ul>
+        <li><strong>Primary accent:</strong> Tailwind <code>orange-600</code> (buttons, active nav, links)</li>
+        <li><strong>Secondary:</strong> <code>cyan-500</code> (secondary actions)</li>
+        <li><strong>Background light:</strong> <code>slate-50</code></li>
+        <li><strong>Background dark:</strong> <code>slate-950</code></li>
+        <li><strong>Dark mode:</strong> class-based (<code>dark:</code> prefix)</li>
+      </ul>
+
+      <h2>Fonts</h2>
+      <pre><code>// tailwind.config.js
+fontFamily: {
+  sans: ['Inter', 'sans-serif'],
+  mono: ['Share Tech Mono', 'monospace'],
+}</code></pre>
+      <p>Loaded via Google Fonts in <code>input.css</code>.</p>
+
+      <h2>Customize Primary Color</h2>
+      <p>Replace <code>orange-600</code> dengan warna brand Anda di:</p>
+      <ul>
+        <li><code>input.css</code> — component classes</li>
+        <li>EJS templates — Tailwind utility classes</li>
+        <li>Page JS — dynamic class assignments</li>
+      </ul>
+      <p>Atau extend Tailwind theme:</p>
+      <pre><code>// tailwind.config.js
+theme: {
+  extend: {
+    colors: {
+      brand: { 500: '#e65100', 600: '#bf360c' }
+    }
+  }
+}</code></pre>
+
+      <h2>Dark/Light Toggle (theme.js)</h2>
+      <pre><code>MiminTheme.toggle = function() {
+  const html = document.documentElement;
+  const isDark = html.classList.toggle('dark');
+  localStorage.theme = isDark ? 'dark' : 'light';
+};</code></pre>
+
+      <h2>Company Branding</h2>
+      <ul>
+        <li>Company name: <code>SystemConfig.company_name</code> → loaded via <code>/api/wizard/config</code></li>
+        <li>Displayed in: sidebar partial, workspace/admin topbar</li>
+        <li>Update via Admin → System Config or wizard seed</li>
+      </ul>
+
+      <div class="vp-footer"><a href="frontend-patterns.html">← Frontend</a> · <a href="database-models.html">Models →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

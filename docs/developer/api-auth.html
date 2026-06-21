@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth & Users API — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Auth & Users API</h1>
+
+      <h2>/api/wizard</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Auth</th><th>Body/Params</th></tr>
+        <tr><td>GET</td><td>/status</td><td>—</td><td>Returns isConnected, isInitialized, isSettingUp</td></tr>
+        <tr><td>GET</td><td>/config</td><td>—</td><td>company_name, case_types, max_file_size_mb</td></tr>
+        <tr><td>POST</td><td>/check-database</td><td>—</td><td>{ host, port, database, username, password }</td></tr>
+        <tr><td>POST</td><td>/setup</td><td>—</td><td>Full wizard payload (db, company, categories, admin, demoUsers)</td></tr>
+        <tr><td>PUT</td><td>/config</td><td>manage_company</td><td>{ companyName, maxFileSizeMb }</td></tr>
+      </table>
+
+      <h2>/api/auth</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Permission</th><th>Description</th></tr>
+        <tr><td>POST</td><td>/register</td><td>—</td><td>{ name, email, password } → Customer role</td></tr>
+        <tr><td>POST</td><td>/login</td><td>—</td><td>{ email, password } → sets cookie</td></tr>
+        <tr><td>POST</td><td>/logout</td><td>—</td><td>Clears cookie</td></tr>
+        <tr><td>GET</td><td>/me</td><td>auth</td><td>Current user + role + permissions</td></tr>
+        <tr><td>POST</td><td>/me/avatar</td><td>auth</td><td>multipart form, max 2MB</td></tr>
+        <tr><td>GET</td><td>/admin/users</td><td>manage_company</td><td>?page, ?search, ?sortBy, ?sortOrder</td></tr>
+        <tr><td>POST</td><td>/admin/create-user</td><td>manage_company</td><td>{ name, email, password, roleId, departmentId }</td></tr>
+        <tr><td>PUT</td><td>/admin/users/:id</td><td>manage_company</td><td>Update user fields</td></tr>
+        <tr><td>DELETE</td><td>/admin/users/:id</td><td>manage_company</td><td>Soft delete</td></tr>
+        <tr><td>GET</td><td>/departments</td><td>auth</td><td>List all or paginated ?page=</td></tr>
+        <tr><td>POST</td><td>/departments</td><td>manage_company</td><td>{ name }</td></tr>
+        <tr><td>PUT</td><td>/departments/:id</td><td>manage_company</td><td>{ name }</td></tr>
+        <tr><td>DELETE</td><td>/departments/:id</td><td>manage_company</td><td>Soft delete</td></tr>
+        <tr><td>GET</td><td>/roles</td><td>auth</td><td>List all roles with permissions</td></tr>
+        <tr><td>POST</td><td>/roles</td><td>manage_roles</td><td>{ name } → empty permissions</td></tr>
+        <tr><td>PUT</td><td>/roles/:id</td><td>manage_roles</td><td>{ permissions: [...] }</td></tr>
+      </table>
+
+      <h2>/api/products (Issue Categories)</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Permission</th><th>Description</th></tr>
+        <tr><td>GET</td><td>/</td><td>auth</td><td>List all categories</td></tr>
+        <tr><td>POST</td><td>/</td><td>manage_company</td><td>{ name }</td></tr>
+      </table>
+
+      <div class="vp-tip">
+        <div class="vp-tip-title">Naming quirk</div>
+        API path <code>/api/products</code> maps to <code>IssueCategory</code> model — ticket categories, bukan e-commerce products.
+      </div>
+
+      <div class="vp-footer"><a href="api-overview.html">← API Overview</a> · <a href="api-tickets.html">Tickets API →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

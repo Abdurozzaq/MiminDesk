@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Troubleshooting</h1>
+      <p>Solusi masalah umum saat menggunakan MiminDesk.</p>
+
+      <h2>Setup Wizard Gagal</h2>
+      <table>
+        <tr><th>Gejala</th><th>Penyebab</th><th>Solusi</th></tr>
+        <tr>
+          <td>"Database already has data"</td>
+          <td>DB tidak kosong</td>
+          <td>Buat database PostgreSQL baru, atau drop semua tabel di DB existing</td>
+        </tr>
+        <tr>
+          <td>Connection refused</td>
+          <td>PostgreSQL tidak jalan / host salah</td>
+          <td>Pastikan PostgreSQL service running, cek host/port di wizard</td>
+        </tr>
+        <tr>
+          <td>Authentication failed</td>
+          <td>User/password salah</td>
+          <td>Verifikasi kredensial PostgreSQL</td>
+        </tr>
+      </table>
+
+      <h2>Tidak Bisa Login</h2>
+      <ul>
+        <li>Pastikan wizard sudah selesai (<code>is_initialized = true</code>)</li>
+        <li>Cek email/password benar (case-sensitive password)</li>
+        <li>Clear cookie browser dan coba lagi</li>
+        <li>User soft-deleted tidak bisa login</li>
+      </ul>
+
+      <h2>Redirect Loop ke /wizard</h2>
+      <p>Terjadi jika database belum initialized. Selesaikan wizard atau periksa koneksi DB di <code>.env</code>.</p>
+
+      <h2>Admin Console Tidak Muncul</h2>
+      <p>User harus punya permission <code>manage_company</code>. Cek role di Admin → RBAC atau minta Super Admin update role Anda.</p>
+
+      <h2>Upload File Gagal</h2>
+      <ul>
+        <li>Cek ukuran file vs limit di Admin → Config (max_file_size_mb)</li>
+        <li>Pastikan tipe file didukung: images, PDF, Office docs</li>
+        <li>Pastikan folder <code>src/public/uploads/</code> writable</li>
+      </ul>
+
+      <h2>Backup Gagal</h2>
+      <ul>
+        <li>Install pg_dump dulu (Admin → Backup → Install)</li>
+        <li>Versi pg_dump harus match versi PostgreSQL server</li>
+        <li>Cek log di Admin → Logs → category backup/error</li>
+        <li>Untuk SFTP/FTP: test connection dulu</li>
+      </ul>
+
+      <h2>CSS/Tampilan Rusak</h2>
+      <p>Jalankan ulang compile Tailwind:</p>
+      <pre><code>npx tailwindcss -i ./src/public/input.css -o ./src/public/dist/style.css --minify</code></pre>
+      <p>Atau jalankan <code>npm run install:app</code>.</p>
+
+      <h2>Port Sudah Dipakai</h2>
+      <p>Ubah <code>PORT</code> di file <code>.env</code> ke port lain (contoh 3001).</p>
+
+      <h2>Butuh Bantuan Lebih Lanjut?</h2>
+      <ul>
+        <li>Cek <strong>Admin → Logs → Error</strong> untuk detail error</li>
+        <li>Lihat terminal/console tempat server dijalankan</li>
+        <li>Developer: baca <a href="../developer/index.html">Panduan Developer</a></li>
+        <li>Kontributor: buka issue di GitHub repository</li>
+      </ul>
+
+      <div class="vp-footer"><a href="admin-logs.html">← System Logs</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

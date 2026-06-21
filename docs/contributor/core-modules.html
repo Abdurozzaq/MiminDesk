@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core & Middleware — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Core & Middleware</h1>
+
+      <h2>authMiddleware.js</h2>
+      <pre><code>// Reads JWT from req.cookies.token
+// Verifies with process.env.JWT_SECRET
+// Loads User + Role + Department → req.user
+// API: 401 JSON | Pages: redirect /login
+
+const checkPermission = (perm) => (req, res, next) => {
+  if (!req.user.Role.permissions.includes(perm)) {
+    return res.status(403).json({ error: 'Forbidden...' });
+  }
+  next();
+};</code></pre>
+
+      <h2>wizardMiddleware.js</h2>
+      <pre><code>// If !dbState.isInitialized:
+//   Allow: /wizard, /api/wizard/*, static assets (/js, /css, /dist, /uploads)
+//   Redirect all other routes → /wizard</code></pre>
+
+      <h2>pageRenderer.js</h2>
+      <pre><code>function renderPage(res, pageName, options = {}) {
+  res.render(`pages/${pageName}`, {
+    layout: options.layout || false,
+    title: options.title,
+    bodyClass: options.bodyClass,
+    pageScripts: options.pageScripts || [],
+    extraCss: options.extraCss || [],
+    headScripts: options.headScripts || [],
+    activeTab: options.activeTab,       // admin nav
+    activeNav: options.activeNav,       // workspace nav
+    workspaceMode: options.workspaceMode, // 'tabs' | 'links'
+    topbarLabel: options.topbarLabel,
+    topbarPartial: options.topbarPartial,
+    mainClass: options.mainClass,
+    showNotifications: options.showNotifications,
+  });
+}</code></pre>
+
+      <h2>fileValidator.js</h2>
+      <p>Startup integrity check — crashes server if core files missing:</p>
+      <pre><code>validateCoreModules([
+  'src/config/database.js',
+  'src/modules/products/productService.js'
+]);</code></pre>
+      <p>Anti-tamper mechanism for licensed/custom builds. Add new protected files here if needed.</p>
+
+      <h2>database.js — dbState Singleton</h2>
+      <pre><code>const dbState = {
+  sequelize: null,
+  isConnected: false,
+  isInitialized: false,
+  models: {},
+  reconnect: async function(config) {
+    // Close old → create new Sequelize instance
+    // defineModels() → sync({ alter: true })
+    // Check SystemConfig is_initialized flag
+    // syncReportPermissions() if initialized
+  }
+};</code></pre>
+
+      <h2>systemLogService.js</h2>
+      <pre><code>systemLogService.logRuntime(message, meta)
+systemLogService.logBackup(message, meta)
+systemLogService.logTools(message, meta)
+systemLogService.logError(message, meta)
+// Writes to logs/*.jsonl, auto-trim to 2000 lines</code></pre>
+
+      <div class="vp-footer"><a href="project-structure.html">← Struktur</a> · <a href="creating-module.html">Membuat Modul →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

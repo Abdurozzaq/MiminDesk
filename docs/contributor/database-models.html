@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Database — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Model Database (Sequelize)</h1>
+      <p>All models defined in <code>src/config/database.js</code> inside <code>defineModels(sequelize, models)</code>.</p>
+
+      <h2>Adding a New Model</h2>
+      <pre><code>// Inside defineModels()
+models.YourModel = sequelize.define('YourModel', {
+  id: {
+    type: DataTypes.UUID,
+    defaultValue: DataTypes.UUIDV4,
+    primaryKey: true
+  },
+  name: { type: DataTypes.STRING, allowNull: false },
+  description: { type: DataTypes.TEXT },
+  ownerId: { type: DataTypes.UUID, allowNull: false }
+}, {
+  paranoid: true  // soft delete with deletedAt
+});
+
+// Associations
+models.YourModel.belongsTo(models.User, { foreignKey: 'ownerId', as: 'Owner' });
+models.User.hasMany(models.YourModel, { foreignKey: 'ownerId' });</code></pre>
+
+      <h2>Sync Behavior</h2>
+      <ul>
+        <li><strong>Normal boot:</strong> <code>sync({ alter: true })</code> — adds/alters columns</li>
+        <li><strong>Wizard setup:</strong> <code>sync({ force: true })</code> — drops & recreates</li>
+        <li>No migration files — schema changes via alter sync</li>
+      </ul>
+
+      <h2>Query Patterns</h2>
+      <pre><code>const { dbState, Op } = require('../../config/database');
+const { Ticket, User, Department } = dbState.models;
+
+// Find with includes
+const ticket = await Ticket.findByPk(id, {
+  include: [
+    { model: User, as: 'Reporter', attributes: ['id', 'name', 'email'] },
+    { model: Department, as: 'AssignedDepartment' },
+    { model: dbState.models.Message, include: [{ model: User, as: 'Sender' }] }
+  ]
+});
+
+// Filter with Op
+const tickets = await Ticket.findAll({
+  where: {
+    status: { [Op.in]: ['open', 'in_progress'] },
+    createdAt: { [Op.between]: [startDate, endDate] }
+  },
+  order: [['createdAt', 'DESC']],
+  limit: 20,
+  offset: (page - 1) * 20
+});</code></pre>
+
+      <h2>SystemConfig Pattern</h2>
+      <pre><code>// Read config
+const config = await SystemConfig.findOne({ where: { key: 'company_name' } });
+const name = config?.value || 'MiminDesk';
+
+// Write config
+await SystemConfig.upsert({ key: 'company_name', value: 'New Name' });</code></pre>
+
+      <h2>Paranoid (Soft Delete)</h2>
+      <p>Models with <code>paranoid: true</code>: Department, User. Use <code>destroy()</code> for soft delete, <code>restore()</code> to undo.</p>
+
+      <h2>Ticket ID Custom Generation</h2>
+      <p>Tickets use STRING primary key (not UUID). Generated in ticketsController via PostgreSQL sequence per day:</p>
+      <pre><code>// Format: TKT-YYYYMMDD-####
+const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+const seq = await sequelize.query(`SELECT nextval('ticket_id_seq_${today}')`, ...);
+const ticketId = `TKT-${today}-${String(seq).padStart(4, '0')}`;</code></pre>
+
+      <div class="vp-footer"><a href="styling-theme.html">← Styling</a> · <a href="auth-rbac-code.html">Auth/RBAC →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

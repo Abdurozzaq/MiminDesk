@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsitektur Aplikasi — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Arsitektur Aplikasi</h1>
+
+      <h2>Request Flow</h2>
+      <pre><code>HTTP Request
+  → express.static (src/public) — JS, CSS, uploads
+  → wizardMiddleware — gate if !isInitialized
+  → /api/* routes — JSON API with authMiddleware
+  → /* page routes — EJS render via renderPage()
+  → Response (HTML or JSON)</code></pre>
+
+      <h2>Layer Architecture</h2>
+      <table>
+        <tr><th>Layer</th><th>Location</th><th>Responsibility</th></tr>
+        <tr><td>Server Bootstrap</td><td>src/server.js</td><td>Route registration, middleware chain</td></tr>
+        <tr><td>Core</td><td>src/core/</td><td>Auth, wizard gate, page renderer, file validator</td></tr>
+        <tr><td>Modules</td><td>src/modules/</td><td>Feature domains (routes + controllers + services)</td></tr>
+        <tr><td>Config</td><td>src/config/</td><td>Database models, dbState singleton</td></tr>
+        <tr><td>Views</td><td>src/views/</td><td>EJS templates (layouts, pages, partials)</td></tr>
+        <tr><td>Public</td><td>src/public/</td><td>Static assets, page JS, compiled CSS</td></tr>
+        <tr><td>CLI</td><td>src/cli/</td><td>Command-line tools (seeder)</td></tr>
+      </table>
+
+      <h2>Layout System (EJS)</h2>
+      <table>
+        <tr><th>Layout</th><th>Used By</th><th>Features</th></tr>
+        <tr><td>layouts/minimal.ejs</td><td>wizard, login, register</td><td>Centered card, no sidebar</td></tr>
+        <tr><td>layouts/workspace.ejs</td><td>tickets, profile, reports, ticket-detail</td><td>Sidebar + topbar, workspaceMode tabs/links</td></tr>
+        <tr><td>layouts/admin.ejs</td><td>admin/* pages</td><td>Admin nav tabs + topbar</td></tr>
+      </table>
+
+      <h2>Frontend Boot Pattern</h2>
+      <pre><code>// Workspace pages (tickets.js, profile.js, ...)
+document.addEventListener('DOMContentLoaded', async () => {
+  await MiminShell.fetchMe();      // auth check → redirect /login
+  MiminShell.loadCompanyName();    // sidebar branding
+  // page-specific init...
+});
+
+// Admin pages (admin-users.js, ...)
+document.addEventListener('DOMContentLoaded', async () => {
+  await MiminAdmin.boot();         // requires manage_company
+  // page-specific init...
+});</code></pre>
+
+      <h2>Module Domains</h2>
+      <ul>
+        <li><strong>wizard</strong> — first-run setup, database inspect, seed</li>
+        <li><strong>auth</strong> — login, register, users, departments, roles</li>
+        <li><strong>tickets</strong> — full ticket lifecycle, reports, notifications</li>
+        <li><strong>canned</strong> — canned response templates</li>
+        <li><strong>products</strong> — issue category CRUD (alias)</li>
+        <li><strong>backup</strong> — pg_dump, schedule, SFTP/FTP, job progress</li>
+        <li><strong>adminLogs</strong> — JSONL logging, cache cleanup</li>
+      </ul>
+
+      <div class="vp-footer"><a href="index.html">← Pengenalan</a> · <a href="project-structure.html">Struktur Proyek →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

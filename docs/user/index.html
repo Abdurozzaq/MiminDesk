@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengenalan — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav">
+    <div class="vp-nav-inner">
+      <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+      <button class="vp-nav-toggle" id="vp-sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <div class="vp-nav-links">
+        <a class="vp-nav-link active" href="index.html">Pengguna</a>
+        <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+        <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+      </div>
+    </div>
+  </nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Panduan Pengguna MiminDesk</h1>
+      <p>Dokumentasi ini ditujukan untuk <strong>administrator, agent, staff, dan customer</strong> yang menggunakan MiminDesk sehari-hari tanpa perlu menulis kode.</p>
+
+      <div class="vp-tip">
+        <div class="vp-tip-title">Siapa saja yang cocok membaca panduan ini?</div>
+        <ul style="margin:0;padding-left:20px;">
+          <li><strong>Super Admin / Head of Dept</strong> — kelola pengguna, departemen, backup, konfigurasi</li>
+          <li><strong>Agent / Staff</strong> — tangani tiket, balas, delegasi, ubah status</li>
+          <li><strong>Customer</strong> — buat tiket, pantau progress, balas pesan</li>
+        </ul>
+      </div>
+
+      <h2>Alur Penggunaan</h2>
+      <ol class="vp-steps">
+        <li><strong>Instalasi</strong> — pasang Node.js, PostgreSQL, jalankan installer (<a href="installation.html">lihat panduan</a>)</li>
+        <li><strong>Setup Wizard</strong> — konfigurasi database, perusahaan, kategori tiket, akun admin pertama (<a href="wizard-setup.html">lihat panduan</a>)</li>
+        <li><strong>Login</strong> — masuk dengan akun admin atau demo (<a href="login-register.html">lihat panduan</a>)</li>
+        <li><strong>Kelola Tiket</strong> — buat, balas, delegasi tiket di workspace (<a href="tickets.html">lihat panduan</a>)</li>
+        <li><strong>Admin Console</strong> — kelola users, RBAC, backup (<a href="admin-overview.html">lihat panduan</a>)</li>
+      </ol>
+
+      <h2>Role Default & Hak Akses</h2>
+      <table>
+        <tr><th>Role</th><th>Kemampuan Utama</th></tr>
+        <tr><td><span class="vp-badge">Super Admin</span></td><td>Akses penuh: admin console, RBAC, backup, logs, semua tiket</td></tr>
+        <tr><td><span class="vp-badge">Head of Dept</span></td><td>Delegasi tiket, canned responses, laporan, semua tiket</td></tr>
+        <tr><td><span class="vp-badge">Agent</span></td><td>Lihat, balas, delegasi tiket</td></tr>
+        <tr><td><span class="vp-badge">Staff</span></td><td>Lihat dan balas tiket</td></tr>
+        <tr><td><span class="vp-badge">Customer</span></td><td>Buat tiket sendiri, lihat & balas tiket miliknya</td></tr>
+      </table>
+
+      <h2>Halaman Aplikasi</h2>
+      <table>
+        <tr><th>URL</th><th>Fungsi</th></tr>
+        <tr><td><code>/wizard</code></td><td>Setup pertama kali (hanya saat DB belum diinisialisasi)</td></tr>
+        <tr><td><code>/login</code></td><td>Halaman masuk</td></tr>
+        <tr><td><code>/register</code></td><td>Registrasi customer baru</td></tr>
+        <tr><td><code>/tickets</code></td><td>Dashboard & daftar tiket</td></tr>
+        <tr><td><code>/tickets/:id</code></td><td>Detail tiket, balasan, audit</td></tr>
+        <tr><td><code>/reports</code></td><td>Laporan tiket (butuh permission)</td></tr>
+        <tr><td><code>/profile</code></td><td>Profil & avatar</td></tr>
+        <tr><td><code>/admin/*</code></td><td>Admin console (users, RBAC, backup, dll.)</td></tr>
+      </table>
+
+      <h2>Fitur Kecil yang Perlu Diketahui</h2>
+      <ul>
+        <li><strong>Dark/Light mode</strong> — toggle di pojok kanan atas topbar, tersimpan di browser</li>
+        <li><strong>Notifikasi</strong> — icon lonceng di workspace menampilkan notifikasi tiket baru/delegasi</li>
+        <li><strong>Canned Response</strong> — template balasan siap pakai untuk agent</li>
+        <li><strong>Flag tiket</strong> — tandai tiket penting (butuh permission delegate)</li>
+        <li><strong>Audit trail</strong> — riwayat perubahan status, delegasi, flag di detail tiket</li>
+        <li><strong>Auto-routing</strong> — tiket baru otomatis diassign ke departemen sesuai kategori</li>
+      </ul>
+
+      <div class="vp-footer">Lanjut ke <a href="installation.html">Instalasi →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

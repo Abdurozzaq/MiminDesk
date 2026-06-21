@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Tiket — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Manajemen Tiket</h1>
+      <p>Workspace tiket (<code>/tickets</code>) adalah pusat operasional MiminDesk. Halaman ini menggunakan layout tab: Dashboard, Daftar Tiket, dan Buat Tiket.</p>
+
+      <h2>Dashboard Metrics</h2>
+      <p>Menampilkan ringkasan jumlah tiket per status:</p>
+      <table>
+        <tr><th>Status</th><th>Arti</th></tr>
+        <tr><td><code>open</code></td><td>Tiket baru / belum ditangani</td></tr>
+        <tr><td><code>in_progress</code></td><td>Sedang dikerjakan agent</td></tr>
+        <tr><td><code>resolved</code></td><td>Masalah sudah diselesaikan</td></tr>
+        <tr><td><code>closed</code></td><td>Tiket ditutup</td></tr>
+      </table>
+
+      <h2>Daftar Tiket</h2>
+      <h3>Filter & Sort</h3>
+      <ul>
+        <li><strong>Status</strong> — open, in_progress, resolved, closed</li>
+        <li><strong>Search</strong> — cari berdasarkan subject atau ID tiket</li>
+        <li><strong>Category</strong> — filter kategori issue</li>
+        <li><strong>Department</strong> — filter departemen assigned</li>
+        <li><strong>Flagged</strong> — hanya tiket yang di-flag</li>
+        <li><strong>Date range</strong> — filter tanggal dibuat</li>
+        <li><strong>Sort</strong> — urutkan by field (created, priority, dll.)</li>
+      </ul>
+
+      <h3>Format ID Tiket</h3>
+      <p>Setiap tiket punya ID unik format: <code>TKT-YYYYMMDD-####</code></p>
+      <p>Contoh: <code>TKT-20250621-0001</code></p>
+
+      <h2>Membuat Tiket Baru</h2>
+      <table>
+        <tr><th>Field</th><th>Wajib</th><th>Keterangan</th></tr>
+        <tr><td>Subject</td><td>✓</td><td>Judul singkat masalah</td></tr>
+        <tr><td>Description</td><td>✓</td><td>Detail permasalahan</td></tr>
+        <tr><td>Category</td><td>✓</td><td>Kategori issue (General Support, IT, dll.)</td></tr>
+        <tr><td>Priority</td><td></td><td>Skala 1–5 (default 3). 1 = rendah, 5 = kritis</td></tr>
+        <tr><td>Attachments</td><td></td><td>Maks. 10 file. Tipe: gambar, PDF, Office docs</td></tr>
+      </table>
+
+      <div class="vp-tip">
+        <div class="vp-tip-title">Auto-routing</div>
+        Tiket baru otomatis diassign ke departemen yang namanya cocok dengan kategori. Fallback: Customer Service → departemen pertama.
+      </div>
+
+      <h2>Detail Tiket (<code>/tickets/:id</code>)</h2>
+
+      <h3>Balas Tiket (Reply)</h3>
+      <ul>
+        <li>Tulis pesan balasan di textarea</li>
+        <li>Opsional: lampirkan 1 file</li>
+        <li>Opsional: quote balasan sebelumnya (threading via <code>parentMessageId</code>)</li>
+        <li>Tiket <code>closed</code> otomatis dibuka kembali saat ada balasan baru</li>
+        <li>Notifikasi dikirim ke reporter atau agent assigned</li>
+      </ul>
+
+      <h3>Delegasi / Assign</h3>
+      <p>Butuh permission <code>delegate_tickets</code>:</p>
+      <ul>
+        <li>Pilih departemen tujuan</li>
+        <li>Opsional: assign ke agent spesifik</li>
+        <li>Tercatat di audit trail sebagai <code>DELEGATED</code></li>
+      </ul>
+
+      <h3>Ubah Status</h3>
+      <p>Butuh permission <code>reply_tickets</code>:</p>
+      <ul>
+        <li>open → in_progress → resolved → closed</li>
+        <li>Reporter dinotifikasi saat status berubah</li>
+      </ul>
+
+      <h3>Flag Tiket</h3>
+      <p>Butuh permission <code>delegate_tickets</code>. Toggle flag untuk menandai tiket penting/urgent di daftar.</p>
+
+      <h3>Audit Trail</h3>
+      <p>Riwayat aksi tercatat:</p>
+      <ul>
+        <li><code>TICKET_CREATED</code></li>
+        <li><code>STATUS_CHANGED</code></li>
+        <li><code>DELEGATED</code></li>
+        <li><code>TICKET_FLAGGED</code></li>
+      </ul>
+
+      <h3>Canned Response</h3>
+      <p>Agent dengan akses canned response bisa insert template HTML siap pakai saat membalas tiket. Template dikelola di Admin → Canned Reply.</p>
+
+      <h2>Priority Levels</h2>
+      <table>
+        <tr><th>Level</th><th>Label</th></tr>
+        <tr><td>1</td><td>Very Low</td></tr>
+        <tr><td>2</td><td>Low</td></tr>
+        <tr><td>3</td><td>Normal (default)</td></tr>
+        <tr><td>4</td><td>High</td></tr>
+        <tr><td>5</td><td>Critical</td></tr>
+      </table>
+
+      <h2>Batas Upload Lampiran</h2>
+      <p>Ukuran maksimum per file mengikuti konfigurasi Admin → System Config (<code>max_file_size_mb</code>, range 1–50 MB).</p>
+
+      <div class="vp-footer"><a href="login-register.html">← Login</a> · <a href="notifications.html">Notifikasi →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

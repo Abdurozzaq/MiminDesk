@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database & Schema — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Database & Schema</h1>
+      <p>Semua model didefinisikan di <code>src/config/database.js</code> menggunakan Sequelize ORM.</p>
+
+      <h2>Sync Strategy</h2>
+      <table>
+        <tr><th>Event</th><th>Sync Mode</th><th>Efek</th></tr>
+        <tr><td>Normal reconnect</td><td><code>{ alter: true }</code></td><td>Alter tables to match models</td></tr>
+        <tr><td>Wizard setup</td><td><code>{ force: true }</code></td><td>DROP & recreate all tables</td></tr>
+      </table>
+
+      <h2>Models</h2>
+      <table>
+        <tr><th>Model</th><th>PK Type</th><th>Key Fields</th></tr>
+        <tr><td>SystemConfig</td><td>STRING key</td><td>value (TEXT) — key-value store</td></tr>
+        <tr><td>Department</td><td>UUID</td><td>name (unique), paranoid</td></tr>
+        <tr><td>Role</td><td>UUID</td><td>name, permissions (JSON array)</td></tr>
+        <tr><td>User</td><td>UUID</td><td>name, email, password, avatar_path, roleId, departmentId, paranoid</td></tr>
+        <tr><td>IssueCategory</td><td>UUID</td><td>name (unique) — "products" in API</td></tr>
+        <tr><td>Ticket</td><td>STRING</td><td>subject, description, priority 1-5, status ENUM, is_flagged, reporterId, assignedDepartmentId, assignedUserId, categoryId</td></tr>
+        <tr><td>Message</td><td>UUID</td><td>message_text, parent_message_id, attachment_path/name, quoted_text, senderId, ticketId</td></tr>
+        <tr><td>CannedResponse</td><td>UUID</td><td>title (unique), content (HTML)</td></tr>
+        <tr><td>AuditLog</td><td>UUID</td><td>action, details, ticketId, performedById</td></tr>
+        <tr><td>Notification</td><td>UUID</td><td>title, message, is_read, userId</td></tr>
+        <tr><td>TicketAttachment</td><td>UUID</td><td>file_path, file_name, file_size, ticketId</td></tr>
+      </table>
+
+      <h2>Ticket Status ENUM</h2>
+      <pre><code>'open' | 'in_progress' | 'resolved' | 'closed'</code></pre>
+
+      <h2>Ticket ID Generation</h2>
+      <p>Format: <code>TKT-YYYYMMDD-####</code> menggunakan PostgreSQL daily sequence.</p>
+
+      <h2>Associations</h2>
+      <pre><code>User.belongsTo(Role), User.belongsTo(Department)
+Ticket.belongsTo(User, { as: 'Reporter' })
+Ticket.belongsTo(User, { as: 'AssignedAgent' })
+Ticket.belongsTo(Department, { as: 'AssignedDepartment' })
+Ticket.belongsTo(IssueCategory, { as: 'Category' })
+Ticket.hasMany(Message), Ticket.hasMany(AuditLog), Ticket.hasMany(TicketAttachment)
+Message.belongsTo(User, { as: 'Sender' })
+Message.belongsTo(Message, { as: 'ParentMessage' })
+Notification.belongsTo(User)</code></pre>
+
+      <h2>SystemConfig Keys</h2>
+      <table>
+        <tr><th>Key</th><th>Value Type</th></tr>
+        <tr><td>is_initialized</td><td>'true' | absent</td></tr>
+        <tr><td>company_name</td><td>string</td></tr>
+        <tr><td>company_logo</td><td>string</td></tr>
+        <tr><td>case_types</td><td>JSON array</td></tr>
+        <tr><td>max_file_size_mb</td><td>string number</td></tr>
+        <tr><td>backup_schedule_config</td><td>JSON object</td></tr>
+        <tr><td>backup_history</td><td>JSON array</td></tr>
+        <tr><td>dummy_seeder_registry</td><td>JSON array (CLI seeder batches)</td></tr>
+      </table>
+
+      <h2>Using dbState in Code</h2>
+      <pre><code>const { dbState, Op } = require('../../config/database');
+const { User, Ticket } = dbState.models;
+
+const tickets = await Ticket.findAll({
+  where: { status: 'open' },
+  include: [{ model: User, as: 'Reporter' }],
+  order: [['createdAt', 'DESC']],
+  limit: 20
+});</code></pre>
+
+      <div class="vp-footer"><a href="running.html">← Running</a> · <a href="backup-setup.html">Backup →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

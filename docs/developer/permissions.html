@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RBAC & Permissions — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>RBAC & Permissions (Technical)</h1>
+
+      <h2>Middleware Chain</h2>
+      <pre><code>const { authMiddleware, checkPermission } = require('../../core/authMiddleware');
+
+router.get('/reports', authMiddleware, checkPermission('view_ticket_reports'), handler);</code></pre>
+
+      <h2>authMiddleware Flow</h2>
+      <ol>
+        <li>Read JWT from cookie <code>token</code></li>
+        <li>Verify with <code>JWT_SECRET</code></li>
+        <li>Load User + Role + Department from DB</li>
+        <li>Attach to <code>req.user</code></li>
+        <li>401 JSON for API, redirect /login for pages</li>
+      </ol>
+
+      <h2>checkPermission(requiredPermission)</h2>
+      <p>Checks <code>req.user.Role.permissions</code> array includes required permission. Returns 403 JSON or redirect /tickets.</p>
+
+      <h2>Data-Level Scoping (Tickets)</h2>
+      <pre><code>// ticketsController.js — list tickets
+if (req.user.Role.name === 'Customer') {
+  where.reporterId = req.user.id;
+}
+// Internal staff see all tickets</code></pre>
+
+      <h2>Client-Side Permission Gating</h2>
+      <pre><code>// shell.js — fetchMe() returns user + permissions
+const me = await fetch('/api/auth/me').then(r => r.json());
+
+// Hide/show sidebar links based on permissions array
+if (permissions.includes('manage_company')) showAdminLink();
+if (permissions.includes('view_ticket_reports')) showReportsLink();</code></pre>
+
+      <h2>Permission Matrix (Default Roles)</h2>
+      <table>
+        <tr><th>Permission</th><th>Super Admin</th><th>Head</th><th>Agent</th><th>Staff</th><th>Customer</th></tr>
+        <tr><td>view_tickets</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>create_tickets</td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+        <tr><td>reply_tickets</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>delegate_tickets</td><td>✓</td><td>✓</td><td>✓</td><td></td><td></td></tr>
+        <tr><td>manage_canned</td><td>✓</td><td>✓</td><td></td><td></td><td></td></tr>
+        <tr><td>view_reports</td><td>✓</td><td>✓</td><td></td><td></td><td></td></tr>
+        <tr><td>manage_company</td><td>✓</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>manage_roles</td><td>✓</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+
+      <div class="vp-footer"><a href="seed-dummy.html">← Seeder</a> · <a href="deployment.html">Deployment →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canned Response — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Canned Response (Admin → Canned Reply)</h1>
+      <p>Template balasan siap pakai untuk agent mempercepat respons tiket.</p>
+
+      <h2>Mengelola Template</h2>
+      <ul>
+        <li><strong>Title</strong> — judul unik template (contoh: "Acknowledgement", "Request More Info")</li>
+        <li><strong>Content</strong> — isi HTML template balasan</li>
+        <li><strong>Delete</strong> — hapus template yang tidak dipakai</li>
+      </ul>
+
+      <h2>Permission</h2>
+      <p>CRUD template butuh <code>manage_canned_responses</code>. Agent dengan permission ini bisa insert template saat membalas tiket di detail page.</p>
+
+      <h2>Template Default (Wizard Seed)</h2>
+      <p>Wizard membuat 5 template default seperti acknowledgment, escalation notice, resolution confirmation, dll.</p>
+
+      <h2>Penggunaan di Tiket</h2>
+      <p>Di halaman detail tiket, agent bisa pilih canned response dari dropdown/modal. Konten HTML di-insert ke textarea balasan.</p>
+
+      <div class="vp-footer"><a href="admin-rbac.html">← RBAC</a> · <a href="admin-config.html">System Config →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

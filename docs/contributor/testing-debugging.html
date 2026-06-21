@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testing & Debugging — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Testing & Debugging</h1>
+
+      <h2>Manual Testing Workflow</h2>
+      <ol>
+        <li>Setup fresh DB → complete wizard</li>
+        <li>Login as Super Admin → verify admin console</li>
+        <li>Create internal users with different roles</li>
+        <li>Login as each role → verify permission gating</li>
+        <li>Create tickets as Customer → verify scoping</li>
+        <li>Test reply, delegate, status change, flag</li>
+        <li>Run backup → verify logs</li>
+      </ol>
+
+      <h2>Dummy Data for Testing</h2>
+      <pre><code>npm run seed:dummy -- --customers=20 --tickets=100 --days=30
+# Rollback when done
+npm run seed:dummy:rollback</code></pre>
+
+      <h2>Debug Logging</h2>
+      <pre><code>// Use systemLogService (preferred)
+const systemLogService = require('../modules/adminLogs/systemLogService');
+systemLogService.logRuntime('Debug: something happened', { detail: value });
+systemLogService.logError('Debug error', { stack: err.stack });
+
+// View in Admin → Logs or tail files:
+// logs/runtime.jsonl, logs/error.jsonl</code></pre>
+
+      <h2>Common Debug Points</h2>
+      <table>
+        <tr><th>Issue</th><th>Check</th></tr>
+        <tr><td>401 on API</td><td>Cookie token, JWT_SECRET, user not deleted</td></tr>
+        <tr><td>403 on API</td><td>Role permissions array in DB</td></tr>
+        <tr><td>Wizard redirect loop</td><td>dbState.isInitialized, .env DB vars</td></tr>
+        <tr><td>CSS not updating</td><td>Run npm run tailwind, check dist/style.css</td></tr>
+        <tr><td>Upload fails</td><td>SystemConfig max_file_size_mb, uploads/ writable</td></tr>
+        <tr><td>Backup fails</td><td>pg_dump installed, version match, logs/backup.jsonl</td></tr>
+      </table>
+
+      <h2>Browser DevTools</h2>
+      <ul>
+        <li><strong>Network tab</strong> — inspect API requests/responses, cookie headers</li>
+        <li><strong>Console</strong> — page JS errors from js/pages/*.js</li>
+        <li><strong>Application → Cookies</strong> — verify token cookie exists</li>
+        <li><strong>Application → Local Storage</strong> — check theme preference</li>
+      </ul>
+
+      <h2>Database Inspection</h2>
+      <pre><code># Connect to PostgreSQL
+psql -U postgres -d mimindesk
+
+# Useful queries
+SELECT * FROM "Roles";
+SELECT * FROM "Users" WHERE "deletedAt" IS NULL;
+SELECT * FROM "SystemConfigs";
+SELECT id, subject, status FROM "Tickets" ORDER BY "createdAt" DESC LIMIT 10;</code></pre>
+
+      <h2>API Testing with curl</h2>
+      <pre><code># Save session cookie
+curl -c cookies.txt -X POST localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@test.com","password":"password123"}'
+
+# Test authenticated endpoint
+curl -b cookies.txt localhost:3000/api/tickets/dashboard/metrics</code></pre>
+
+      <div class="vp-footer"><a href="auth-rbac-code.html">← Auth/RBAC</a> · <a href="contributing.html">Contributing →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

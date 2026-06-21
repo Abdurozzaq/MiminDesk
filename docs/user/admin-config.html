@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfigurasi Sistem — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Konfigurasi Sistem (Admin → System Config)</h1>
+      <p>Halaman <code>/admin/config</code> untuk pengaturan global aplikasi.</p>
+
+      <h2>Pengaturan Tersedia</h2>
+      <table>
+        <tr><th>Setting</th><th>Key</th><th>Keterangan</th></tr>
+        <tr><td>Company Name</td><td><code>company_name</code></td><td>Ditampilkan di sidebar, topbar. Update real-time via API</td></tr>
+        <tr><td>Max File Size</td><td><code>max_file_size_mb</code></td><td>Limit lampiran tiket (1–50 MB)</td></tr>
+      </table>
+
+      <h2>SystemConfig Keys Lain (Read-only via UI)</h2>
+      <table>
+        <tr><th>Key</th><th>Isi</th></tr>
+        <tr><td><code>is_initialized</code></td><td>Flag wizard selesai</td></tr>
+        <tr><td><code>company_logo</code></td><td>Logo/branding (saat ini = company name text)</td></tr>
+        <tr><td><code>case_types</code></td><td>JSON array tipe permintaan</td></tr>
+        <tr><td><code>backup_schedule_config</code></td><td>JSON konfigurasi backup</td></tr>
+        <tr><td><code>backup_history</code></td><td>JSON riwayat backup runs</td></tr>
+      </table>
+
+      <p>API: <code>GET/PUT /api/wizard/config</code> (PUT butuh <code>manage_company</code>)</p>
+
+      <div class="vp-footer"><a href="admin-canned.html">← Canned</a> · <a href="admin-backup.html">Backup →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

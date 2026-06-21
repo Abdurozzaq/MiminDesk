@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struktur Proyek — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Struktur Proyek</h1>
+      <pre><code>mimindesk/
+├── installer.js                 # Automated first install
+├── package.json
+├── tailwind.config.js
+├── .env                         # Runtime config (not committed)
+├── scripts/
+│   └── setup-pgdump.js          # CLI pg_dump installer
+├── src/
+│   ├── server.js                # Express bootstrap
+│   ├── cli/
+│   │   ├── dummyData.js         # Fake content generators
+│   │   └── dummySeeder.js       # CLI seeder + rollback
+│   ├── config/
+│   │   └── database.js          # Sequelize models + dbState
+│   ├── core/
+│   │   ├── authMiddleware.js    # JWT + checkPermission
+│   │   ├── fileValidator.js     # Startup integrity check
+│   │   ├── pageRenderer.js      # renderPage() helper
+│   │   └── wizardMiddleware.js  # Wizard gate redirect
+│   ├── modules/
+│   │   ├── adminLogs/           # System logging
+│   │   ├── auth/                # Authentication & RBAC
+│   │   ├── backup/              # Backup scheduler & jobs
+│   │   ├── canned/              # Canned responses
+│   │   ├── products/            # Issue categories
+│   │   ├── tickets/             # Ticket lifecycle
+│   │   └── wizard/              # First-run setup
+│   ├── public/
+│   │   ├── css/auth.css
+│   │   ├── dist/style.css       # Compiled Tailwind
+│   │   ├── input.css            # Tailwind source + components
+│   │   ├── js/core/             # shell.js, theme.js, admin-shell.js
+│   │   ├── js/pages/            # One JS per page
+│   │   └── uploads/             # Runtime uploads
+│   └── views/
+│       ├── layouts/             # minimal, workspace, admin
+│       ├── pages/               # 14 EJS page templates
+│       └── partials/            # head, scripts, sidebar, topbars
+├── docs/                        # This documentation
+├── logs/                        # JSONL logs (gitignored)
+├── backups/                     # Backup archives (gitignored)
+└── tools/postgresql/            # Portable pg_dump (gitignored)</code></pre>
+
+      <h2>Module File Convention</h2>
+      <pre><code>src/modules/&lt;name&gt;/
+  &lt;name&gt;Routes.js       # Express router + middleware
+  &lt;name&gt;Controller.js   # Request handlers
+  &lt;name&gt;Service.js      # Optional business logic</code></pre>
+
+      <h2>Page File Convention</h2>
+      <pre><code>src/views/pages/&lt;page&gt;.ejs          # Template
+src/public/js/pages/&lt;page&gt;.js       # Page logic
+src/server.js                        # app.get('/path', renderPage(...))</code></pre>
+
+      <div class="vp-footer"><a href="architecture.html">← Arsitektur</a> · <a href="core-modules.html">Core Modules →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

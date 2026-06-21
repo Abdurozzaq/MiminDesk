@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth & RBAC di Kode — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Auth & RBAC di Kode</h1>
+
+      <h2>Login Flow (authController.js)</h2>
+      <pre><code>exports.login = async (req, res) => {
+  const { email, password } = req.body;
+  const user = await User.findOne({
+    where: { email },
+    include: [{ model: Role, as: 'Role' }]
+  });
+  if (!user || !bcrypt.compareSync(password, user.password)) {
+    return res.status(401).json({ error: 'Invalid credentials' });
+  }
+  const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '24h' });
+  res.cookie('token', token, { httpOnly: true, maxAge: 86400000 });
+  res.json({ success: true, user: { id, name, email, role: user.Role.name } });
+};</code></pre>
+
+      <h2>Register Flow</h2>
+      <pre><code>// Assigns Customer role automatically
+const customerRole = await Role.findOne({ where: { name: 'Customer' } });
+const hashed = bcrypt.hashSync(password, 10);
+await User.create({ name, email, password: hashed, roleId: customerRole.id });</code></pre>
+
+      <h2>Adding New Permission</h2>
+      <ol>
+        <li>Define permission key string (e.g. <code>manage_sla</code>)</li>
+        <li>Add to default role seed in <code>wizardController.js → seedInitialData()</code></li>
+        <li>Add checkbox in <code>admin-rbac.js</code> permission matrix UI</li>
+        <li>Protect API: <code>checkPermission('manage_sla')</code></li>
+        <li>Gate UI in <code>shell.js</code> or page JS</li>
+      </ol>
+
+      <h2>Wizard Role Seed</h2>
+      <pre><code>const roles = [
+  { name: 'Super Admin', permissions: [
+    'view_tickets', 'reply_tickets', 'delegate_tickets',
+    'manage_canned_responses', 'manage_company', 'manage_roles',
+    'view_ticket_reports'
+  ]},
+  { name: 'Agent', permissions: ['view_tickets', 'reply_tickets', 'delegate_tickets'] },
+  // ...
+];</code></pre>
+
+      <h2>Server-Side Page Protection</h2>
+      <p>Most pages rely on client-side <code>fetchMe()</code>. Only <code>/reports</code> has server-side middleware:</p>
+      <pre><code>app.get('/reports', authMiddleware, checkPermission('view_ticket_reports'), ...);</code></pre>
+      <p>Untuk halaman sensitif baru, tambahkan middleware serupa di server.js.</p>
+
+      <h2>Data Scoping Example</h2>
+      <pre><code>// ticketsController.js — buildWhereClause
+function buildWhereClause(req) {
+  const where = {};
+  if (req.user.Role.name === 'Customer') {
+    where.reporterId = req.user.id;
+  }
+  if (req.query.status) where.status = req.query.status;
+  // ... more filters
+  return where;
+}</code></pre>
+
+      <h2>syncReportPermissions (database.js)</h2>
+      <p>Auto-patch on startup — adds <code>view_ticket_reports</code> to Super Admin & Head of Dept if missing. Pattern untuk future permission migrations:</p>
+      <pre><code>async function syncReportPermissions(models) {
+  const rolesToPatch = ['Super Admin', 'Head of Dept'];
+  for (const name of rolesToPatch) {
+    const role = await Role.findOne({ where: { name } });
+    if (!role) continue;
+    const perms = [...role.permissions];
+    if (!perms.includes('view_ticket_reports')) {
+      perms.push('view_ticket_reports');
+      role.permissions = perms;
+      await role.save();
+    }
+  }
+}</code></pre>
+
+      <div class="vp-footer"><a href="database-models.html">← Models</a> · <a href="testing-debugging.html">Testing →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

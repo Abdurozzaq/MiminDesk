@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deployment — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Deployment Production</h1>
+
+      <h2>Pre-Deploy Checklist</h2>
+      <ul>
+        <li>✓ PostgreSQL production instance ready</li>
+        <li>✓ <code>npm run install:app</code> executed</li>
+        <li>✓ <code>JWT_SECRET</code> changed to strong random value</li>
+        <li>✓ <code>NODE_ENV=production</code></li>
+        <li>✓ CSS compiled minified</li>
+        <li>✓ Wizard completed on production DB</li>
+        <li>✓ pg_dump installed for backups</li>
+        <li>✓ Reverse proxy with HTTPS configured</li>
+      </ul>
+
+      <h2>Nginx Reverse Proxy</h2>
+      <pre><code>server {
+    listen 443 ssl;
+    server_name helpdesk.example.com;
+
+    ssl_certificate     /etc/ssl/certs/helpdesk.crt;
+    ssl_certificate_key /etc/ssl/private/helpdesk.key;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 50M;
+    }
+}</code></pre>
+
+      <h2>File Permissions</h2>
+      <ul>
+        <li><code>logs/</code> — writable by app user</li>
+        <li><code>backups/</code> — writable by app user</li>
+        <li><code>src/public/uploads/</code> — writable by app user</li>
+        <li><code>tools/postgresql/</code> — writable for pg_dump install</li>
+      </ul>
+
+      <h2>Monitoring</h2>
+      <ul>
+        <li>Admin → Logs → Error category</li>
+        <li><code>logs/error.jsonl</code> — tail for errors</li>
+        <li>PM2: <code>pm2 logs mimindesk</code></li>
+        <li>Health: server responds on <code>GET /api/wizard/status</code></li>
+      </ul>
+
+      <h2>Update Procedure</h2>
+      <ol>
+        <li>Backup database (Admin → Backup or pg_dump manual)</li>
+        <li>Pull latest code: <code>git pull</code></li>
+        <li><code>npm install</code></li>
+        <li>Rebuild CSS if styling changed</li>
+        <li>Restart server (PM2/systemd)</li>
+        <li>Verify logs for startup errors</li>
+      </ol>
+
+      <div class="vp-footer"><a href="permissions.html">← Permissions</a> · <a href="api-overview.html">API Overview →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

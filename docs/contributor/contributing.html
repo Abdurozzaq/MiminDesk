@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cara Berkontribusi — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Cara Berkontribusi ke GitHub</h1>
+
+      <h2>Workflow Kontribusi</h2>
+      <ol class="vp-steps">
+        <li>
+          <strong>Fork & Clone</strong>
+          <pre><code>git clone https://github.com/YOUR_USERNAME/mimindesk.git
+cd mimindesk
+git remote add upstream https://github.com/original-org/mimindesk.git</code></pre>
+        </li>
+        <li>
+          <strong>Buat Branch</strong>
+          <pre><code>git checkout -b feature/nama-fitur
+# atau
+git checkout -b fix/deskripsi-bug</code></pre>
+        </li>
+        <li>
+          <strong>Develop & Test</strong>
+          <p>Ikuti pola modul existing. Test manual dengan wizard + dummy seeder.</p>
+        </li>
+        <li>
+          <strong>Commit</strong>
+          <pre><code>git add src/modules/your-module/
+git commit -m "feat: add SLA tracking module"</code></pre>
+        </li>
+        <li>
+          <strong>Push & Pull Request</strong>
+          <pre><code>git push origin feature/nama-fitur
+# Buat PR di GitHub dengan template:</code></pre>
+        </li>
+      </ol>
+
+      <h2>Commit Message Convention</h2>
+      <table>
+        <tr><th>Prefix</th><th>Usage</th></tr>
+        <tr><td><code>feat:</code></td><td>Fitur baru</td></tr>
+        <tr><td><code>fix:</code></td><td>Bug fix</td></tr>
+        <tr><td><code>refactor:</code></td><td>Refactoring tanpa behavior change</td></tr>
+        <tr><td><code>docs:</code></td><td>Dokumentasi</td></tr>
+        <tr><td><code>style:</code></td><td>CSS/UI changes</td></tr>
+        <tr><td><code>chore:</code></td><td>Build, deps, tooling</td></tr>
+      </table>
+
+      <h2>PR Checklist</h2>
+      <ul>
+        <li>☐ Branch up-to-date dengan upstream main/master</li>
+        <li>☐ Tidak commit <code>.env</code>, secrets, node_modules</li>
+        <li>☐ CSS compiled jika styling changed</li>
+        <li>☐ API endpoints protected dengan authMiddleware + checkPermission</li>
+        <li>☐ Tidak break wizard flow atau existing tickets</li>
+        <li>☐ Manual test dengan minimal 2 role berbeda</li>
+        <li>☐ Update docs/ jika menambah fitur user-facing</li>
+      </ul>
+
+      <h2>Code Style Guidelines</h2>
+      <ul>
+        <li>Ikuti pola existing module (Routes → Controller → Service)</li>
+        <li>Minimize scope — jangan refactor unrelated code</li>
+        <li>No over-abstraction — inline logic jika sederhana</li>
+        <li>Gunakan <code>systemLogService</code> untuk logging, bukan console.log di production paths</li>
+        <li>Jangan log secrets (passwords, JWT, SFTP credentials)</li>
+        <li>Match naming: camelCase JS, kebab-case file names untuk pages</li>
+      </ul>
+
+      <h2>Files yang Jangan Di-commit</h2>
+      <pre><code>.env
+node_modules/
+logs/
+backups/
+tools/postgresql/win32/
+tools/postgresql/linux/
+tools/postgresql/.tmp-install/</code></pre>
+
+      <h2>Sync dengan Upstream</h2>
+      <pre><code>git fetch upstream
+git rebase upstream/master
+# resolve conflicts if any
+git push origin feature/nama-fitur --force-with-lease</code></pre>
+
+      <h2>Reporting Issues</h2>
+      <p>Saat buka GitHub Issue, sertakan:</p>
+      <ul>
+        <li>OS & Node.js version</li>
+        <li>PostgreSQL version</li>
+        <li>Langkah reproduce</li>
+        <li>Expected vs actual behavior</li>
+        <li>Relevant log entries dari Admin → Logs → Error</li>
+        <li>Screenshot jika UI issue</li>
+      </ul>
+
+      <h2>Customize vs Contribute</h2>
+      <table>
+        <tr><th>Customize (Private)</th><th>Contribute (Open Source)</th></tr>
+        <tr><td>Fork untuk internal use</td><td>PR ke upstream repo</td></tr>
+        <tr><td>Modify langsung di branch sendiri</td><td>Ikuti code style & PR checklist</td></tr>
+        <tr><td>Tidak wajib update docs</td><td>Update docs/ untuk fitur baru</td></tr>
+        <tr><td>fileValidator.js bisa dimodify</td><td>Jangan remove integrity checks</td></tr>
+      </table>
+
+      <div class="vp-tip">
+        <div class="vp-tip-title">Dokumentasi</div>
+        Dokumentasi HTML ini ada di folder <code>docs/</code>. Update halaman relevan saat menambah fitur user-facing atau API baru.
+      </div>
+
+      <div class="vp-footer"><a href="testing-debugging.html">← Testing</a> · <a href="../index.html">Kembali ke Home</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

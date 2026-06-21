@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup Wizard — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Setup Wizard (First-Time Setup)</h1>
+      <p>Setup Wizard adalah langkah wajib saat pertama kali menjalankan MiminDesk. Wizard mengkonfigurasi database, perusahaan, kategori tiket, dan akun Super Admin.</p>
+
+      <div class="vp-danger">
+        <div class="vp-danger-title">Perhatian</div>
+        Wizard menggunakan <code>sequelize.sync({ force: true })</code> — semua tabel di database target akan <strong>dihapus dan dibuat ulang</strong>. Pastikan database benar-benar kosong atau baru.
+      </div>
+
+      <h2>Mengakses Wizard</h2>
+      <p>Saat server pertama kali dijalankan dan database belum diinisialisasi, semua halaman (kecuali asset statis) akan redirect ke <code>/wizard</code>.</p>
+
+      <h2>Langkah-langkah Wizard</h2>
+
+      <h3>1. Konfigurasi Database</h3>
+      <table>
+        <tr><th>Field</th><th>Contoh</th><th>Keterangan</th></tr>
+        <tr><td>Host</td><td><code>localhost</code></td><td>Alamat server PostgreSQL</td></tr>
+        <tr><td>Port</td><td><code>5432</code></td><td>Port default PostgreSQL</td></tr>
+        <tr><td>Database Name</td><td><code>mimindesk</code></td><td>Harus kosong / baru</td></tr>
+        <tr><td>Username</td><td><code>postgres</code></td><td>User PostgreSQL</td></tr>
+        <tr><td>Password</td><td>••••••</td><td>Password user PostgreSQL</td></tr>
+      </table>
+      <p>Klik <strong>Test Connection</strong> untuk memverifikasi koneksi sebelum melanjutkan. Sistem akan:</p>
+      <ul>
+        <li>Membuat database otomatis jika belum ada</li>
+        <li>Menolak jika database sudah berisi data MiminDesk</li>
+      </ul>
+
+      <h3>2. Perusahaan & Branding</h3>
+      <ul>
+        <li><strong>Company Name</strong> — nama perusahaan ditampilkan di sidebar dan topbar</li>
+        <li><strong>Max Attachment Size</strong> — batas ukuran file lampiran tiket (1–50 MB)</li>
+      </ul>
+
+      <h3>3. Kategori Tiket (Issue Categories)</h3>
+      <p>Pilih kategori yang relevan. Default tersedia:</p>
+      <ul>
+        <li>General Support</li>
+        <li>IT & Technical</li>
+        <li>Account & Billing</li>
+        <li>Facilities & Admin</li>
+      </ul>
+      <p>Kategori menentukan routing otomatis tiket ke departemen yang namanya cocok.</p>
+
+      <h3>4. Case Types (Tipe Permintaan)</h3>
+      <p>Label tipe permintaan disimpan di konfigurasi sistem (<code>SystemConfig.case_types</code>). Digunakan untuk klasifikasi tiket di UI.</p>
+
+      <h3>5. Akun Super Admin</h3>
+      <table>
+        <tr><th>Field</th><th>Aturan</th></tr>
+        <tr><td>Email</td><td>Email valid, unik</td></tr>
+        <tr><td>Password</td><td>Minimal 8 karakter</td></tr>
+        <tr><td>Confirm Password</td><td>Harus sama</td></tr>
+      </table>
+
+      <h3>6. Demo Users (Opsional)</h3>
+      <p>Centang opsi demo untuk membuat akun uji coba:</p>
+      <table>
+        <tr><th>Email</th><th>Role</th><th>Password</th></tr>
+        <tr><td><code>agent@demo.local</code></td><td>Agent</td><td><code>demo1234</code></td></tr>
+        <tr><td><code>customer@demo.local</code></td><td>Customer</td><td><code>demo1234</code></td></tr>
+      </table>
+
+      <h2>Data yang Di-seed Otomatis</h2>
+      <p>Setelah wizard selesai, sistem membuat:</p>
+      <ul>
+        <li><strong>5 Departemen</strong> — Customer Service, IT Support, Finance, HR, Facilities</li>
+        <li><strong>5 Role</strong> — Super Admin, Head of Dept, Agent, Staff, Customer</li>
+        <li><strong>5 Canned Responses</strong> — template balasan default</li>
+        <li><strong>Konfigurasi backup</strong> default di SystemConfig</li>
+        <li><strong>File .env</strong> dengan kredensial database</li>
+      </ul>
+
+      <h2>Setelah Wizard Selesai</h2>
+      <ol>
+        <li>Redirect otomatis ke halaman <code>/login</code></li>
+        <li>Login dengan akun Super Admin yang dibuat</li>
+        <li>Mulai kelola tiket di <code>/tickets</code> atau buka Admin Console</li>
+      </ol>
+
+      <div class="vp-tip">
+        <div class="vp-tip-title">Wizard sudah selesai?</div>
+        Halaman <code>/wizard</code> tidak bisa diakses lagi — akan redirect ke login. Untuk reset total, gunakan database kosong baru dan hapus/replace file <code>.env</code>.
+      </div>
+
+      <div class="vp-footer"><a href="installation.html">← Instalasi</a> · <a href="login-register.html">Login & Registrasi →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

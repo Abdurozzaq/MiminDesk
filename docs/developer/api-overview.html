@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Overview — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>API Overview</h1>
+      <p>Semua API routes diprefix <code>/api/</code>. Auth via JWT cookie <code>token</code> (httpOnly).</p>
+
+      <h2>Base URL</h2>
+      <pre><code>http://localhost:3000/api</code></pre>
+
+      <h2>Response Format</h2>
+      <p>Success: JSON object/array. Error: <code>{ "error": "message" }</code> dengan HTTP status 4xx/5xx.</p>
+
+      <h2>Auth Errors</h2>
+      <table>
+        <tr><th>Status</th><th>Meaning</th></tr>
+        <tr><td>401</td><td>Not logged in / invalid session</td></tr>
+        <tr><td>403</td><td>Logged in but missing permission</td></tr>
+        <tr><td>404</td><td>Resource not found</td></tr>
+        <tr><td>400</td><td>Validation error</td></tr>
+        <tr><td>500</td><td>Server error</td></tr>
+      </table>
+
+      <h2>API Modules</h2>
+      <table>
+        <tr><th>Prefix</th><th>Module</th><th>Doc</th></tr>
+        <tr><td><code>/api/wizard</code></td><td>First-time setup</td><td>Public (pre-init)</td></tr>
+        <tr><td><code>/api/auth</code></td><td>Auth, users, depts, roles</td><td><a href="api-auth.html">Auth API</a></td></tr>
+        <tr><td><code>/api/products</code></td><td>Issue categories</td><td><a href="api-auth.html">Auth API</a></td></tr>
+        <tr><td><code>/api/tickets</code></td><td>Ticket lifecycle</td><td><a href="api-tickets.html">Tickets API</a></td></tr>
+        <tr><td><code>/api/canned-responses</code></td><td>Canned templates</td><td><a href="api-admin.html">Admin API</a></td></tr>
+        <tr><td><code>/api/backup</code></td><td>Backup operations</td><td><a href="api-admin.html">Admin API</a></td></tr>
+        <tr><td><code>/api/admin/logs</code></td><td>System logs</td><td><a href="api-admin.html">Admin API</a></td></tr>
+      </table>
+
+      <h2>Testing API dengan curl</h2>
+      <pre><code># Login (save cookie)
+curl -c cookies.txt -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com","password":"yourpassword"}'
+
+# Authenticated request
+curl -b cookies.txt http://localhost:3000/api/auth/me
+
+# List tickets
+curl -b cookies.txt "http://localhost:3000/api/tickets?page=1&limit=10"</code></pre>
+
+      <div class="vp-footer"><a href="deployment.html">← Deployment</a> · <a href="api-auth.html">Auth API →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

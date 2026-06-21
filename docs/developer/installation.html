@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalasi & Build — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Instalasi & Build</h1>
+
+      <h2>Clone & Install</h2>
+      <pre><code>git clone https://github.com/your-org/mimindesk.git
+cd mimindesk
+npm run install:app</code></pre>
+
+      <h2>Apa yang Dilakukan installer.js</h2>
+      <pre><code>1. npm install
+2. ensureDir: src/public/dist, logs, backups, tools/postgresql/*
+3. writeFileIfMissing: src/public/input.css, tailwind.config.js
+4. npx tailwindcss ... --minify → src/public/dist/style.css
+5. writeFileIfMissing: .env template</code></pre>
+
+      <h2>Development Workflow</h2>
+      <pre><code># Terminal 1 — server dengan hot reload manual (restart on change)
+npm run dev
+
+# Terminal 2 — watch Tailwind CSS
+npm run tailwind</code></pre>
+
+      <h2>Tailwind Config</h2>
+      <pre><code>// tailwind.config.js
+module.exports = {
+  darkMode: 'class',
+  content: ["./src/**/*.{html,js,ejs}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        mono: ['Share Tech Mono', 'monospace'],
+        sans: ['Inter', 'sans-serif'],
+      }
+    },
+  },
+};</code></pre>
+
+      <h2>Build CSS Production</h2>
+      <pre><code>npx tailwindcss -i ./src/public/input.css -o ./src/public/dist/style.css --minify</code></pre>
+
+      <h2>Folder yang Dibuat saat Runtime</h2>
+      <table>
+        <tr><th>Path</th><th>Gitignored</th><th>Isi</th></tr>
+        <tr><td><code>logs/</code></td><td>✓</td><td>JSONL system logs</td></tr>
+        <tr><td><code>backups/</code></td><td>✓</td><td>Backup ZIP archives</td></tr>
+        <tr><td><code>tools/postgresql/</code></td><td>✓</td><td>Portable pg_dump binaries</td></tr>
+        <tr><td><code>src/public/uploads/</code></td><td></td><td>User uploads (attachments, avatars)</td></tr>
+        <tr><td><code>.env</code></td><td></td><td>Environment config (jangan commit secrets)</td></tr>
+      </table>
+
+      <div class="vp-footer"><a href="index.html">← Pengenalan</a> · <a href="environment.html">Environment →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

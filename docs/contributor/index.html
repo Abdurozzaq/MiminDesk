@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengenalan Kontributor — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Panduan Kontributor</h1>
+      <p>Dokumentasi untuk developer yang ingin <strong>customize, extend fitur, atau berkontribusi</strong> ke repository GitHub MiminDesk.</p>
+
+      <h2>Prasyarat</h2>
+      <ul>
+        <li>Node.js 18+, PostgreSQL, Git</li>
+        <li>Pahami Express, Sequelize, EJS, Tailwind CSS</li>
+        <li>Baca <a href="../developer/index.html">Panduan Developer</a> untuk setup teknis</li>
+      </ul>
+
+      <h2>Filosofi Codebase</h2>
+      <ul>
+        <li><strong>Modular</strong> — setiap fitur di <code>src/modules/&lt;name&gt;/</code></li>
+        <li><strong>Convention over config</strong> — ikuti pola existing module</li>
+        <li><strong>Minimal abstraction</strong> — no over-engineering</li>
+        <li><strong>Client-side auth gating</strong> — UI hides features by permission; API enforces</li>
+        <li><strong>Single dbState singleton</strong> — shared Sequelize instance</li>
+      </ul>
+
+      <h2>Quick Dev Setup</h2>
+      <pre><code>git clone https://github.com/your-org/mimindesk.git
+cd mimindesk
+npm run install:app
+# Edit .env, setup PostgreSQL
+npm run dev          # Terminal 1
+npm run tailwind     # Terminal 2 (if editing CSS)</code></pre>
+
+      <h2>Area yang Sering Di-customize</h2>
+      <table>
+        <tr><th>Area</th><th>Files</th><th>Doc</th></tr>
+        <tr><td>Branding & theme</td><td>input.css, theme.js, head.ejs</td><td><a href="styling-theme.html">Styling</a></td></tr>
+        <tr><td>RBAC permissions</td><td>authMiddleware.js, wizardController seed</td><td><a href="auth-rbac-code.html">Auth/RBAC</a></td></tr>
+        <tr><td>New admin page</td><td>server.js, admin-*.ejs/js, admin-shell.js</td><td><a href="creating-module.html">New Module</a></td></tr>
+        <tr><td>Ticket workflow</td><td>ticketsController.js, tickets.js</td><td><a href="architecture.html">Architecture</a></td></tr>
+        <tr><td>Database schema</td><td>database.js</td><td><a href="database-models.html">Models</a></td></tr>
+      </table>
+
+      <h2>Naming Quirks</h2>
+      <ul>
+        <li>Package name: <code>miminticket</code>, product name: <strong>MiminDesk</strong></li>
+        <li><code>/api/products</code> = IssueCategory (ticket categories)</li>
+        <li><code>fileValidator.js</code> anti-tamper check on startup for core files</li>
+      </ul>
+
+      <div class="vp-footer"><a href="architecture.html">Arsitektur Aplikasi →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menjalankan Server — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Menjalankan Server</h1>
+
+      <h2>Start Development</h2>
+      <pre><code>npm run dev
+# atau
+node src/server.js</code></pre>
+
+      <h2>Startup Sequence (src/server.js)</h2>
+      <ol>
+        <li><code>dotenv.config()</code> — load .env</li>
+        <li><code>validateCoreModules()</code> — integrity check core files</li>
+        <li>Express middleware setup (json, urlencoded, cookieParser)</li>
+        <li>Static files dari <code>src/public/</code></li>
+        <li><code>wizardMiddleware</code> — gate until initialized</li>
+        <li>Register API routes (/api/wizard, /api/auth, ...)</li>
+        <li>Register page routes (EJS pages)</li>
+        <li><code>app.listen(PORT)</code></li>
+        <li><code>initBackupScheduler()</code> — start cron jobs</li>
+        <li><code>systemLogService.logRuntime()</code> — log startup</li>
+      </ol>
+
+      <h2>Database Connection on Boot</h2>
+      <p><code>database.js</code> auto-connects jika <code>.env</code> DB vars tersedia. Jika gagal, wizard tetap accessible.</p>
+
+      <h2>Wizard Middleware Gate</h2>
+      <pre><code>// src/core/wizardMiddleware.js
+if (!dbState.isInitialized) {
+  // Allow: /wizard, /api/wizard/*, static assets
+  // Redirect everything else → /wizard
+}</code></pre>
+
+      <h2>Process Error Handlers</h2>
+      <pre><code>process.on('unhandledRejection', ...) → logs/error.jsonl
+process.on('uncaughtException', ...)  → logs/error.jsonl</code></pre>
+
+      <h2>Production dengan PM2</h2>
+      <pre><code>npm install -g pm2
+pm2 start src/server.js --name mimindesk
+pm2 save
+pm2 startup</code></pre>
+
+      <h2>Production dengan systemd (Linux)</h2>
+      <pre><code>[Unit]
+Description=MiminDesk Helpdesk
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=mimindesk
+WorkingDirectory=/opt/mimindesk
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+      <div class="vp-footer"><a href="environment.html">← Environment</a> · <a href="database.html">Database →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

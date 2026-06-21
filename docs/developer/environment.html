@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Environment Variables — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Environment Variables</h1>
+      <p>Semua config via file <code>.env</code> di root project. Loaded oleh <code>dotenv</code> di <code>src/server.js</code>.</p>
+
+      <h2>Reference Lengkap</h2>
+      <table>
+        <tr><th>Variable</th><th>Required</th><th>Default</th><th>Deskripsi</th></tr>
+        <tr><td><code>PORT</code></td><td>No</td><td><code>3000</code></td><td>HTTP server port</td></tr>
+        <tr><td><code>JWT_SECRET</code></td><td>Strongly recommended</td><td><code>supersecretretrokey123</code></td><td>JWT signing secret. WAJIB diganti production</td></tr>
+        <tr><td><code>DB_HOST</code></td><td>Yes*</td><td>—</td><td>PostgreSQL host</td></tr>
+        <tr><td><code>DB_PORT</code></td><td>No</td><td><code>5432</code></td><td>PostgreSQL port</td></tr>
+        <tr><td><code>DB_USER</code></td><td>Yes*</td><td>—</td><td>PostgreSQL username</td></tr>
+        <tr><td><code>DB_PASSWORD</code></td><td>Yes*</td><td>—</td><td>PostgreSQL password</td></tr>
+        <tr><td><code>DB_NAME</code></td><td>Yes*</td><td>—</td><td>Database name</td></tr>
+        <tr><td><code>BACKUP_TZ</code></td><td>No</td><td><code>Asia/Jakarta</code></td><td>IANA timezone untuk cron backup</td></tr>
+        <tr><td><code>PG_DUMP_PATH</code></td><td>No</td><td>auto-detect</td><td>Override path ke pg_dump binary</td></tr>
+        <tr><td><code>NODE_ENV</code></td><td>No</td><td><code>development</code></td><td>Logged at startup</td></tr>
+      </table>
+      <p>*Required setelah wizard setup. Wizard menulis ulang <code>.env</code> otomatis.</p>
+
+      <h2>Template .env</h2>
+      <pre><code>PORT=3000
+JWT_SECRET=change-me-to-a-long-random-secret-min-32-chars
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=mimindesk
+
+# Optional
+BACKUP_TZ=Asia/Jakarta
+# PG_DUMP_PATH=C:/path/to/pg_dump.exe
+# NODE_ENV=production</code></pre>
+
+      <h2>Production Checklist</h2>
+      <ul>
+        <li>Set <code>JWT_SECRET</code> ke random string panjang (min 32 char)</li>
+        <li>Set <code>NODE_ENV=production</code></li>
+        <li>Gunakan PostgreSQL dengan SSL jika remote</li>
+        <li>Jangan commit <code>.env</code> ke git</li>
+        <li>Reverse proxy (nginx) dengan HTTPS recommended</li>
+      </ul>
+
+      <div class="vp-danger">
+        <div class="vp-danger-title">Security</div>
+        Default JWT secret <code>supersecretretrokey123</code> hanya untuk development. Ganti sebelum production deploy.
+      </div>
+
+      <div class="vp-footer"><a href="installation.html">← Instalasi</a> · <a href="running.html">Running Server →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

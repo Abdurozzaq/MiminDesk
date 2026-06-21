@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets API — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Tickets API</h1>
+      <p>Base: <code>/api/tickets</code>. Most endpoints require auth.</p>
+
+      <h2>CRUD & List</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Permission</th><th>Description</th></tr>
+        <tr><td>POST</td><td>/</td><td>auth</td><td>Create ticket. multipart: subject, description, categoryId, priority, attachments[] (max 10)</td></tr>
+        <tr><td>GET</td><td>/</td><td>auth</td><td>List with filters (see below)</td></tr>
+        <tr><td>GET</td><td>/dashboard/metrics</td><td>auth</td><td>Status counts</td></tr>
+        <tr><td>GET</td><td>/:id</td><td>auth</td><td>Detail + messages + attachments</td></tr>
+      </table>
+
+      <h2>Query Parameters (GET /)</h2>
+      <pre><code>?status=open|in_progress|resolved|closed
+?search=keyword
+?categoryId=uuid
+?departmentId=uuid
+?isFlagged=true|false
+?startDate=YYYY-MM-DD
+?endDate=YYYY-MM-DD
+?page=1
+?limit=20
+?sortBy=createdAt|priority|status
+?sortOrder=ASC|DESC</code></pre>
+
+      <h2>Ticket Actions</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Permission</th><th>Body</th></tr>
+        <tr><td>POST</td><td>/:id/reply</td><td>auth</td><td>{ messageText, parentMessageId?, attachment? }</td></tr>
+        <tr><td>POST</td><td>/:id/delegate</td><td>delegate_tickets</td><td>{ assignedDepartmentId, assignedUserId? }</td></tr>
+        <tr><td>PATCH</td><td>/:id/status</td><td>reply_tickets</td><td>{ status }</td></tr>
+        <tr><td>PATCH</td><td>/:id/flag</td><td>delegate_tickets</td><td>{ isFlagged: boolean }</td></tr>
+        <tr><td>GET</td><td>/:id/audit</td><td>view_tickets</td><td>Audit trail array</td></tr>
+      </table>
+
+      <h2>Notifications</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Description</th></tr>
+        <tr><td>GET</td><td>/notifications/active</td><td>Unread + recent notifications</td></tr>
+        <tr><td>PATCH</td><td>/notifications/:id/read</td><td>Mark as read</td></tr>
+      </table>
+
+      <h2>Reports</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Permission</th><th>Description</th></tr>
+        <tr><td>GET</td><td>/reports/filters</td><td>view_ticket_reports</td><td>Customers + categories for filter UI</td></tr>
+        <tr><td>GET</td><td>/reports</td><td>view_ticket_reports</td><td>Paginated report data</td></tr>
+        <tr><td>GET</td><td>/reports/export</td><td>view_ticket_reports</td><td>CSV download (max 10,000 rows)</td></tr>
+      </table>
+
+      <h2>Upload Constraints</h2>
+      <ul>
+        <li>Max files per create: 10</li>
+        <li>Max file size: from SystemConfig.max_file_size_mb</li>
+        <li>Allowed MIME: images, PDF, Office documents</li>
+        <li>Stored in <code>src/public/uploads/</code></li>
+      </ul>
+
+      <div class="vp-footer"><a href="api-auth.html">← Auth API</a> · <a href="api-admin.html">Admin API →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

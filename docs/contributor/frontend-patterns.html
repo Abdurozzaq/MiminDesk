@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pola Frontend — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Pola Frontend</h1>
+      <p>MiminDesk menggunakan <strong>vanilla JavaScript</strong> (no React/Vue) dengan EJS server-rendered pages.</p>
+
+      <h2>Global Objects</h2>
+      <table>
+        <tr><th>Object</th><th>File</th><th>Methods</th></tr>
+        <tr><td><code>MiminShell</code></td><td>js/core/shell.js</td><td>fetchMe(), loadCompanyName(), logout(), toggleSidebar()</td></tr>
+        <tr><td><code>MiminAdmin</code></td><td>js/core/admin-shell.js</td><td>boot(), renderTabs()</td></tr>
+        <tr><td><code>MiminTheme</code></td><td>js/core/theme.js</td><td>toggle(), init()</td></tr>
+      </table>
+
+      <h2>Script Loading (partials/scripts.ejs)</h2>
+      <pre><code>&lt;script src="/js/core/theme.js"&gt;&lt;/script&gt;
+&lt;script src="/js/core/shell.js"&gt;&lt;/script&gt;
+&lt;!-- pageScripts loaded per-page via renderPage options --&gt;
+&lt;script src="/js/pages/tickets.js"&gt;&lt;/script&gt;</code></pre>
+
+      <h2>Auth Check Pattern</h2>
+      <pre><code>// shell.js — fetchMe()
+async function fetchMe() {
+  const res = await fetch('/api/auth/me');
+  if (res.status === 401) {
+    window.location.href = '/login';
+    return null;
+  }
+  const data = await res.json();
+  window.__currentUser = data;
+  applyPermissionUI(data.permissions);
+  return data;
+}</code></pre>
+
+      <h2>Permission UI Gating</h2>
+      <pre><code>function applyPermissionUI(permissions) {
+  if (permissions.includes('manage_company')) {
+    document.getElementById('nav-admin')?.classList.remove('hidden');
+  }
+  if (permissions.includes('view_ticket_reports')) {
+    document.getElementById('nav-reports')?.classList.remove('hidden');
+  }
+}</code></pre>
+
+      <h2>API Fetch Pattern</h2>
+      <pre><code>async function apiFetch(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    ...options
+  });
+  if (res.status === 401) { window.location.href = '/login'; return; }
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error || 'Request failed');
+  }
+  return res.json();
+}</code></pre>
+
+      <h2>Multipart Upload Pattern</h2>
+      <pre><code>const formData = new FormData();
+formData.append('subject', subject);
+formData.append('description', description);
+formData.append('categoryId', categoryId);
+files.forEach(f => formData.append('attachments', f));
+
+await fetch('/api/tickets', { method: 'POST', body: formData });</code></pre>
+
+      <h2>Dark Mode Init (head.ejs)</h2>
+      <pre><code>&lt;script&gt;
+  (function() {
+    const theme = localStorage.theme
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (theme === 'dark') document.documentElement.classList.add('dark');
+  })();
+&lt;/script&gt;</code></pre>
+
+      <h2>Page JS Files</h2>
+      <table>
+        <tr><th>File</th><th>Page</th></tr>
+        <tr><td>wizard.js</td><td>/wizard</td></tr>
+        <tr><td>login.js, register.js</td><td>/login, /register</td></tr>
+        <tr><td>tickets.js</td><td>/tickets (dashboard, list, create tabs)</td></tr>
+        <tr><td>ticket-detail.js</td><td>/tickets/:id</td></tr>
+        <tr><td>reports.js</td><td>/reports</td></tr>
+        <tr><td>profile.js</td><td>/profile (Cropper.js avatar)</td></tr>
+        <tr><td>admin-*.js</td><td>/admin/* pages</td></tr>
+      </table>
+
+      <div class="vp-footer"><a href="creating-module.html">← Modul</a> · <a href="styling-theme.html">Styling →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

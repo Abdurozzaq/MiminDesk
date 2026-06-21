@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup Database — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Backup Database (Admin → Backup)</h1>
+      <p>Modul backup MiminDesk mendukung backup otomatis terjadwal, manual run, dan upload ke SFTP/FTP.</p>
+
+      <h2>Prasyarat: pg_dump</h2>
+      <p>Backup database membutuhkan binary <code>pg_dump</code>. Install via:</p>
+      <ul>
+        <li><strong>Admin UI</strong> — klik "Install pg_dump" di halaman backup</li>
+        <li><strong>CLI</strong> — <code>npm run setup:pgdump</code></li>
+      </ul>
+      <p>Portable pg_dump didownload otomatis sesuai versi PostgreSQL server Anda ke folder <code>tools/postgresql/</code>.</p>
+
+      <h2>Jadwal Backup (Schedule)</h2>
+      <table>
+        <tr><th>Preset</th><th>Deskripsi</th></tr>
+        <tr><td>Hourly</td><td>Setiap jam</td></tr>
+        <tr><td>Every 6 hours</td><td>4x sehari</td></tr>
+        <tr><td>Daily 2 AM</td><td>Setiap hari jam 02:00</td></tr>
+        <tr><td>Daily 3 AM</td><td>Setiap hari jam 03:00</td></tr>
+        <tr><td>Weekly</td><td>Mingguan</td></tr>
+        <tr><td>Monthly</td><td>Bulanan</td></tr>
+      </table>
+      <p>Timezone default: <code>Asia/Jakarta</code> (override via env <code>BACKUP_TZ</code>)</p>
+
+      <h2>Destinasi Backup</h2>
+      <ul>
+        <li><strong>Local</strong> — arsip ZIP di folder <code>/backups/</code> dengan retention policy</li>
+        <li><strong>SFTP</strong> — upload ke server SFTP remote</li>
+        <li><strong>FTP</strong> — upload ke server FTP remote</li>
+      </ul>
+
+      <h2>Isi Arsip Backup</h2>
+      <ul>
+        <li>Dump PostgreSQL (<code>.sql</code> via pg_dump)</li>
+        <li>Opsional: file project (uploads, config, dll.)</li>
+      </ul>
+
+      <h2>Operasi Manual</h2>
+      <ul>
+        <li><strong>Run Now</strong> — jalankan backup segera dengan progress bar</li>
+        <li><strong>Test Connection</strong> — uji koneksi local/SFTP/FTP</li>
+        <li><strong>Download</strong> — unduh arsip backup lokal</li>
+        <li><strong>Delete</strong> — hapus arsip lokal</li>
+        <li><strong>Cancel</strong> — batalkan job backup/install yang sedang berjalan</li>
+      </ul>
+
+      <h2>Progress & Job State</h2>
+      <p>Backup dan pg_dump install berjalan async dengan polling progress API. State disimpan di file job JSON di folder tools/backups.</p>
+
+      <div class="vp-warning">
+        <div class="vp-warning-title">Keamanan</div>
+        Password SFTP/FTP di-mask saat ditampilkan di API response. Jangan share file backup yang berisi data sensitif.
+      </div>
+
+      <div class="vp-footer"><a href="admin-config.html">← Config</a> · <a href="admin-logs.html">System Logs →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

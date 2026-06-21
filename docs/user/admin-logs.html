@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Logs — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>System Logs (Admin → Logs)</h1>
+      <p>Halaman <code>/admin/logs</code> menampilkan log sistem dalam format JSONL untuk troubleshooting.</p>
+
+      <h2>Kategori Log</h2>
+      <table>
+        <tr><th>Category</th><th>File</th><th>Isi</th></tr>
+        <tr><td>Runtime</td><td><code>logs/runtime.jsonl</code></td><td>Server start, operasi umum</td></tr>
+        <tr><td>Backup</td><td><code>logs/backup.jsonl</code></td><td>Backup runs, schedule events</td></tr>
+        <tr><td>Tools</td><td><code>logs/tools.jsonl</code></td><td>pg_dump install, tool operations</td></tr>
+        <tr><td>Error</td><td><code>logs/error.jsonl</code></td><td>Errors, unhandled rejections, exceptions</td></tr>
+      </table>
+
+      <h2>Overview Panel</h2>
+      <p>Menampilkan statistik: jumlah baris per kategori, status job backup/pg_dump, jumlah entri backup history.</p>
+
+      <h2>Operasi</h2>
+      <ul>
+        <li><strong>View Logs</strong> — baca log per kategori dengan limit baris</li>
+        <li><strong>Clear Logs</strong> — hapus satu kategori atau semua log</li>
+        <li><strong>Clear Server Cache</strong> — hapus folder temp (<code>.tmp-*</code>), reset idle job state</li>
+      </ul>
+
+      <h2>Retensi</h2>
+      <p>Setiap file log dibatasi maksimum <strong>2000 baris</strong>. Baris lama otomatis di-trim saat menulis log baru.</p>
+
+      <div class="vp-footer"><a href="admin-backup.html">← Backup</a> · <a href="troubleshooting.html">Troubleshooting →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

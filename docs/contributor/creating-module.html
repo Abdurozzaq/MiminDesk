@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membuat Modul Baru — Kontributor</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="contributor">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link active" href="index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Membuat Modul / Fitur Baru</h1>
+      <p>Step-by-step guide menambah fitur baru ke MiminDesk, contoh: modul "SLA Tracking".</p>
+
+      <h2>1. Backend Module</h2>
+      <pre><code>// src/modules/sla/slaRoutes.js
+const express = require('express');
+const router = express.Router();
+const { authMiddleware, checkPermission } = require('../../core/authMiddleware');
+const controller = require('./slaController');
+
+router.get('/', authMiddleware, checkPermission('manage_company'), controller.list);
+router.post('/', authMiddleware, checkPermission('manage_company'), controller.create);
+
+module.exports = router;</code></pre>
+
+      <pre><code>// src/modules/sla/slaController.js
+const { dbState } = require('../../config/database');
+
+exports.list = async (req, res) => {
+  try {
+    const items = await dbState.models.SLA.findAll();
+    res.json(items);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};</code></pre>
+
+      <h2>2. Register di server.js</h2>
+      <pre><code>const slaRoutes = require('./modules/sla/slaRoutes');
+app.use('/api/sla', slaRoutes);
+
+app.get('/admin/sla', (req, res) => {
+  renderPage(res, 'admin-sla', {
+    layout: 'layouts/admin',
+    title: 'MiminDesk | Admin - SLA',
+    activeTab: 'sla',
+    pageScripts: ['/js/pages/admin-sla.js']
+  });
+});</code></pre>
+
+      <h2>3. Database Model (database.js)</h2>
+      <pre><code>models.SLA = sequelize.define('SLA', {
+  id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
+  name: { type: DataTypes.STRING, allowNull: false },
+  responseHours: { type: DataTypes.INTEGER, allowNull: false },
+});</code></pre>
+
+      <h2>4. EJS Page Template</h2>
+      <pre><code>&lt;!-- src/views/pages/admin-sla.ejs --&gt;
+&lt;div class="glass-card p-6"&gt;
+  &lt;h2 class="text-xl font-semibold mb-4"&gt;SLA Configuration&lt;/h2&gt;
+  &lt;div id="sla-list"&gt;&lt;/div&gt;
+  &lt;button id="btn-create-sla" class="neumorph-btn mt-4"&gt;Add SLA&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+      <h2>5. Page JavaScript</h2>
+      <pre><code>// src/public/js/pages/admin-sla.js
+document.addEventListener('DOMContentLoaded', async () => {
+  await MiminAdmin.boot();
+  loadSlaList();
+});
+
+async function loadSlaList() {
+  const res = await fetch('/api/sla');
+  const data = await res.json();
+  document.getElementById('sla-list').innerHTML = data.map(s =>
+    `&lt;div&gt;${s.name} - ${s.responseHours}h&lt;/div&gt;`
+  ).join('');
+}</code></pre>
+
+      <h2>6. Admin Tab Registration</h2>
+      <pre><code>// src/public/js/core/admin-shell.js — add to tabs array
+{ id: 'sla', label: 'SLA', href: '/admin/sla' }</code></pre>
+
+      <h2>7. RBAC Permission (optional)</h2>
+      <p>Tambahkan permission key baru di wizard seed (<code>wizardController.js</code>) dan RBAC UI (<code>admin-rbac.js</code>).</p>
+
+      <h2>Checklist Modul Baru</h2>
+      <ul>
+        <li>☐ Routes + Controller (+ Service jika complex)</li>
+        <li>☐ Register route di server.js</li>
+        <li>☐ Model di database.js + associations</li>
+        <li>☐ EJS page + page JS</li>
+        <li>☐ Admin tab / sidebar link jika perlu</li>
+        <li>☐ authMiddleware + checkPermission pada API</li>
+        <li>☐ Client-side permission gating di shell.js</li>
+        <li>☐ systemLogService untuk operasi penting</li>
+      </ul>
+
+      <div class="vp-footer"><a href="core-modules.html">← Core</a> · <a href="frontend-patterns.html">Frontend →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

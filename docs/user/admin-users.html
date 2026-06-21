@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Pengguna — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Kelola Pengguna (Admin → Users)</h1>
+      <p>Halaman <code>/admin/users</code> untuk mengelola user internal (bukan customer self-register).</p>
+
+      <h2>Daftar User</h2>
+      <ul>
+        <li>Pagination — navigasi halaman</li>
+        <li>Search — cari by nama atau email</li>
+        <li>Sort — urutkan kolom</li>
+        <li>Tampilkan role dan department per user</li>
+      </ul>
+
+      <h2>Buat User Baru</h2>
+      <table>
+        <tr><th>Field</th><th>Keterangan</th></tr>
+        <tr><td>Name</td><td>Nama lengkap</td></tr>
+        <tr><td>Email</td><td>Harus unik</td></tr>
+        <tr><td>Password</td><td>Minimal 8 karakter</td></tr>
+        <tr><td>Role</td><td>Pilih dari daftar role (Agent, Staff, Super Admin, dll.)</td></tr>
+        <tr><td>Department</td><td>Assign ke departemen</td></tr>
+      </table>
+
+      <h2>Edit User</h2>
+      <p>Update nama, email, role, department. Password bisa diubah saat edit.</p>
+
+      <h2>Hapus User (Soft Delete)</h2>
+      <p>User di-soft-delete (paranoid). Data historis tiket tetap ada, tapi user tidak bisa login.</p>
+
+      <div class="vp-warning">
+        <div class="vp-warning-title">Customer vs Internal</div>
+        Customer yang register via <code>/register</code> tidak muncul di halaman ini kecuali dibuat manual. Halaman ini fokus ke staff internal.
+      </div>
+
+      <div class="vp-footer"><a href="admin-overview.html">← Admin Overview</a> · <a href="admin-departments.html">Departemen →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

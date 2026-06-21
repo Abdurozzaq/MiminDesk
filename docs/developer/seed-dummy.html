@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dummy Data Seeder — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Dummy Data Seeder</h1>
+      <p>CLI tool untuk generate data demo software-house. Berguna untuk testing UI, reports, dan demo sales.</p>
+
+      <h2>Commands</h2>
+      <pre><code># Seed dengan default (35 customers, 250 tickets, 90 days history)
+npm run seed:dummy
+
+# Custom parameters
+node src/cli/dummySeeder.js --customers=50 --tickets=500 --days=180
+
+# List seeded batches
+npm run seed:dummy:list
+
+# Rollback latest batch
+npm run seed:dummy:rollback
+
+# Rollback all dummy data
+node src/cli/dummySeeder.js --rollback=all
+
+# Rollback specific batch
+node src/cli/dummySeeder.js --rollback=&lt;batchId&gt;</code></pre>
+
+      <h2>Identifikasi Data Dummy</h2>
+      <ul>
+        <li>Customer emails: suffix <code>@dummy.mimindesk.local</code></li>
+        <li>Ticket IDs: prefix <code>DUMMY-</code></li>
+        <li>Registry disimpan di <code>SystemConfig.dummy_seeder_registry</code></li>
+      </ul>
+
+      <h2>Rollback Safety</h2>
+      <p>Rollback hanya menghapus data yang ter-track di registry batch. Data real (non-dummy) tidak terpengaruh.</p>
+
+      <h2>Prasyarat</h2>
+      <ul>
+        <li>Wizard setup sudah selesai</li>
+        <li><code>.env</code> DB connection valid</li>
+        <li>Minimal 1 IssueCategory dan Department exist</li>
+      </ul>
+
+      <h2>Generated Content (dummyData.js)</h2>
+      <p>Realistic software-house scenarios: bug reports, feature requests, deployment issues, billing inquiries, dengan varied priority dan status distribution across date range.</p>
+
+      <div class="vp-footer"><a href="backup-setup.html">← Backup</a> · <a href="permissions.html">Permissions →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

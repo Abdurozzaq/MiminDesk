@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gambaran Admin — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Admin Console — Gambaran</h1>
+      <p>Admin Console adalah panel administrasi MiminDesk, diakses via <code>/admin</code>. Hanya user dengan permission <code>manage_company</code> yang bisa masuk.</p>
+
+      <h2>Tab Admin Console</h2>
+      <table>
+        <tr><th>Tab</th><th>URL</th><th>Fungsi</th></tr>
+        <tr><td>Users</td><td><code>/admin/users</code></td><td>CRUD user internal</td></tr>
+        <tr><td>RBAC</td><td><code>/admin/rbac</code></td><td>Role & permission matrix</td></tr>
+        <tr><td>Departments</td><td><code>/admin/departments</code></td><td>CRUD departemen</td></tr>
+        <tr><td>Canned Reply</td><td><code>/admin/canned</code></td><td>Template balasan</td></tr>
+        <tr><td>System Config</td><td><code>/admin/config</code></td><td>Nama perusahaan, limit upload</td></tr>
+        <tr><td>Backup</td><td><code>/admin/backup</code></td><td>Backup & restore database</td></tr>
+        <tr><td>System Logs</td><td><code>/admin/logs</code></td><td>Log runtime, error, backup</td></tr>
+      </table>
+
+      <h2>Akses Admin</h2>
+      <ul>
+        <li>Link "Admin Console" muncul di sidebar workspace jika user punya <code>manage_company</code></li>
+        <li>Halaman admin menjalankan <code>MiminAdmin.boot()</code> — redirect ke <code>/tickets</code> jika tidak authorized</li>
+        <li>Tab RBAC butuh permission terpisah: <code>manage_roles</code> untuk edit matrix</li>
+      </ul>
+
+      <h2>Navigasi</h2>
+      <p>Admin menggunakan layout khusus dengan tab navigation horizontal di atas konten. Topbar menampilkan nama perusahaan dan toggle dark/light mode.</p>
+
+      <div class="vp-footer">Lihat panduan detail per tab di sidebar kiri.</div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

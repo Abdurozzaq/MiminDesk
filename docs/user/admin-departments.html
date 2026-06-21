@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departemen — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Departemen (Admin → Departments)</h1>
+      <p>Departemen mengorganisir user internal dan routing tiket otomatis.</p>
+
+      <h2>Departemen Default (dari Wizard)</h2>
+      <ul>
+        <li>Customer Service</li>
+        <li>IT Support</li>
+        <li>Finance</li>
+        <li>HR</li>
+        <li>Facilities</li>
+      </ul>
+
+      <h2>Operasi CRUD</h2>
+      <ul>
+        <li><strong>Create</strong> — tambah departemen baru (nama unik)</li>
+        <li><strong>Rename</strong> — ubah nama departemen</li>
+        <li><strong>Delete</strong> — soft-delete (paranoid). Tiket existing tetap reference dept lama</li>
+      </ul>
+
+      <h2>Hubungan dengan Tiket</h2>
+      <ul>
+        <li>Setiap user internal punya <code>departmentId</code></li>
+        <li>Tiket baru di-route ke dept yang namanya match kategori issue</li>
+        <li>Delegasi tiket mengubah <code>assignedDepartmentId</code></li>
+        <li>Notifikasi tiket baru dikirim ke semua user di dept assigned</li>
+      </ul>
+
+      <div class="vp-footer"><a href="admin-users.html">← Users</a> · <a href="admin-rbac.html">RBAC →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

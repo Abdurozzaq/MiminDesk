@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup & pg_dump — Developer</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Backup & pg_dump Setup</h1>
+
+      <h2>CLI Install pg_dump</h2>
+      <pre><code>npm run setup:pgdump
+# Force reinstall
+node scripts/setup-pgdump.js --force</code></pre>
+      <p>Script detects PostgreSQL server version via connection, downloads matching portable binary to:</p>
+      <ul>
+        <li><code>tools/postgresql/win32/</code> — Windows</li>
+        <li><code>tools/postgresql/linux/</code> — Linux</li>
+      </ul>
+
+      <h2>Override pg_dump Path</h2>
+      <pre><code>PG_DUMP_PATH=/usr/bin/pg_dump</code></pre>
+
+      <h2>Backup Module Architecture</h2>
+      <pre><code>backupScheduler.js   → node-cron, reads SystemConfig backup_schedule_config
+backupService.js     → pg_dump, zip (archiver), SFTP/FTP upload
+backupRunJob.js      → async job with progress tracking
+backupController.js  → API handlers
+pgDumpPortable.js    → download/install portable pg_dump
+pgDumpInstallJob.js  → async install job progress</code></pre>
+
+      <h2>Backup Config JSON Structure</h2>
+      <pre><code>{
+  "enabled": true,
+  "schedule": "daily_2am",
+  "includeProjectFiles": true,
+  "local": {
+    "enabled": true,
+    "retentionCount": 7
+  },
+  "sftp": {
+    "enabled": false,
+    "host": "", "port": 22,
+    "username": "", "password": "",
+    "remotePath": "/backups"
+  },
+  "ftp": { ... }
+}</code></pre>
+
+      <h2>Backup API Endpoints</h2>
+      <p>All require <code>manage_company</code> permission. See <a href="api-admin.html">Admin API</a>.</p>
+
+      <h2>Job State Files</h2>
+      <ul>
+        <li><code>backups/.backup-run-job.json</code> — active backup job state</li>
+        <li><code>tools/postgresql/.install-job.json</code> — pg_dump install job</li>
+      </ul>
+
+      <div class="vp-footer"><a href="database.html">← Database</a> · <a href="seed-dummy.html">Dummy Seeder →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

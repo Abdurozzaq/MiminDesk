@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalasi — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Instalasi MiminDesk</h1>
+      <p>Panduan instalasi untuk pengguna non-developer. Anda hanya perlu mengikuti langkah-langkah berikut di komputer/server yang akan menjalankan MiminDesk.</p>
+
+      <h2>Persyaratan Sistem</h2>
+      <table>
+        <tr><th>Komponen</th><th>Versi Minimum</th><th>Keterangan</th></tr>
+        <tr><td>Node.js</td><td>18.x atau lebih baru</td><td><a href="https://nodejs.org">nodejs.org</a></td></tr>
+        <tr><td>PostgreSQL</td><td>12+</td><td>Database wajib — buat database kosong baru</td></tr>
+        <tr><td>npm</td><td>9+</td><td>Termasuk dengan Node.js</td></tr>
+        <tr><td>Browser</td><td>Chrome, Firefox, Edge terbaru</td><td>Untuk akses web UI</td></tr>
+        <tr><td>OS</td><td>Windows, Linux, macOS</td><td>Server atau PC lokal</td></tr>
+      </table>
+
+      <div class="vp-warning">
+        <div class="vp-warning-title">Penting tentang Database</div>
+        Gunakan <strong>database PostgreSQL kosong/baru</strong> untuk instalasi pertama. Setup wizard akan gagal jika database sudah berisi data dari instalasi MiminDesk sebelumnya.
+      </div>
+
+      <h2>Langkah Instalasi</h2>
+      <ol class="vp-steps">
+        <li>
+          <strong>Download source code</strong>
+          <p>Clone atau download ZIP dari repository GitHub, lalu extract ke folder pilihan Anda.</p>
+          <pre><code>git clone https://github.com/your-org/mimindesk.git
+cd mimindesk</code></pre>
+        </li>
+        <li>
+          <strong>Jalankan installer otomatis</strong>
+          <p>Installer akan menginstall dependencies npm, membuat folder yang diperlukan, dan compile CSS Tailwind.</p>
+          <pre><code>npm run install:app</code></pre>
+          <p>Installer membuat folder: <code>logs/</code>, <code>backups/</code>, <code>src/public/dist/</code>, dan file <code>.env</code> default.</p>
+        </li>
+        <li>
+          <strong>Siapkan PostgreSQL</strong>
+          <p>Buat database baru, contoh:</p>
+          <pre><code>CREATE DATABASE mimindesk;</code></pre>
+          <p>Catat: host, port (5432), username, password, nama database.</p>
+        </li>
+        <li>
+          <strong>Edit file .env</strong> (opsional sebelum wizard)
+          <pre><code>PORT=3000
+JWT_SECRET=ubah-dengan-string-acak-panjang
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=mimindesk</code></pre>
+          <p>Wizard juga bisa menulis ulang <code>.env</code> saat setup pertama.</p>
+        </li>
+        <li>
+          <strong>Jalankan server</strong>
+          <pre><code>npm run dev</code></pre>
+          <p>Output sukses: <code>MIMINTICKET SERVER STARTED ON PORT 3000</code></p>
+        </li>
+        <li>
+          <strong>Buka browser</strong>
+          <p>Kunjungi <code>http://localhost:3000</code> — Anda akan diarahkan ke Setup Wizard.</p>
+        </li>
+      </ol>
+
+      <h2>Apa yang Dilakukan Installer?</h2>
+      <ul>
+        <li><code>npm install</code> — install semua package Node.js</li>
+        <li>Membuat direktori <code>logs/</code>, <code>backups/</code>, <code>tools/postgresql/</code></li>
+        <li>Generate <code>tailwind.config.js</code> jika belum ada</li>
+        <li>Compile Tailwind CSS ke <code>src/public/dist/style.css</code></li>
+        <li>Membuat file <code>.env</code> template jika belum ada</li>
+      </ul>
+
+      <h2>Setelah Instalasi</h2>
+      <p>Lanjutkan ke <a href="wizard-setup.html">Setup Wizard</a> untuk konfigurasi lengkap sistem.</p>
+
+      <div class="vp-info">
+        <div class="vp-info-title">Opsional setelah setup selesai</div>
+        <ul style="margin:0;padding-left:20px;">
+          <li><strong>Admin &gt; Backup</strong> — install portable pg_dump untuk backup database</li>
+          <li><strong>Admin &gt; Logs</strong> — pantau log runtime, backup, error</li>
+        </ul>
+      </div>
+
+      <div class="vp-footer"><a href="index.html">← Pengenalan</a> · <a href="wizard-setup.html">Setup Wizard →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

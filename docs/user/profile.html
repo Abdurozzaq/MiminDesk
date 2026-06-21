@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Akun — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Profil Akun</h1>
+      <p>Halaman profil (<code>/profile</code>) menampilkan informasi akun dan memungkinkan upload avatar.</p>
+
+      <h2>Informasi yang Ditampilkan</h2>
+      <ul>
+        <li>Nama lengkap</li>
+        <li>Email</li>
+        <li>Role (Super Admin, Agent, Customer, dll.)</li>
+        <li>Department</li>
+        <li>Avatar</li>
+      </ul>
+
+      <h2>Upload Avatar</h2>
+      <ol>
+        <li>Klik area avatar atau tombol upload</li>
+        <li>Pilih gambar (JPG, PNG, WebP)</li>
+        <li>Gunakan <strong>Cropper.js</strong> untuk crop area foto</li>
+        <li>Simpan — avatar tersimpan di <code>src/public/uploads/</code></li>
+      </ol>
+      <p>Batas ukuran avatar: <strong>2 MB</strong> (hardcoded, terpisah dari limit lampiran tiket).</p>
+
+      <h2>Dark/Light Mode</h2>
+      <p>Toggle tema tersedia di topbar. Preferensi disimpan di <code>localStorage.theme</code> dan diterapkan sebelum halaman render (anti-flash).</p>
+
+      <div class="vp-footer"><a href="notifications.html">← Notifikasi</a> · <a href="reports.html">Laporan →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

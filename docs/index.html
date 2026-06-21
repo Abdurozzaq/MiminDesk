@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiminDesk Documentation</title>
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body>
+  <nav class="vp-nav">
+    <div class="vp-nav-inner">
+      <a class="vp-nav-title" href="index.html">
+        <span class="vp-logo">MD</span>
+        MiminDesk Docs
+      </a>
+      <div class="vp-nav-links">
+        <a class="vp-nav-link" href="user/index.html">Pengguna</a>
+        <a class="vp-nav-link" href="developer/index.html">Developer</a>
+        <a class="vp-nav-link" href="contributor/index.html">Kontributor</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="vp-content-wide" style="max-width:960px;margin:0 auto;padding-top:calc(var(--vp-nav-height) + 48px);">
+    <div class="vp-hero">
+      <h1>MiminDesk Documentation</h1>
+      <p>Sistem helpdesk enterprise self-hosted untuk manajemen tiket support. Pilih jalur dokumentasi sesuai peran Anda.</p>
+    </div>
+
+    <div class="vp-card-grid">
+      <a class="vp-card" href="user/index.html">
+        <div class="vp-card-icon">👤</div>
+        <h3>Panduan Pengguna</h3>
+        <p>Untuk admin, agent, dan customer yang ingin memakai MiminDesk tanpa perlu coding. Instalasi, setup wizard, tiket, admin console, backup.</p>
+      </a>
+      <a class="vp-card" href="developer/index.html">
+        <div class="vp-card-icon">⚙️</div>
+        <h3>Panduan Developer</h3>
+        <p>Untuk developer yang deploy, konfigurasi, integrasi API, database PostgreSQL, environment variables, dan operasional production.</p>
+      </a>
+      <a class="vp-card" href="contributor/index.html">
+        <div class="vp-card-icon">🔧</div>
+        <h3>Panduan Kontributor</h3>
+        <p>Untuk developer yang ingin customize, extend fitur, atau berkontribusi ke repository GitHub. Arsitektur, modul, pola kode, styling.</p>
+      </a>
+    </div>
+
+    <h2>Tentang MiminDesk</h2>
+    <p><strong>MiminDesk</strong> (package: <code>miminticket</code>) adalah sistem manajemen tiket support berbasis web dengan fitur:</p>
+    <ul>
+      <li><strong>Setup Wizard</strong> — instalasi pertama kali via browser, otomatis seed database</li>
+      <li><strong>RBAC</strong> — role-based access control dengan 5 role default + custom role</li>
+      <li><strong>Ticket Lifecycle</strong> — create, reply, delegate, status, flag, audit trail</li>
+      <li><strong>Admin Console</strong> — users, departments, canned responses, config, backup, logs</li>
+      <li><strong>Reports</strong> — laporan tiket dengan filter dan export CSV</li>
+      <li><strong>Backup</strong> — scheduled backup lokal/SFTP/FTP dengan portable pg_dump</li>
+    </ul>
+
+    <h2>Tech Stack</h2>
+    <table>
+      <tr><th>Komponen</th><th>Teknologi</th></tr>
+      <tr><td>Backend</td><td>Node.js, Express 4</td></tr>
+      <tr><td>Database</td><td>PostgreSQL + Sequelize ORM</td></tr>
+      <tr><td>Frontend</td><td>EJS templates, vanilla JS, Tailwind CSS</td></tr>
+      <tr><td>Auth</td><td>JWT (httpOnly cookie), bcrypt</td></tr>
+      <tr><td>Scheduler</td><td>node-cron (backup otomatis)</td></tr>
+    </table>
+
+    <h2>Quick Start</h2>
+    <pre><code># Clone repository
+git clone &lt;repo-url&gt; mimindesk
+cd mimindesk
+
+# Install dependencies & build CSS
+npm run install:app
+
+# Edit .env dengan kredensial PostgreSQL
+# Jalankan server
+npm run dev
+
+# Buka browser
+http://localhost:3000</code></pre>
+
+    <div class="vp-footer">
+      MiminDesk Documentation &mdash; Support Ticket Management System v1.0.0
+    </div>
+  </main>
+</body>
+</html>

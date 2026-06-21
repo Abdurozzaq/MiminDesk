@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registrasi — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Login & Registrasi</h1>
+
+      <h2>Login (<code>/login</code>)</h2>
+      <p>Masuk ke MiminDesk dengan email dan password. Setelah login sukses:</p>
+      <ul>
+        <li>Token JWT disimpan di <strong>cookie httpOnly</strong> (aman, tidak bisa diakses JavaScript)</li>
+        <li>Session berlaku <strong>24 jam</strong></li>
+        <li>Redirect ke <code>/tickets</code> (workspace)</li>
+      </ul>
+
+      <h3>Langkah Login</h3>
+      <ol>
+        <li>Buka <code>http://localhost:3000/login</code></li>
+        <li>Masukkan email dan password</li>
+        <li>Klik <strong>Sign In</strong></li>
+      </ol>
+
+      <h3>Logout</h3>
+      <p>Klik tombol logout di sidebar workspace. Cookie token dihapus dan Anda diarahkan ke halaman login.</p>
+
+      <h2>Registrasi Customer (<code>/register</code>)</h2>
+      <p>Halaman registrasi publik untuk user eksternal (customer) yang ingin membuat akun sendiri.</p>
+      <table>
+        <tr><th>Field</th><th>Keterangan</th></tr>
+        <tr><td>Name</td><td>Nama lengkap</td></tr>
+        <tr><td>Email</td><td>Harus unik di sistem</td></tr>
+        <tr><td>Password</td><td>Minimal 8 karakter</td></tr>
+      </table>
+      <p>Akun baru otomatis mendapat role <strong>Customer</strong> dengan permission:</p>
+      <ul>
+        <li><code>view_tickets</code> — lihat tiket milik sendiri</li>
+        <li><code>create_tickets</code> — buat tiket baru</li>
+        <li><code>reply_tickets</code> — balas tiket milik sendiri</li>
+      </ul>
+
+      <div class="vp-info">
+        <div class="vp-info-title">Perbedaan Customer vs Internal User</div>
+        <strong>Customer</strong> hanya melihat tiket yang mereka buat (<code>reporterId</code> = user id).<br>
+        <strong>Internal user</strong> (Agent, Staff, Admin) melihat semua tiket di organisasi.
+      </div>
+
+      <h2>User Internal (Agent, Admin, dll.)</h2>
+      <p>User internal <strong>tidak</strong> mendaftar via halaman register. Super Admin membuatnya di:</p>
+      <p><strong>Admin Console → Users → Create User</strong> (<a href="admin-users.html">panduan lengkap</a>)</p>
+      <p>Saat membuat user internal, pilih:</p>
+      <ul>
+        <li>Role (Super Admin, Agent, Staff, dll.)</li>
+        <li>Department (IT Support, Customer Service, dll.)</li>
+      </ul>
+
+      <h2>Session & Keamanan</h2>
+      <ul>
+        <li>Password di-hash dengan bcrypt (10 rounds)</li>
+        <li>JWT secret dari environment variable <code>JWT_SECRET</code></li>
+        <li>Session invalid jika user dihapus atau token expired</li>
+        <li>Halaman API mengembalikan JSON 401; halaman web redirect ke login</li>
+      </ul>
+
+      <h2>Dark/Light Mode</h2>
+      <p>Di halaman login/register, preferensi tema mengikuti <code>localStorage.theme</code> atau system preference. Toggle tersedia setelah login di topbar workspace.</p>
+
+      <div class="vp-footer"><a href="wizard-setup.html">← Setup Wizard</a> · <a href="tickets.html">Manajemen Tiket →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

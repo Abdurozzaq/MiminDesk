@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengenalan Developer — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="developer">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link active" href="index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Panduan Developer</h1>
+      <p>Dokumentasi teknis untuk developer yang <strong>deploy, konfigurasi, integrasi API</strong>, dan mengoperasikan MiminDesk di environment development atau production.</p>
+
+      <h2>Tech Stack Detail</h2>
+      <table>
+        <tr><th>Layer</th><th>Stack</th><th>Version</th></tr>
+        <tr><td>Runtime</td><td>Node.js</td><td>18+ recommended</td></tr>
+        <tr><td>HTTP</td><td>Express</td><td>4.19</td></tr>
+        <tr><td>ORM</td><td>Sequelize</td><td>6.37</td></tr>
+        <tr><td>Database</td><td>PostgreSQL</td><td>12+</td></tr>
+        <tr><td>Views</td><td>EJS + express-ejs-layouts</td><td>3.x</td></tr>
+        <tr><td>CSS</td><td>Tailwind CSS 3.4</td><td>Compiled to dist/style.css</td></tr>
+        <tr><td>Auth</td><td>jsonwebtoken + bcryptjs</td><td>Cookie-based JWT</td></tr>
+        <tr><td>Scheduler</td><td>node-cron</td><td>Backup automation</td></tr>
+        <tr><td>Upload</td><td>multer</td><td>Ticket attachments, avatars</td></tr>
+        <tr><td>Backup</td><td>archiver, ssh2-sftp-client, basic-ftp</td><td>ZIP + remote upload</td></tr>
+      </table>
+
+      <h2>Arsitektur Singkat</h2>
+      <pre><code>Browser (EJS + Vanilla JS)
+        ↕ HTTP (pages + /api/*)
+Express Server (src/server.js)
+        ↕
+Modules (auth, tickets, wizard, backup, ...)
+        ↕
+Sequelize ORM (src/config/database.js)
+        ↕
+PostgreSQL</code></pre>
+
+      <h2>NPM Scripts</h2>
+      <table>
+        <tr><th>Script</th><th>Command</th><th>Fungsi</th></tr>
+        <tr><td><code>start</code> / <code>dev</code></td><td><code>node src/server.js</code></td><td>Jalankan server</td></tr>
+        <tr><td><code>install:app</code></td><td><code>node installer.js</code></td><td>First-time setup</td></tr>
+        <tr><td><code>tailwind</code></td><td>watch compile CSS</td><td>Development styling</td></tr>
+        <tr><td><code>seed:dummy</code></td><td>dummy seeder</td><td>Generate demo data</td></tr>
+        <tr><td><code>setup:pgdump</code></td><td>pg_dump installer</td><td>Portable backup tool</td></tr>
+      </table>
+
+      <h2>Global State: dbState</h2>
+      <p>Singleton di <code>src/config/database.js</code>:</p>
+      <pre><code>dbState.sequelize    // Sequelize instance
+dbState.models       // { User, Ticket, Role, ... }
+dbState.isConnected  // PG connection OK
+dbState.isInitialized // wizard completed
+dbState.reconnect(config) // reconnect with new credentials</code></pre>
+
+      <h2>Entry Points</h2>
+      <ul>
+        <li><code>src/server.js</code> — main application</li>
+        <li><code>installer.js</code> — automated first install</li>
+        <li><code>src/cli/dummySeeder.js</code> — CLI data seeder</li>
+        <li><code>scripts/setup-pgdump.js</code> — pg_dump setup CLI</li>
+      </ul>
+
+      <div class="vp-info">
+        <div class="vp-info-title">Ingin modify source code?</div>
+        Lihat <a href="../contributor/index.html">Panduan Kontributor</a> untuk arsitektur detail, pola modul, dan workflow kontribusi GitHub.
+      </div>
+
+      <div class="vp-footer"><a href="installation.html">Instalasi & Build →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

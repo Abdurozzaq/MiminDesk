@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifikasi — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content">
+      <h1>Notifikasi In-App</h1>
+      <p>MiminDesk menyediakan notifikasi internal di workspace untuk memberi tahu user tentang aktivitas tiket.</p>
+
+      <h2>Mengakses Notifikasi</h2>
+      <p>Di halaman workspace (<code>/tickets</code>, <code>/profile</code>, dll.), klik icon <strong>lonceng</strong> di topbar kanan untuk membuka drawer notifikasi.</p>
+
+      <h2>Event yang Memicu Notifikasi</h2>
+      <table>
+        <tr><th>Event</th><th>Penerima</th></tr>
+        <tr><td>Tiket baru dibuat</td><td>Semua user di departemen assigned</td></tr>
+        <tr><td>Balasan baru</td><td>Reporter (jika agent yang balas) atau Agent assigned (jika customer yang balas)</td></tr>
+        <tr><td>Status berubah</td><td>Reporter tiket</td></tr>
+        <tr><td>Delegasi tiket</td><td>Agent assigned atau semua user di dept tujuan</td></tr>
+      </table>
+
+      <h2>Mark as Read</h2>
+      <p>Klik notifikasi atau gunakan aksi mark-read untuk menandai sudah dibaca. Notifikasi unread ditampilkan dengan badge counter di icon lonceng.</p>
+
+      <h2>API (Referensi)</h2>
+      <pre><code>GET  /api/tickets/notifications/active
+PATCH /api/tickets/notifications/:id/read</code></pre>
+
+      <div class="vp-footer"><a href="tickets.html">← Tiket</a> · <a href="profile.html">Profil →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>
