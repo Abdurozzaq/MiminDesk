@@ -1,0 +1,99 @@
+            <div class="space-y-6">
+                <!-- Canned Reply Form -->
+                <section class="space-y-4">
+                    <div class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                        <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// Add Canned Reply Template</h3>
+                        <form id="create-canned-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+                            <div>
+                                <label class="retro-label">Template Title</label>
+                                <input type="text" id="cannedTitle" class="retro-input text-xs py-2" placeholder="e.g. Greetings Template" required autocomplete="off">
+                            </div>
+                            <div>
+                                <label class="retro-label">Template Content (Plain Text)</label>
+                                <textarea id="cannedContent" rows="4" class="retro-input resize-none text-xs" placeholder="Welcome back, we will process your ticket..." required></textarea>
+                            </div>
+                            <div id="canned-notice" class="text-xs font-bold hidden p-3 rounded-lg"></div>
+                            <button type="submit" class="w-full neumorph-btn-cyan text-xs font-bold py-2.5 uppercase tracking-wider font-mono">Save Template</button>
+                        </form>
+                    </div>
+
+                    <!-- Server-Side Datatable -->
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono">Active Templates CMS</h3>
+                        
+                        <div class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                            <div class="admin-datatable-toolbar">
+                                <div class="flex items-center space-x-2 text-xs text-slate-500">
+                                    <span>Show</span>
+                                    <select id="limit-select" class="retro-input py-1 px-2 text-xs w-16" onchange="changeLimit(this.value)">
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                    </select>
+                                    <span>entries</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs w-full sm:w-auto text-slate-500">
+                                    <span class="shrink-0">Search:</span>
+                                    <input type="text" id="search-input" class="retro-input text-xs w-full sm:w-48 py-1.5" placeholder="Type title or content..." oninput="handleSearch(this.value)">
+                                </div>
+                            </div>
+
+                            <div class="admin-table-wrap">
+                                <table class="admin-table">
+                                    <thead class="bg-slate-50 dark:bg-slate-900/50 text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+                                        <tr>
+                                            <th onclick="changeSort('title')" class="px-4 py-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 select-none">
+                                                Template Title <span id="sort-title-icon" class="ml-1">↕</span>
+                                            </th>
+                                            <th onclick="changeSort('content')" class="px-4 py-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 select-none">
+                                                Content Preview <span id="sort-content-icon" class="ml-1">↕</span>
+                                            </th>
+                                            <th class="px-4 py-3 text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="canned-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                                        <tr>
+                                            <td colspan="3" class="px-4 py-6 text-center text-slate-400 italic">Loading canned templates...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="admin-datatable-footer">
+                                <div>
+                                    Showing <span id="dt-start" class="font-bold">0</span> to <span id="dt-end" class="font-bold">0</span> of <span id="dt-total" class="font-bold">0</span> entries
+                                </div>
+                                <div id="pagination-controls" class="admin-pagination">
+                                    <!-- Pagination buttons -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+<!-- Edit Canned Reply Modal -->
+<div id="edit-canned-modal" class="hidden admin-modal">
+        <div class="admin-modal-panel">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
+                <h3 class="text-xs font-bold uppercase tracking-wider font-mono text-orange-600 dark:text-orange-500">// Edit Canned Reply</h3>
+                <button onclick="closeEditCannedModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-250 text-sm">✖</button>
+            </div>
+            <form id="edit-canned-form" class="p-4 space-y-4 text-slate-700 dark:text-slate-200">
+                <input type="hidden" id="editCannedId">
+                <div>
+                    <label class="retro-label">Template Title</label>
+                    <input type="text" id="editCannedTitle" class="retro-input text-xs py-2" required autocomplete="off">
+                </div>
+                <div>
+                    <label class="retro-label">Template Content</label>
+                    <textarea id="editCannedContent" rows="4" class="retro-input resize-none text-xs" required></textarea>
+                </div>
+                <div id="edit-canned-notice" class="text-xs font-bold hidden p-2 rounded"></div>
+                <div class="admin-modal-actions">
+                    <button type="button" onclick="closeEditCannedModal()" class="neumorph-btn text-[10px] py-2 px-4 font-bold uppercase tracking-wider font-mono">Batal</button>
+                    <button type="submit" class="neumorph-btn-cyan text-[10px] py-2 px-5 font-bold uppercase tracking-wider font-mono">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>

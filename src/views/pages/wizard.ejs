@@ -1,0 +1,172 @@
+<div class="w-full max-w-lg flex justify-end mb-4">
+    <button onclick="toggleTheme()" id="theme-toggle" class="p-2 rounded-lg neumorph-btn text-xs font-semibold select-none">
+        Toggle Mode
+    </button>
+</div>
+
+<div class="w-full max-w-lg glass-card">
+    <div class="text-center mb-6">
+        <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">MiminDesk Setup</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Initialize your helpdesk — tickets, RBAC, attachments & admin config</p>
+    </div>
+
+    <div id="loading" class="text-center text-orange-600 py-8 hidden">
+        <p class="animate-pulse text-sm font-medium tracking-wide">Setting up database & seed data...</p>
+    </div>
+
+    <form id="wizard-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <h2 class="text-xs font-bold text-orange-600 dark:text-orange-500 mb-1 uppercase tracking-wider">Database</h2>
+            <p class="text-[10px] text-slate-400 mb-3 font-mono">PostgreSQL connection — database must be new or empty (setup fails if data already exists)</p>
+            <div class="space-y-3">
+                <div>
+                    <label class="retro-label">Host</label>
+                    <input type="text" id="dbHost" class="retro-input text-xs" value="localhost" required>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="col-span-1">
+                        <label class="retro-label">Port</label>
+                        <input type="number" id="dbPort" class="retro-input text-xs" value="5432" required>
+                    </div>
+                    <div class="col-span-2">
+                        <label class="retro-label">Database Name</label>
+                        <input type="text" id="dbName" class="retro-input text-xs" value="mimindesk" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="retro-label">User</label>
+                        <input type="text" id="dbUser" class="retro-input text-xs" value="postgres" required>
+                    </div>
+                    <div>
+                        <label class="retro-label">Password</label>
+                        <input type="password" id="dbPassword" class="retro-input text-xs" value="postgres" required>
+                    </div>
+                </div>
+                <div id="db-check-result" class="hidden text-[10px] font-mono rounded-lg border p-2"></div>
+                <button type="button" id="btn-check-database" onclick="checkDatabase()" class="neumorph-btn opacity-80 py-1.5 px-3 text-[10px] font-bold uppercase font-mono">
+                    Test Database Connection
+                </button>
+            </div>
+        </div>
+
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <h2 class="text-xs font-bold text-orange-600 dark:text-orange-500 mb-1 uppercase tracking-wider">Company & Branding</h2>
+            <p class="text-[10px] text-slate-400 mb-3 font-mono">Shown in sidebar, login page & admin system config</p>
+            <div class="space-y-3">
+                <div>
+                    <label class="retro-label">Company / Brand Name</label>
+                    <input type="text" id="companyName" class="retro-input text-xs" placeholder="e.g. Acme Corporation" required>
+                </div>
+                <div>
+                    <label class="retro-label">Default Max Attachment Size (MB)</label>
+                    <input type="number" id="maxFileSizeMB" class="retro-input text-xs" min="1" max="50" value="5" required>
+                    <p class="text-[9px] text-slate-400 mt-1 font-mono">Ticket uploads: images, PDF, Office docs (configurable later in Admin)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <h2 class="text-xs font-bold text-orange-600 dark:text-orange-500 mb-1 uppercase tracking-wider">Ticket Categories</h2>
+            <p class="text-[10px] text-slate-400 mb-3 font-mono">General helpdesk categories — used when creating tickets</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="categories" value="General Support" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>General Support</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="categories" value="IT & Technical" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>IT & Technical</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="categories" value="Account & Billing" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>Account & Billing</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="categories" value="Facilities & Admin" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>Facilities & Admin</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="categories" value="HR & Internal" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>HR & Internal</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="categories" value="Product & Service" class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>Product & Service</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <h2 class="text-xs font-bold text-orange-600 dark:text-orange-500 mb-1 uppercase tracking-wider">Common Request Types</h2>
+            <p class="text-[10px] text-slate-400 mb-3 font-mono">Used for system presets & sample canned reply templates</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="caseTypes" value="General Inquiry" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>General Inquiry</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="caseTypes" value="Technical Issue" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>Technical Issue</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="caseTypes" value="Service Request" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>Service Request</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                    <input type="checkbox" name="caseTypes" value="Bug Report" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>Bug Report</span>
+                </label>
+                <label class="flex items-center space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-2 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50 sm:col-span-2">
+                    <input type="checkbox" name="caseTypes" value="Feedback & Complaint" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                    <span>Feedback & Complaint</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-3 text-[10px] text-slate-500 dark:text-slate-400 space-y-1 font-mono">
+            <p class="font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Auto-seeded on launch:</p>
+            <p>• 5 departments · 5 RBAC roles · 5 canned reply templates</p>
+            <p>• Ticket categories · brand name · file upload config · backup defaults</p>
+            <p>• Ticket reports permission for admin roles</p>
+            <p class="text-amber-700 dark:text-amber-400">After setup: Admin → Backup (pg_dump) · Logs · npm run seed:dummy</p>
+        </div>
+
+        <div class="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <h2 class="text-xs font-bold text-orange-600 dark:text-orange-500 mb-1 uppercase tracking-wider">Demo Users (Optional)</h2>
+            <p class="text-[10px] text-slate-400 mb-3 font-mono">Sample agent & customer accounts for testing — skip on production</p>
+            <label class="flex items-start space-x-2 rounded-lg border border-slate-200 dark:border-slate-800 p-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                <input type="checkbox" id="seedDemoUsers" name="seedDemoUsers" class="mt-0.5 rounded border-slate-300 text-orange-600 focus:ring-orange-500">
+                <span class="text-xs">
+                    <span class="font-semibold block text-slate-700 dark:text-slate-200">Include demo users</span>
+                    <span class="text-[10px] text-slate-400 font-mono block mt-1">agent@demo.local · customer@demo.local · password: demo1234</span>
+                </span>
+            </label>
+        </div>
+
+        <div class="pb-2">
+            <h2 class="text-xs font-bold text-orange-600 dark:text-orange-500 mb-3 uppercase tracking-wider">Super Admin Account</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="retro-label">Admin Email</label>
+                    <input type="email" id="adminEmail" class="retro-input text-xs" placeholder="admin@company.com" required>
+                </div>
+                <div>
+                    <label class="retro-label">Admin Password</label>
+                    <input type="password" id="adminPassword" class="retro-input text-xs" placeholder="••••••••" minlength="8" required autocomplete="new-password">
+                </div>
+                <div>
+                    <label class="retro-label">Confirm Password</label>
+                    <input type="password" id="adminPasswordConfirm" class="retro-input text-xs" placeholder="••••••••" minlength="8" required autocomplete="new-password">
+                    <p id="password-match-hint" class="hidden text-[10px] font-mono mt-1 text-red-600 dark:text-red-400">Passwords do not match.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-msg" class="text-xs text-red-650 dark:text-red-400 hidden font-bold"></div>
+
+        <button type="submit" class="w-full neumorph-btn-cyan mt-2 font-bold py-2.5">
+            Launch MiminDesk
+        </button>
+    </form>
+</div>

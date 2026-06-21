@@ -1,0 +1,8 @@
+<script src="/js/core/theme.js"></script>
+<script src="/js/core/shell.js"></script>
+<% if (typeof useAdminShell !== 'undefined' && useAdminShell) { %>
+<script src="/js/core/admin-shell.js"></script>
+<% } %>
+<% if (typeof pageScripts !== 'undefined' && pageScripts) { pageScripts.forEach(function(src) { %>
+<script src="<%= src %>"></script>
+<% }); } %>

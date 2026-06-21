@@ -1,0 +1,25 @@
+<%
+  const tab = typeof activeTab !== 'undefined' ? activeTab : 'users';
+  const tabs = [
+    { id: 'users', label: 'Users', href: '/admin/users' },
+    { id: 'rbac', label: 'RBAC Config', href: '/admin/rbac' },
+    { id: 'departments', label: 'Departments', href: '/admin/departments' },
+    { id: 'canned', label: 'Canned Reply', href: '/admin/canned' },
+    { id: 'config', label: 'System Config', href: '/admin/config' },
+    { id: 'backup', label: 'Backup', href: '/admin/backup' },
+    { id: 'logs', label: 'Logs', href: '/admin/logs' }
+  ];
+%>
+<div class="admin-nav-mobile">
+    <label class="retro-label">Admin Section</label>
+    <select class="retro-input py-2.5 text-xs" onchange="window.location.href=this.value">
+        <% tabs.forEach(function(t) { %>
+        <option value="<%= t.href %>" <%= tab === t.id ? 'selected' : '' %>><%= t.label %></option>
+        <% }); %>
+    </select>
+</div>
+<div class="admin-tabs-desktop">
+    <% tabs.forEach(function(t) { %>
+    <button onclick="window.location.href='<%= t.href %>'" class="admin-tab-btn <%= tab === t.id ? 'neumorph-btn-cyan' : 'neumorph-btn opacity-60' %>"><%= t.label %></button>
+    <% }); %>
+</div>

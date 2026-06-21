@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex transition-colors duration-200">
+<%- include('../partials/sidebar-backdrop') %>
+<%- include('../partials/sidebar', { sidebarVariant: 'admin' }) %>
+<div class="app-main">
+<%- include('../partials/admin-topbar') %>
+<main class="admin-main">
+<%- include('../partials/admin-nav', { activeTab: typeof activeTab !== 'undefined' ? activeTab : 'users' }) %>
+<%- body %>
+</main>
+</div>
+<%- include('../partials/scripts', { useAdminShell: true, pageScripts: typeof pageScripts !== 'undefined' ? pageScripts : [] }) %>
+</body>
+</html>

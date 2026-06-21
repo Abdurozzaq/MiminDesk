@@ -1,0 +1,125 @@
+            <!-- Ticket Info Panel -->
+            <section class="glass-card p-4 text-xs space-y-3">
+                <div class="flex justify-between items-center">
+                    <span id="ticket-category" class="font-semibold text-orange-600 dark:text-orange-500">Category: Loading...</span>
+                    <span id="ticket-status" class="px-2.5 py-0.5 border rounded-full uppercase font-semibold text-[8px] tracking-wider">Loading...</span>
+                </div>
+                <h2 id="ticket-title" class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">Loading...</h2>
+                <div id="ticket-description" class="text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-100 dark:border-slate-850 font-sans leading-relaxed">
+                    Loading description...
+                </div>
+                
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center pt-2.5 border-t border-slate-200/50 dark:border-slate-800/60 gap-3">
+                    <span id="ticket-priority" class="text-slate-400">Urgency: Loading...</span>
+                    
+                    <div class="flex space-x-1.5">
+                        <button id="flag-btn" onclick="toggleFlag()" class="hidden border border-slate-300 dark:border-slate-700 hover:border-red-400 rounded px-2.5 py-1 text-[9px] font-bold">
+                            MARK / FLAG
+                        </button>
+                        <button id="close-ticket-btn" onclick="closeTicket()" class="hidden neumorph-btn-magenta py-1 px-2 text-[9px]">
+                            Close Ticket
+                        </button>
+                    </div>
+
+                    <div id="admin-status-area" class="hidden flex items-center space-x-1">
+                        <span class="text-slate-400 text-[9px] font-semibold">STATUS:</span>
+                        <select id="admin-status-select" onchange="updateTicketStatus(this.value)" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-750 text-orange-700 dark:text-orange-500 rounded-md px-1.5 py-0.5 text-[9px] focus:outline-none">
+                            <option value="open">Open</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ticket Attachments Panel -->
+            <section id="attachments-panel" class="hidden glass-card p-4 text-xs space-y-2">
+                <h3 class="font-bold text-slate-855 dark:text-slate-350 tracking-wide uppercase text-[10px]">// Attachments</h3>
+                <div id="attachments-list" class="space-y-1"></div>
+            </section>
+
+            <!-- Ticket Routing & Escalation Panel -->
+            <section id="escalation-panel" class="hidden glass-card p-4 text-xs space-y-3">
+                <h3 class="font-bold text-slate-855 dark:text-slate-350 tracking-wide uppercase text-[10px]">// Ticket Routing & Escalation</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="retro-label">Target Dept</label>
+                        <select id="delegate-dept-select" onchange="loadDeptUsers(this.value)" class="retro-input text-xs py-1">
+                            <option value="" disabled selected>Select Dept</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="retro-label">Assign Agent</label>
+                        <select id="delegate-agent-select" class="retro-input text-xs py-1">
+                            <option value="" selected>No Agent (Group Assign)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="delegateTicket()" class="w-full neumorph-btn text-[10px] py-1.5 bg-slate-50 dark:bg-slate-800 text-orange-655 dark:text-orange-500 font-bold border border-slate-200 dark:border-slate-700">
+                    ESCALATE TICKET
+                </button>
+            </section>
+
+            <!-- Navigation Tabs -->
+            <div class="grid grid-cols-2 gap-2">
+                <button id="tab-discussion" onclick="switchDetailTab('discussion')" class="neumorph-btn-cyan text-[10px] py-1.5">
+                    Discussion Thread
+                </button>
+                <button id="tab-audit" onclick="switchDetailTab('audit')" class="neumorph-btn text-[10px] py-1.5 opacity-60">
+                    Jejak Audit / Timeline
+                </button>
+            </div>
+
+            <!-- Thread & Audit Views -->
+            <div class="flex-grow flex flex-col overflow-hidden min-h-[300px]">
+                <!-- View A: Discussion Thread -->
+                <div id="view-discussion" class="flex-grow flex flex-col border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 rounded-xl p-3 overflow-hidden">
+                    <div id="thread-container" class="flex-grow space-y-3 overflow-y-auto pr-1 text-xs mb-3">
+                        <p class="text-center text-slate-400 py-8 animate-pulse">Decrypting thread...</p>
+                    </div>
+                </div>
+
+                <!-- View B: Timeline Audit Trail -->
+                <div id="view-audit" class="hidden flex-grow border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 rounded-xl p-3 overflow-y-auto">
+                    <div id="audit-list" class="space-y-4 text-[11px] p-2">
+                        <p class="text-slate-500 italic">No audit trail recorded.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messaging Inputs -->
+            <section class="space-y-2">
+                <!-- Canned Response Picker -->
+                <div id="canned-response-area" class="hidden flex items-center justify-between text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2">
+                    <span class="text-slate-400 font-semibold tracking-wide">Quick Reply template:</span>
+                    <select id="canned-select" onchange="insertCannedResponse(this.value)" class="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-md text-[10px] py-0.5 focus:outline-none max-w-[180px]">
+                        <option value="" selected>Insert Template...</option>
+                    </select>
+                </div>
+
+                <!-- Quote Box Preview -->
+                <div id="quote-preview" class="hidden bg-slate-100 dark:bg-slate-900 border-l-2 border-orange-500 rounded-lg p-2 text-[10px] text-slate-700 dark:text-slate-300 flex items-start justify-between">
+                    <div class="truncate pr-6">
+                        <span class="font-semibold text-[8px] uppercase tracking-wider block text-slate-550">Quoting message segment:</span>
+                        <span id="quote-preview-text" class="italic">"..."</span>
+                    </div>
+                    <button onclick="clearQuote()" class="text-slate-400 dark:text-slate-500 hover:text-red-500 text-xs font-bold px-1.5 focus:outline-none">✖</button>
+                </div>
+
+                <!-- Reply Form -->
+                <form id="reply-form" class="space-y-2">
+                    <div class="space-y-2">
+                        <textarea id="messageText" class="retro-input w-full text-xs py-2.5 resize-none" rows="3" placeholder="Type your reply here... (Highlight message text to quote specifically)" required></textarea>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] text-slate-400 font-mono">Shift+Enter for new line</span>
+                            <button type="submit" class="neumorph-btn-cyan py-2 px-5 text-xs font-bold">Send Reply</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between bg-slate-100/50 dark:bg-slate-900/50 border border-dashed border-slate-300 dark:border-slate-800 p-2 rounded-lg text-[10px] text-slate-500">
+                        <span class="font-semibold tracking-wide font-mono">Attachment (.pdf, .png, .jpg):</span>
+                        <input type="file" id="attachment" class="max-w-[160px] text-[10px] focus:outline-none">
+                    </div>
+                </form>
+            </section>

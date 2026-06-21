@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiminDesk | Create Account</title>
+    <link rel="stylesheet" href="/dist/style.css">
+    <style>
+        .auth-layout {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            width: 100%;
+            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .auth-illustration {
+            position: relative;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: #ea580c;
+        }
+        .auth-illustration img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+        }
+        .auth-illustration-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.45) 0%, rgba(234, 88, 12, 0.4) 50%, rgba(15, 23, 42, 0.45) 100%);
+            z-index: 1;
+        }
+        .dark .auth-illustration-overlay {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(30, 27, 75, 0.6) 100%);
+        }
+        .auth-form-panel {
+            flex: 1 1 0%;
+            min-width: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .auth-form-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 3.5rem;
+        }
+        .auth-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            font-size: 10px;
+            font-family: ui-monospace, monospace;
+            color: rgb(203 213 225);
+            background: rgb(255 255 255);
+            border-top: 1px solid rgb(241 245 249);
+        }
+        .dark .auth-footer {
+            color: rgb(51 65 85);
+            background: rgb(2 6 23);
+            border-top-color: rgb(30 41 59);
+        }
+        @media (min-width: 768px) {
+            .auth-illustration {
+                width: 58%;
+            }
+            .auth-form-panel {
+                width: 42%;
+                max-width: 42%;
+            }
+        }
+        @media (min-width: 1024px) {
+            .auth-illustration {
+                width: 65%;
+            }
+            .auth-form-panel {
+                width: 35%;
+                max-width: 35%;
+            }
+        }
+    </style>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+    <div class="auth-layout">
+        
+        <!-- Left Panel: Illustration (hidden on mobile) -->
+        <aside class="auth-illustration hidden md:block h-full">
+            <img src="/auth-image.png" alt="Customer support illustration">
+            <div class="auth-illustration-overlay"></div>
+            <div class="relative z-10 h-full flex flex-col items-center justify-center text-white text-center px-8 max-w-xl mx-auto">
+                <div class="mb-6">
+                    <h1 class="text-4xl lg:text-5xl font-bold tracking-tight mb-2 drop-shadow-sm">MiminDesk</h1>
+                    <p id="brand-name-display" class="text-lg font-semibold opacity-90 tracking-wide drop-shadow-sm"></p>
+                </div>
+                <div class="w-16 h-0.5 bg-white/40 mx-auto mb-6"></div>
+                <p class="text-sm opacity-90 leading-relaxed drop-shadow-sm">
+                    Create your support account to start submitting tickets, track progress, and receive real-time updates from our dedicated team.
+                </p>
+                <div class="mt-8 flex items-center justify-center space-x-6 opacity-70 text-xs font-mono uppercase tracking-wider">
+                    <span>Track</span>
+                    <span>•</span>
+                    <span>Resolve</span>
+                    <span>•</span>
+                    <span>Deliver</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Panel: Auth Form -->
+        <main class="auth-form-panel flex flex-col h-full p-6 md:p-8 bg-white dark:bg-slate-950">
+            
+            <!-- Theme Toggle -->
+            <div class="absolute top-4 right-4 z-10">
+                <button onclick="toggleTheme()" id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 text-xs font-semibold select-none transition-colors">
+                    Toggle Mode
+                </button>
+            </div>
+
+            <div class="auth-form-scroll flex flex-col items-center justify-center w-full">
+            <div class="w-full max-w-sm">
+                <!-- Mobile-only Branding -->
+                <div class="md:hidden text-center mb-8">
+                    <h1 class="text-2xl font-bold text-violet-600 dark:text-violet-500 tracking-tight">MiminDesk</h1>
+                    <p id="brand-name-mobile" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+
+                <!-- Desktop form header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                        Create Account
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Register for ticket tracking & support</p>
+                </div>
+
+                <form id="register-form" class="space-y-4">
+                    <div>
+                        <label class="retro-label">Full Name</label>
+                        <input type="text" id="name" class="retro-input" placeholder="Your Name" required autocomplete="name">
+                    </div>
+                    <div>
+                        <label class="retro-label">Email Address</label>
+                        <input type="email" id="email" class="retro-input" placeholder="name@domain.com" required autocomplete="email">
+                    </div>
+                    <div>
+                        <label class="retro-label">Choose Password</label>
+                        <input type="password" id="password" class="retro-input" placeholder="••••••••" required autocomplete="new-password">
+                    </div>
+
+                    <div id="error-msg" class="text-xs text-red-650 dark:text-red-400 hidden font-bold"></div>
+
+                    <button type="submit" class="w-full neumorph-btn-cyan mt-2 font-bold py-2.5">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-center text-xs">
+                    <span class="text-slate-400">Already have an account?</span>
+                    <a href="/login" class="text-orange-600 dark:text-orange-500 hover:underline font-semibold ml-1">Sign in here</a>
+                </div>
+            </div>
+            </div>
+
+            <footer class="auth-footer">
+                Powered by MiminDesk v1.0
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function updateToggleText() {
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('theme-toggle').innerText = isDark ? '☀ Light' : '🌙 Dark';
+        }
+
+        updateToggleText();
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+            updateToggleText();
+        }
+
+        // Fetch brand name
+        async function loadBrand() {
+            try {
+                const res = await fetch('/api/wizard/config');
+                const config = await res.json();
+                if (config.companyName) {
+                    document.getElementById('brand-name-display').innerText = config.companyName;
+                    document.getElementById('brand-name-mobile').innerText = config.companyName;
+                }
+            } catch (e) {}
+        }
+
+        loadBrand();
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            document.getElementById('error-msg').classList.add('hidden');
+
+            const payload = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = '/tickets';
+                } else {
+                    const errorMsg = document.getElementById('error-msg');
+                    errorMsg.innerText = data.error || 'Registration failed.';
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (err) {
+                const errorMsg = document.getElementById('error-msg');
+                errorMsg.innerText = 'Network error: ' + err.message;
+                errorMsg.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

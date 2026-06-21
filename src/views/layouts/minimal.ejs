@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : 'bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200' %>">
+<%- body %>
+<%- include('../partials/scripts', { pageScripts: typeof pageScripts !== 'undefined' ? pageScripts : [] }) %>
+</body>
+</html>

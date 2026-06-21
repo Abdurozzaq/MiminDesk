@@ -1,0 +1,86 @@
+            <div class="space-y-6">
+                <!-- Create Custom Role Card -->
+                <div class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// Create Custom Role</h3>
+                    <form id="create-role-form" class="flex flex-col sm:flex-row gap-4 items-end">
+                        <div class="flex-grow w-full">
+                            <label class="retro-label">New Role Name</label>
+                            <input type="text" id="newRoleName" class="retro-input text-xs py-2" placeholder="e.g. Support Specialist" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto neumorph-btn-cyan text-xs font-bold py-2.5 px-6 uppercase tracking-wider font-mono shrink-0">Create Role</button>
+                    </form>
+                    <div id="role-notice" class="text-xs font-bold hidden mt-3 p-3 rounded-lg"></div>
+                </div>
+
+                <!-- RBAC Configurator Section -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80 space-y-4 text-slate-700 dark:text-slate-200">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// Role Permissions Configurator</h3>
+                    <div>
+                        <label class="retro-label">Select Target Role</label>
+                        <select id="rbac-role-select" onchange="loadRolePermissions(this.value)" class="retro-input text-xs py-2"></select>
+                    </div>
+
+                    <div class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">Authorized Permissions Checklist</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-655 dark:text-slate-300">
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-view_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">view_tickets</p>
+                                    <p class="text-[10px] text-slate-400">View workspace dashboard & active tickets</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-create_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">create_tickets</p>
+                                    <p class="text-[10px] text-slate-400">Create new helpdesk support requests</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-reply_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">reply_tickets</p>
+                                    <p class="text-[10px] text-slate-400">Reply chat & manage ticket lifecycle</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-delegate_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">delegate_tickets</p>
+                                    <p class="text-[10px] text-slate-400">Escalate or route tickets to other divisions</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-manage_canned_responses" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">manage_canned_responses</p>
+                                    <p class="text-[10px] text-slate-400">Manage chat CMS quick response templates</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-view_ticket_reports" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">view_ticket_reports</p>
+                                    <p class="text-[10px] text-slate-400">View ticket reports, filters, and CSV export</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-manage_company" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">manage_company</p>
+                                    <p class="text-[10px] text-slate-400">Register internal staff, agents, and departments</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-manage_roles" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">manage_roles</p>
+                                    <p class="text-[10px] text-slate-400">Edit RBAC role system permissions checklist</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <button onclick="saveRolePermissions()" class="w-full neumorph-btn-cyan text-xs font-bold py-2.5 uppercase tracking-wider font-mono">Save Permissions Matrix</button>
+                </section>
+            </div>

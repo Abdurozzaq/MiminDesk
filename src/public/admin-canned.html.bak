@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Helpdesk | Admin - Canned Replies</title>
+    <link rel="stylesheet" href="/dist/style.css">
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex transition-colors duration-200">
+
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 z-40 backdrop-blur-sm transition-opacity duration-300 md:hidden"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="app-sidebar">
+        <div class="shrink-0 h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800">
+            <span id="sidebar-company-name" class="font-bold text-lg text-slate-900 dark:text-slate-50 tracking-tight">Enterprise Desk</span>
+        </div>
+        
+        <nav class="flex-1 min-h-0 px-4 py-6 flex flex-col justify-between overflow-y-auto">
+            <div class="space-y-1.5">
+                <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest font-mono mb-2 px-4">Workspace</span>
+                <button onclick="window.location.href='/tickets'" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-655 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <span>Dashboard & Tickets</span>
+                </button>
+                <button onclick="window.location.href='/tickets?tab=create'" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-655 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <span>Create Ticket</span>
+                </button>
+                <button onclick="window.location.href='/admin'" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold bg-orange-50 dark:bg-orange-950/20 text-orange-600 dark:text-orange-400 border border-transparent">
+                    <span>Admin Console</span>
+                </button>
+            </div>
+            
+            <div class="space-y-1.5 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest font-mono mb-2 px-4">Personal settings</span>
+                <button onclick="window.location.href='/profile'" id="nav-profile" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-655 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <span>My Profile</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="shrink-0 p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between text-xs">
+            <div class="truncate mr-2">
+                <p id="sidebar-user-name" class="font-semibold text-slate-850 dark:text-slate-200 truncate">Loading User...</p>
+                <p id="sidebar-user-dept" class="text-[10px] text-slate-400 truncate">Loading Dept...</p>
+            </div>
+            <button onclick="logout()" class="p-2 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-650 dark:bg-slate-800 dark:hover:bg-red-950/30 text-slate-500 dark:text-slate-400 border border-transparent text-[10px] font-bold">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="app-main">
+        
+        <!-- Topbar Header -->
+        <header class="admin-topbar">
+            <div class="flex min-w-0 items-center gap-2">
+                <button onclick="toggleSidebar(true)" class="shrink-0 rounded-lg bg-slate-100 p-2 text-slate-600 focus:outline-none dark:bg-slate-800 dark:text-slate-300 md:hidden">
+                    Menu
+                </button>
+                <span class="truncate font-bold font-mono text-xs uppercase tracking-wide text-slate-400 dark:text-slate-500 sm:text-sm">
+                    <span class="md:hidden">Admin Console</span>
+                    <span class="hidden md:inline">Administration Portal</span>
+                </span>
+            </div>
+
+            <button onclick="toggleTheme()" id="theme-toggle" class="shrink-0 rounded-lg bg-slate-100 p-2 text-[10px] font-semibold text-slate-600 select-none hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 sm:text-xs">
+                Toggle Mode
+            </button>
+        </header>
+
+        <!-- Inner Content Area -->
+        <main class="admin-main">
+            
+            <div class="admin-nav-mobile">
+                <label class="retro-label">Admin Section</label>
+                <select class="retro-input py-2.5 text-xs" onchange="window.location.href=this.value">
+                    <option value="/admin/users">Users</option>
+                    <option value="/admin/rbac">RBAC Config</option>
+                    <option value="/admin/departments">Departments</option>
+                    <option value="/admin/canned" selected>Canned Reply</option>
+                    <option value="/admin/config">System Config</option>
+                </select>
+            </div>
+
+            <div class="admin-tabs-desktop">
+                <button onclick="window.location.href='/admin/users'" class="admin-tab-btn neumorph-btn opacity-60">
+                    Users
+                </button>
+                <button onclick="window.location.href='/admin/rbac'" class="admin-tab-btn neumorph-btn opacity-60">
+                    RBAC Config
+                </button>
+                <button onclick="window.location.href='/admin/departments'" class="admin-tab-btn neumorph-btn opacity-60">
+                    Departments
+                </button>
+                <button onclick="window.location.href='/admin/canned'" class="admin-tab-btn neumorph-btn-cyan">
+                    Canned Reply
+                </button>
+                <button onclick="window.location.href='/admin/config'" class="admin-tab-btn neumorph-btn opacity-60">
+                    System Config
+                </button>
+            </div>
+
+            <!-- Content views -->
+            <div class="space-y-6">
+                <!-- Canned Reply Form -->
+                <section class="space-y-4">
+                    <div class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                        <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// Add Canned Reply Template</h3>
+                        <form id="create-canned-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+                            <div>
+                                <label class="retro-label">Template Title</label>
+                                <input type="text" id="cannedTitle" class="retro-input text-xs py-2" placeholder="e.g. Greetings Template" required autocomplete="off">
+                            </div>
+                            <div>
+                                <label class="retro-label">Template Content (Plain Text)</label>
+                                <textarea id="cannedContent" rows="4" class="retro-input resize-none text-xs" placeholder="Welcome back, we will process your ticket..." required></textarea>
+                            </div>
+                            <div id="canned-notice" class="text-xs font-bold hidden p-3 rounded-lg"></div>
+                            <button type="submit" class="w-full neumorph-btn-cyan text-xs font-bold py-2.5 uppercase tracking-wider font-mono">Save Template</button>
+                        </form>
+                    </div>
+
+                    <!-- Server-Side Datatable -->
+                    <div class="space-y-2">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono">Active Templates CMS</h3>
+                        
+                        <div class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                            <div class="admin-datatable-toolbar">
+                                <div class="flex items-center space-x-2 text-xs text-slate-500">
+                                    <span>Show</span>
+                                    <select id="limit-select" class="retro-input py-1 px-2 text-xs w-16" onchange="changeLimit(this.value)">
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                    </select>
+                                    <span>entries</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs w-full sm:w-auto text-slate-500">
+                                    <span class="shrink-0">Search:</span>
+                                    <input type="text" id="search-input" class="retro-input text-xs w-full sm:w-48 py-1.5" placeholder="Type title or content..." oninput="handleSearch(this.value)">
+                                </div>
+                            </div>
+
+                            <div class="admin-table-wrap">
+                                <table class="admin-table">
+                                    <thead class="bg-slate-50 dark:bg-slate-900/50 text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+                                        <tr>
+                                            <th onclick="changeSort('title')" class="px-4 py-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 select-none">
+                                                Template Title <span id="sort-title-icon" class="ml-1">↕</span>
+                                            </th>
+                                            <th onclick="changeSort('content')" class="px-4 py-3 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 select-none">
+                                                Content Preview <span id="sort-content-icon" class="ml-1">↕</span>
+                                            </th>
+                                            <th class="px-4 py-3 text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="canned-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                                        <tr>
+                                            <td colspan="3" class="px-4 py-6 text-center text-slate-400 italic">Loading canned templates...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="admin-datatable-footer">
+                                <div>
+                                    Showing <span id="dt-start" class="font-bold">0</span> to <span id="dt-end" class="font-bold">0</span> of <span id="dt-total" class="font-bold">0</span> entries
+                                </div>
+                                <div id="pagination-controls" class="admin-pagination">
+                                    <!-- Pagination buttons -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Canned Reply Modal -->
+    <div id="edit-canned-modal" class="hidden admin-modal">
+        <div class="admin-modal-panel">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
+                <h3 class="text-xs font-bold uppercase tracking-wider font-mono text-orange-600 dark:text-orange-500">// Edit Canned Reply</h3>
+                <button onclick="closeEditCannedModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-250 text-sm">✖</button>
+            </div>
+            <form id="edit-canned-form" class="p-4 space-y-4 text-slate-700 dark:text-slate-200">
+                <input type="hidden" id="editCannedId">
+                <div>
+                    <label class="retro-label">Template Title</label>
+                    <input type="text" id="editCannedTitle" class="retro-input text-xs py-2" required autocomplete="off">
+                </div>
+                <div>
+                    <label class="retro-label">Template Content</label>
+                    <textarea id="editCannedContent" rows="4" class="retro-input resize-none text-xs" required></textarea>
+                </div>
+                <div id="edit-canned-notice" class="text-xs font-bold hidden p-2 rounded"></div>
+                <div class="admin-modal-actions">
+                    <button type="button" onclick="closeEditCannedModal()" class="neumorph-btn text-[10px] py-2 px-4 font-bold uppercase tracking-wider font-mono">Batal</button>
+                    <button type="submit" class="neumorph-btn-cyan text-[10px] py-2 px-5 font-bold uppercase tracking-wider font-mono">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let searchTimeout = null;
+
+        // Datatable state
+        let currentPage = 1;
+        let currentLimit = 10;
+        let currentSearch = '';
+        let currentSortBy = 'title';
+        let currentSortOrder = 'ASC';
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        // Edit canned controllers
+        function openEditCannedModal(id, title, content) {
+            document.getElementById('editCannedId').value = id;
+            document.getElementById('editCannedTitle').value = title;
+            document.getElementById('editCannedContent').value = content;
+            
+            const notice = document.getElementById('edit-canned-notice');
+            notice.className = 'hidden';
+
+            document.getElementById('edit-canned-modal').classList.remove('hidden');
+        }
+
+        function closeEditCannedModal() {
+            document.getElementById('edit-canned-modal').classList.add('hidden');
+        }
+
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (open) {
+                sidebar.classList.add('sidebar-open');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.remove('sidebar-open');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        async function fetchMe() {
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) throw new Error('Unauthorized');
+                currentUser = await res.json();
+                
+                document.getElementById('sidebar-user-name').innerText = currentUser.name;
+                document.getElementById('sidebar-user-dept').innerText = currentUser.department || 'EXTERNAL CLIENT';
+
+                if (!currentUser.permissions.includes('manage_company')) {
+                    window.location.href = '/tickets';
+                }
+            } catch (err) {
+                window.location.href = '/login';
+            }
+        }
+
+        async function loadConfig() {
+            try {
+                const res = await fetch('/api/wizard/config');
+                const config = await res.json();
+                document.getElementById('sidebar-company-name').innerText = config.companyName;
+            } catch (err) {}
+        }
+
+        async function fetchCannedTable() {
+            try {
+                const url = `/api/canned-responses?page=${currentPage}&limit=${currentLimit}&search=${encodeURIComponent(currentSearch)}&sortBy=${currentSortBy}&sortOrder=${currentSortOrder}`;
+                const res = await fetch(url);
+                const result = await res.json();
+                
+                const tbody = document.getElementById('canned-table-body');
+                tbody.innerHTML = '';
+
+                if (result.data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="3" class="px-4 py-6 text-center text-slate-400 italic">No templates found.</td>
+                        </tr>
+                    `;
+                    updateDatatableInfo(0, 0, 0);
+                    renderPagination(0);
+                    return;
+                }
+
+                result.data.forEach(t => {
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors';
+                    // Escape single quotes for safely passing to inline onclick
+                    const escapedContent = t.content.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    row.innerHTML = `
+                        <td class="px-4 py-3 font-semibold text-slate-850 dark:text-slate-100">${t.title}</td>
+                        <td class="px-4 py-3 text-slate-500 font-mono max-w-xs truncate">${t.content}</td>
+                        <td class="px-4 py-3 text-right">
+                            <div class="flex justify-end space-x-1.5">
+                                <button onclick="openEditCannedModal('${t.id}', '${t.title}', '${escapedContent}')" class="px-2 py-1 bg-orange-50 hover:bg-orange-100 text-orange-600 dark:bg-orange-950/20 dark:hover:bg-orange-900/30 dark:text-orange-400 border border-transparent rounded text-[10px] font-bold">Edit</button>
+                                <button onclick="deleteTemplate('${t.id}')" class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-600 dark:bg-red-950/20 dark:hover:bg-red-900/30 dark:text-red-400 border border-transparent rounded text-[10px] font-bold">Delete</button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                // Update pagination info
+                const start = (currentPage - 1) * currentLimit + 1;
+                const end = Math.min(start + result.data.length - 1, result.total);
+                updateDatatableInfo(start, end, result.total);
+                renderPagination(result.total);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function updateDatatableInfo(start, end, total) {
+            document.getElementById('dt-start').innerText = start;
+            document.getElementById('dt-end').innerText = end;
+            document.getElementById('dt-total').innerText = total;
+        }
+
+        function renderPagination(total) {
+            const totalPages = Math.ceil(total / currentLimit);
+            const container = document.getElementById('pagination-controls');
+            container.innerHTML = '';
+            
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.className = `px-2.5 py-1 rounded text-[10px] font-bold ${currentPage > 1 ? 'neumorph-btn' : 'opacity-40 cursor-not-allowed text-slate-400 border border-slate-200 dark:border-slate-800'}`;
+            prevBtn.innerText = '◄ Prev';
+            if (currentPage > 1) {
+                prevBtn.onclick = () => goToPage(currentPage - 1);
+            }
+            container.appendChild(prevBtn);
+
+            // Page numbers
+            let startPage = Math.max(1, currentPage - 1);
+            let endPage = Math.min(totalPages, startPage + 2);
+            if (endPage - startPage < 2) {
+                startPage = Math.max(1, endPage - 2);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                if (i < 1) continue;
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `px-2.5 py-1 rounded text-[10px] font-mono font-bold ${i === currentPage ? 'bg-orange-500 text-white border border-orange-500' : 'neumorph-btn'}`;
+                pageBtn.innerText = i;
+                pageBtn.onclick = () => goToPage(i);
+                container.appendChild(pageBtn);
+            }
+
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.className = `px-2.5 py-1 rounded text-[10px] font-bold ${currentPage < totalPages ? 'neumorph-btn' : 'opacity-40 cursor-not-allowed text-slate-400 border border-slate-200 dark:border-slate-800'}`;
+            nextBtn.innerText = 'Next ►';
+            if (currentPage < totalPages) {
+                nextBtn.onclick = () => goToPage(currentPage + 1);
+            }
+            container.appendChild(nextBtn);
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            fetchCannedTable();
+        }
+
+        function changeLimit(limit) {
+            currentLimit = parseInt(limit);
+            currentPage = 1;
+            fetchCannedTable();
+        }
+
+        function handleSearch(val) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                currentSearch = val;
+                currentPage = 1;
+                fetchCannedTable();
+            }, 300);
+        }
+
+        function changeSort(field) {
+            if (currentSortBy === field) {
+                currentSortOrder = currentSortOrder === 'ASC' ? 'DESC' : 'ASC';
+            } else {
+                currentSortBy = field;
+                currentSortOrder = 'ASC';
+            }
+
+            // Update header icons
+            ['title', 'content'].forEach(f => {
+                const icon = document.getElementById(`sort-${f}-icon`);
+                if (f === currentSortBy) {
+                    icon.innerText = currentSortOrder === 'ASC' ? '▲' : '▼';
+                    icon.className = 'text-orange-600 dark:text-orange-500 font-bold ml-1';
+                } else {
+                    icon.innerText = '↕';
+                    icon.className = 'text-slate-350 dark:text-slate-700 ml-1';
+                }
+            });
+
+            currentPage = 1;
+            fetchCannedTable();
+        }
+
+        document.getElementById('create-canned-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const notice = document.getElementById('canned-notice');
+            const title = document.getElementById('cannedTitle').value;
+            const content = document.getElementById('cannedContent').value;
+            notice.className = 'hidden';
+
+            try {
+                const res = await fetch('/api/canned-responses', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, content })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    document.getElementById('create-canned-form').reset();
+                    notice.innerText = 'Template saved successfully.';
+                    notice.className = 'text-xs font-bold text-emerald-650 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-250 p-3 block';
+                    fetchCannedTable();
+                } else {
+                    notice.innerText = data.error || 'Failed to save template.';
+                    notice.className = 'text-xs font-bold text-red-555 bg-red-50 dark:bg-red-950/20 border border-red-250 p-3 block';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        document.getElementById('edit-canned-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editCannedId').value;
+            const title = document.getElementById('editCannedTitle').value;
+            const content = document.getElementById('editCannedContent').value;
+            const notice = document.getElementById('edit-canned-notice');
+            notice.className = 'hidden';
+
+            try {
+                const res = await fetch(`/api/canned-responses/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, content })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    closeEditCannedModal();
+                    fetchCannedTable();
+                } else {
+                    notice.innerText = data.error || 'Failed to update template.';
+                    notice.className = 'text-xs font-bold text-red-555 bg-red-50 dark:bg-red-950/20 border border-red-200 p-2 block';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        async function deleteTemplate(id) {
+            if (!confirm('Are you sure you want to delete this template?')) return;
+            try {
+                const res = await fetch(`/api/canned-responses/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    fetchCannedTable();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function logout() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login';
+        }
+
+        async function boot() {
+            await fetchMe();
+            await loadConfig();
+            await fetchCannedTable();
+        }
+
+        boot();
+    </script>
+</body>
+</html>

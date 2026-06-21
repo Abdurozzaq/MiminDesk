@@ -1,0 +1,77 @@
+<div class="auth-layout">
+    <aside class="auth-illustration hidden md:block h-full">
+        <img src="/auth-image.png" alt="Customer support illustration">
+        <div class="auth-illustration-overlay auth-illustration-overlay-register"></div>
+        <div class="relative z-10 h-full flex flex-col items-center justify-center text-white text-center px-8 max-w-xl mx-auto">
+            <div class="mb-6">
+                <h1 class="text-4xl lg:text-5xl font-bold tracking-tight mb-2 drop-shadow-sm">MiminDesk</h1>
+                <p id="brand-name-display" class="text-lg font-semibold opacity-90 tracking-wide drop-shadow-sm"></p>
+            </div>
+            <div class="w-16 h-0.5 bg-white/40 mx-auto mb-6"></div>
+            <p class="text-sm opacity-90 leading-relaxed drop-shadow-sm">
+                Create your support account to start submitting tickets, track progress, and receive real-time updates from our dedicated team.
+            </p>
+            <div class="mt-8 flex items-center justify-center space-x-6 opacity-70 text-xs font-mono uppercase tracking-wider">
+                <span>Track</span>
+                <span>•</span>
+                <span>Resolve</span>
+                <span>•</span>
+                <span>Deliver</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="auth-form-panel flex flex-col h-full p-6 md:p-8 bg-white dark:bg-slate-950">
+        <div class="absolute top-4 right-4 z-10">
+            <button onclick="toggleTheme()" id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 text-xs font-semibold select-none transition-colors">
+                Toggle Mode
+            </button>
+        </div>
+
+        <div class="auth-form-scroll flex flex-col items-center justify-center w-full">
+            <div class="w-full max-w-sm">
+                <div class="md:hidden text-center mb-8">
+                    <h1 class="text-2xl font-bold text-violet-600 dark:text-violet-500 tracking-tight">MiminDesk</h1>
+                    <p id="brand-name-mobile" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+
+                <div class="text-center mb-8">
+                    <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                        Create Account
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Register for ticket tracking & support</p>
+                </div>
+
+                <form id="register-form" class="space-y-4">
+                    <div>
+                        <label class="retro-label">Full Name</label>
+                        <input type="text" id="name" class="retro-input" placeholder="Your Name" required autocomplete="name">
+                    </div>
+                    <div>
+                        <label class="retro-label">Email Address</label>
+                        <input type="email" id="email" class="retro-input" placeholder="name@domain.com" required autocomplete="email">
+                    </div>
+                    <div>
+                        <label class="retro-label">Choose Password</label>
+                        <input type="password" id="password" class="retro-input" placeholder="••••••••" required autocomplete="new-password">
+                    </div>
+
+                    <div id="error-msg" class="text-xs text-red-650 dark:text-red-400 hidden font-bold"></div>
+
+                    <button type="submit" class="w-full neumorph-btn-cyan mt-2 font-bold py-2.5">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-center text-xs">
+                    <span class="text-slate-400">Already have an account?</span>
+                    <a href="/login" class="text-orange-600 dark:text-orange-500 hover:underline font-semibold ml-1">Sign in here</a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="auth-footer">
+            Powered by MiminDesk v1.0
+        </footer>
+    </main>
+</div>

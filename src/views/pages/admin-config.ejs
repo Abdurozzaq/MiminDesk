@@ -1,0 +1,72 @@
+            <div class="space-y-6">
+                <!-- Brand Settings -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// Brand & Company Settings</h3>
+                    
+                    <form id="brand-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+                        <div>
+                            <label class="retro-label">Company / Brand Name</label>
+                            <input type="text" id="config-company-name" class="retro-input text-xs py-2" placeholder="Enter your company or brand name" required>
+                            <p class="text-[9px] text-slate-400 mt-1 font-mono">This name appears in the sidebar, auth pages, and system branding.</p>
+                        </div>
+
+                        <div id="brand-success" class="hidden text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-lg p-2 flex items-center space-x-2">
+                            <span>✓</span>
+                            <span>Brand settings saved successfully!</span>
+                        </div>
+
+                        <button type="submit" class="neumorph-btn-cyan py-2 px-6 text-xs font-bold">
+                            Save Brand Settings
+                        </button>
+                    </form>
+                </section>
+
+                <!-- File Upload Settings -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// File Upload Configuration</h3>
+                    
+                    <form id="upload-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+                        <div>
+                            <label class="retro-label">Max File Size (MB)</label>
+                            <input type="number" id="config-max-file-size" class="retro-input text-xs py-2" min="1" max="50" value="5" required>
+                            <p class="text-[9px] text-slate-400 mt-1 font-mono">Maximum file size per attachment in megabytes (1-50 MB).</p>
+                        </div>
+
+                        <div>
+                            <label class="retro-label">Allowed File Types</label>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 mt-1">
+                                <div class="flex items-center space-x-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-emerald-600 font-bold">✓</span>
+                                    <span class="text-[10px] text-slate-600 dark:text-slate-300 font-semibold">Images (JPG, PNG, GIF, WebP)</span>
+                                </div>
+                                <div class="flex items-center space-x-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-emerald-600 font-bold">✓</span>
+                                    <span class="text-[10px] text-slate-600 dark:text-slate-300 font-semibold">PDF Documents</span>
+                                </div>
+                                <div class="flex items-center space-x-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-emerald-600 font-bold">✓</span>
+                                    <span class="text-[10px] text-slate-600 dark:text-slate-300 font-semibold">Word (DOC, DOCX)</span>
+                                </div>
+                                <div class="flex items-center space-x-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-emerald-600 font-bold">✓</span>
+                                    <span class="text-[10px] text-slate-600 dark:text-slate-300 font-semibold">Excel (XLS, XLSX)</span>
+                                </div>
+                                <div class="flex items-center space-x-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-2">
+                                    <span class="text-[10px] text-emerald-600 font-bold">✓</span>
+                                    <span class="text-[10px] text-slate-600 dark:text-slate-300 font-semibold">PowerPoint (PPT, PPTX)</span>
+                                </div>
+                            </div>
+                            <p class="text-[9px] text-slate-400 mt-1 font-mono">File types are system-enforced and cannot be changed from this panel.</p>
+                        </div>
+
+                        <div id="upload-success" class="hidden text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-lg p-2 flex items-center space-x-2">
+                            <span>✓</span>
+                            <span>Upload settings saved successfully!</span>
+                        </div>
+
+                        <button type="submit" class="neumorph-btn-cyan py-2 px-6 text-xs font-bold">
+                            Save Upload Settings
+                        </button>
+                    </form>
+                </section>
+            </div>

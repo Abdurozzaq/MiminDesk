@@ -1,0 +1,75 @@
+<!-- Cropping Modal -->
+<div id="crop-modal" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-xl flex flex-col max-h-[90vh]">
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase tracking-wider font-mono">// Crop Profile Picture</h3>
+            <button onclick="closeCropModal()" class="text-slate-400 hover:text-slate-655 text-sm">✖</button>
+        </div>
+
+        <div class="p-4 flex-grow overflow-hidden flex items-center justify-center bg-slate-100 dark:bg-slate-950 min-h-[250px] max-h-[400px]">
+            <img id="crop-image" class="max-w-full max-h-full block">
+        </div>
+
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-end space-x-2 bg-slate-50/50 dark:bg-slate-900/50">
+            <button onclick="closeCropModal()" class="neumorph-btn text-[10px] py-1.5 px-3">Batal</button>
+            <button onclick="submitCroppedAvatar()" class="neumorph-btn-cyan text-[10px] py-1.5 px-4 font-bold">Crop & Simpan</button>
+        </div>
+    </div>
+</div>
+
+<section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm relative">
+    <div class="h-32 md:h-44 bg-gradient-to-r from-orange-500 to-red-600 w-full relative"></div>
+
+    <div class="relative flex flex-col md:flex-row md:items-end md:justify-between px-6 pb-6 pt-2">
+        <div class="flex flex-col md:flex-row items-center md:items-end space-y-3 md:space-y-0 md:space-x-5 -mt-16 relative">
+            <div class="relative w-28 h-28 rounded-full border-4 border-white dark:border-slate-900 bg-slate-150 dark:bg-slate-800 overflow-hidden shadow-md group cursor-pointer" onclick="triggerAvatarUpload()">
+                <img id="profile-avatar" src="" alt="avatar" class="w-full h-full object-cover hidden">
+                <div id="avatar-placeholder" class="w-full h-full flex items-center justify-center text-slate-400 font-bold text-xl uppercase tracking-wider font-mono bg-slate-100 dark:bg-slate-800">
+                    MD
+                </div>
+                <div class="absolute inset-0 bg-slate-900/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-white text-[9px] font-bold tracking-wider uppercase text-center p-1">
+                    Change Foto
+                </div>
+            </div>
+
+            <input type="file" id="avatar-file-input" accept="image/png, image/jpeg, image/jpg" class="hidden" onchange="uploadAvatarFile(this)">
+
+            <div class="text-center md:text-left pb-1">
+                <h2 id="prof-name" class="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">LOADING...</h2>
+                <p id="prof-email" class="text-xs text-slate-500 dark:text-slate-400 font-mono">LOADING...</p>
+            </div>
+        </div>
+
+        <div class="mt-4 md:mt-0 flex justify-center">
+            <span id="prof-role" class="px-3 py-1 bg-orange-50 dark:bg-orange-950/20 text-orange-700 dark:text-orange-400 border border-orange-200 dark:border-orange-900/50 rounded-full font-bold text-[10px] uppercase font-mono tracking-wider">
+                LOADING...
+            </span>
+        </div>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="glass-card md:col-span-1 space-y-4">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono pb-2 border-b border-slate-100 dark:border-slate-800">// Workspace Info</h3>
+        <div class="space-y-3.5 text-xs">
+            <div>
+                <span class="block text-slate-455 font-medium mb-0.5">Department Assignment:</span>
+                <span id="prof-department" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold font-mono">LOADING...</span>
+            </div>
+            <div>
+                <span class="block text-slate-455 font-medium mb-0.5">Account ID Token:</span>
+                <span id="prof-id" class="text-slate-500 font-mono text-[9px] break-all">LOADING...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card md:col-span-2 space-y-4">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono pb-2 border-b border-slate-100 dark:border-slate-800">// Clearance Authorization Matrix</h3>
+        <div class="space-y-3">
+            <span class="block text-[10px] text-slate-455 leading-relaxed">Daftar permission granular yang dikaitkan ke jabatan aktif Anda. Hanya administrator yang dapat memodifikasi daftar permission ini di panel konfigurasi RBAC.</span>
+            <div id="prof-permissions" class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[9px] text-slate-400 italic">Calculating clearance matrix...</span>
+            </div>
+        </div>
+    </div>
+</section>

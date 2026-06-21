@@ -1,0 +1,211 @@
+            <!-- Section 1: Dashboard Overview Tab -->
+            <div id="tab-dashboard-view" class="space-y-6">
+                
+                <!-- Metrics Statistics Grid -->
+                <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="metric-card metric-card-total">
+                        <div class="metric-card-glow metric-glow-total"></div>
+                        <div class="metric-card-header">
+                            <span class="metric-label metric-label-total">Total Tickets</span>
+                            <span class="metric-icon metric-icon-total" aria-hidden="true">📋</span>
+                        </div>
+                        <span id="metric-total" class="metric-value metric-value-total">0</span>
+                    </div>
+                    <div class="metric-card metric-card-open">
+                        <div class="metric-card-glow metric-glow-open"></div>
+                        <div class="metric-card-header">
+                            <span class="metric-label metric-label-open">Open</span>
+                            <span class="metric-icon metric-icon-open" aria-hidden="true">🔓</span>
+                        </div>
+                        <span id="metric-open" class="metric-value metric-value-open">0</span>
+                    </div>
+                    <div class="metric-card metric-card-progress">
+                        <div class="metric-card-glow metric-glow-progress"></div>
+                        <div class="metric-card-header">
+                            <span class="metric-label metric-label-progress">In Progress</span>
+                            <span class="metric-icon metric-icon-progress" aria-hidden="true">⚡</span>
+                        </div>
+                        <span id="metric-progress" class="metric-value metric-value-progress">0</span>
+                    </div>
+                    <div class="metric-card metric-card-resolved">
+                        <div class="metric-card-glow metric-glow-resolved"></div>
+                        <div class="metric-card-header">
+                            <span class="metric-label metric-label-resolved">Resolved</span>
+                            <span class="metric-icon metric-icon-resolved" aria-hidden="true">✓</span>
+                        </div>
+                        <span id="metric-resolved" class="metric-value metric-value-resolved">0</span>
+                    </div>
+                </section>
+
+                <!-- Datatable Container Card -->
+                <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden flex flex-col">
+                    
+                    <!-- Header with Filter & Settings controls -->
+                    <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-455 dark:text-slate-400 font-mono">// Datatable Workspace</h2>
+                            
+                            <!-- Limit Selector -->
+                            <div class="flex items-center space-x-2 text-xs text-slate-500">
+                                <span>Show</span>
+                                <select id="datatable-limit" onchange="changeLimit(this.value)" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded px-1.5 py-0.5 focus:outline-none">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                </select>
+                                <span>entries</span>
+                            </div>
+                        </div>
+
+                        <!-- Filters panel -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                            <div class="col-span-2 md:col-span-1">
+                                <label class="retro-label">Search</label>
+                                <input type="text" id="search-filter" oninput="resetPageAndLoad()" class="retro-input py-1 text-xs" placeholder="ID, subject...">
+                            </div>
+                            <div>
+                                <label class="retro-label">Status</label>
+                                <select id="status-filter" onchange="resetPageAndLoad()" class="retro-input py-1 text-xs">
+                                    <option value="">ALL STATUS</option>
+                                    <option value="open">OPEN</option>
+                                    <option value="in_progress">IN PROGRESS</option>
+                                    <option value="resolved">RESOLVED</option>
+                                    <option value="closed">CLOSED</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="retro-label">Department</label>
+                                <select id="dept-filter" onchange="resetPageAndLoad()" class="retro-input py-1 text-xs">
+                                    <option value="">ALL DEPTS</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col justify-end">
+                                <label class="flex items-center space-x-1.5 py-2 cursor-pointer select-none text-slate-500" id="flagged-toggle-area">
+                                    <input type="checkbox" id="flagged-filter" onchange="resetPageAndLoad()" class="rounded text-orange-600 focus:ring-orange-500">
+                                    <span>Flagged Only</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Server-Side Datatable List (Zero horizontal scroll layout) -->
+                    <div class="overflow-x-auto min-w-full">
+                        <!-- Desktop Layout View -->
+                        <table class="hidden md:table min-w-full text-xs text-left">
+                            <thead class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase font-mono tracking-wider text-slate-400">
+                                <tr>
+                                    <th scope="col" class="py-3 px-4 cursor-pointer hover:text-orange-500" onclick="changeSort('id')">Ticket ID</th>
+                                    <th scope="col" class="py-3 px-4 cursor-pointer hover:text-orange-500" onclick="changeSort('subject')">Subject</th>
+                                    <th scope="col" class="py-3 px-4 cursor-pointer hover:text-orange-500" onclick="changeSort('status')">Status</th>
+                                    <th scope="col" class="py-3 px-4">Category</th>
+                                    <th scope="col" class="py-3 px-4 cursor-pointer hover:text-orange-500" onclick="changeSort('priority')">Urgency</th>
+                                    <th scope="col" class="py-3 px-4 cursor-pointer hover:text-orange-500" onclick="changeSort('createdAt')">Created At</th>
+                                </tr>
+                            </thead>
+                            <tbody id="datatable-body" class="divide-y divide-slate-200 dark:divide-slate-800/60 font-sans">
+                                <tr>
+                                    <td colspan="6" class="text-center py-12 text-slate-400 animate-pulse">Loading Datatable...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Mobile Layout View -->
+                        <div id="datatable-mobile-body" class="block md:hidden divide-y divide-slate-200 dark:divide-slate-800/60 p-4 space-y-4">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Datatable Footer Pagination Controls -->
+                    <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs">
+                        <span id="datatable-info" class="text-slate-400 font-mono">Showing 0 to 0 of 0 entries</span>
+                        
+                        <div class="flex items-center space-x-1.5" id="datatable-pagination">
+                            <!-- Pagination buttons are built here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Section 2: Create Ticket Tab -->
+            <div id="tab-create-view" class="hidden glass-card">
+                <h2 class="text-sm font-semibold text-slate-950 dark:text-slate-100 mb-4 tracking-tight">Create Support Request</h2>
+                <form id="ticket-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+                    <div>
+                        <label class="retro-label">Subject</label>
+                        <input type="text" id="title" class="retro-input" placeholder="What is the issue?" required>
+                    </div>
+
+                    <div>
+                        <label class="retro-label">Category</label>
+                        <select id="productId" class="retro-input" required>
+                            <option value="" disabled selected>Select Category</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="retro-label">Urgency Level</label>
+                        <p class="text-[9px] text-slate-400 font-mono mb-1.5">1 = Low → 5 = Critical (semakin tinggi, semakin urgent)</p>
+                        <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-lg p-2 mb-2 flex items-center space-x-2">
+                            <span class="text-amber-600 dark:text-amber-400 text-sm">⚡</span>
+                            <span class="text-[10px] text-amber-700 dark:text-amber-400 font-semibold">Semakin tinggi angka, semakin URGENT. Level 5 = darurat kritis!</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <label class="rounded-lg p-2 text-center text-xs flex flex-col items-center justify-center cursor-pointer select-none border theme-transition" id="label-p1">
+                                <input type="radio" name="priority" value="1" class="hidden" onclick="selectPriority(1)">
+                                <span class="font-bold">1</span>
+                                <span class="text-[8px] mt-0.5 font-semibold opacity-70">Low</span>
+                            </label>
+                            <label class="rounded-lg p-2 text-center text-xs flex flex-col items-center justify-center cursor-pointer select-none border theme-transition" id="label-p2">
+                                <input type="radio" name="priority" value="2" class="hidden" onclick="selectPriority(2)">
+                                <span class="font-bold">2</span>
+                                <span class="text-[8px] mt-0.5 font-semibold opacity-70">Medium</span>
+                            </label>
+                            <label class="rounded-lg p-2 text-center text-xs flex flex-col items-center justify-center cursor-pointer select-none border theme-transition" id="label-p3">
+                                <input type="radio" name="priority" value="3" checked class="hidden" onclick="selectPriority(3)">
+                                <span class="font-bold">3</span>
+                                <span class="text-[8px] mt-0.5 font-semibold opacity-70">Normal</span>
+                            </label>
+                            <label class="rounded-lg p-2 text-center text-xs flex flex-col items-center justify-center cursor-pointer select-none border theme-transition" id="label-p4">
+                                <input type="radio" name="priority" value="4" class="hidden" onclick="selectPriority(4)">
+                                <span class="font-bold">4</span>
+                                <span class="text-[8px] mt-0.5 font-semibold opacity-70">High</span>
+                            </label>
+                            <label class="rounded-lg p-2 text-center text-xs flex flex-col items-center justify-center cursor-pointer select-none border theme-transition" id="label-p5">
+                                <input type="radio" name="priority" value="5" class="hidden" onclick="selectPriority(5)">
+                                <span class="font-bold">5</span>
+                                <span class="text-[8px] mt-0.5 font-semibold opacity-70">Critical</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="retro-label">Detailed Description</label>
+                        <textarea id="description" rows="4" class="retro-input resize-none" placeholder="Provide full details, error logs, or symptoms..." required></textarea>
+                    </div>
+
+                    <!-- File Attachments -->
+                    <div>
+                        <label class="retro-label">Attachments</label>
+                        <div id="attachment-drop-zone" class="border border-dashed border-slate-300 dark:border-slate-700 rounded-lg p-3 bg-slate-50/50 dark:bg-slate-900/30 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] text-slate-400 font-mono">Allowed: Images, PDF, Word, Excel, PowerPoint</span>
+                                <span id="max-size-label" class="text-[10px] text-slate-400 font-mono">Max: 5MB/file</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 mb-2">Drag & drop files here, or use the button below. You can add files multiple times.</p>
+                            <input type="file" id="ticket-attachments" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" class="hidden">
+                            <button type="button" onclick="document.getElementById('ticket-attachments').click()" class="neumorph-btn text-[10px] py-2 px-4 font-bold uppercase tracking-wider font-mono">
+                                Add Files
+                            </button>
+                            <span id="file-count-label" class="ml-2 text-[10px] text-slate-400 font-mono hidden"></span>
+                            <div id="file-list" class="mt-2 space-y-1 hidden"></div>
+                        </div>
+                    </div>
+
+                    <div id="error-msg" class="text-xs text-red-650 dark:text-red-400 hidden font-bold"></div>
+
+                    <button type="submit" class="w-full neumorph-btn-cyan mt-2">
+                        Submit Request
+                    </button>
+                </form>
+            </div>

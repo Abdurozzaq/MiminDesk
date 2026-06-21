@@ -1,0 +1,56 @@
+<div class="auth-layout">
+    <aside class="auth-illustration hidden md:block h-full">
+        <img src="/auth-image.png" alt="Customer support illustration">
+    </aside>
+
+    <main class="auth-form-panel flex flex-col h-full p-6 md:p-8 bg-white dark:bg-slate-950">
+        <div class="absolute top-4 right-4 z-10">
+            <button onclick="toggleTheme()" id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 text-xs font-semibold select-none transition-colors">
+                Toggle Mode
+            </button>
+        </div>
+
+        <div class="auth-form-scroll flex flex-col items-center justify-center w-full">
+            <div class="w-full max-w-sm">
+                <div class="md:hidden text-center mb-8">
+                    <h1 class="text-2xl font-bold text-orange-600 dark:text-orange-500 tracking-tight">MiminDesk</h1>
+                    <p id="brand-name-mobile" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+
+                <div class="text-center mb-8">
+                    <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                        Welcome Back
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1 mb-3">Sign in to access your workspace</p>
+                    <br>
+                </div>
+
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label class="retro-label">Email Address</label>
+                        <input type="email" id="email" class="retro-input" placeholder="name@company.com" required autocomplete="username">
+                    </div>
+                    <div>
+                        <label class="retro-label">Password</label>
+                        <input type="password" id="password" class="retro-input" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+
+                    <div id="error-msg" class="text-xs text-red-650 dark:text-red-400 hidden font-bold"></div>
+
+                    <button type="submit" class="w-full neumorph-btn-cyan mt-2 font-bold py-2.5">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-center text-xs">
+                    <span class="text-slate-400">Need a support account?</span>
+                    <a href="/register" class="text-orange-600 dark:text-orange-500 hover:underline font-semibold ml-1">Create one here</a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="auth-footer">
+            Powered by MiminDesk v1.0
+        </footer>
+    </main>
+</div>

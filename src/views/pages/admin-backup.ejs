@@ -1,0 +1,260 @@
+            <div class="space-y-6">
+                <!-- pg_dump tools — always visible -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+                        <div>
+                            <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// PostgreSQL Client (pg_dump)</h3>
+                            <p class="text-[10px] text-slate-400 mt-1 font-mono">Required for database backup. Use portable bundle for zero system install.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button type="button" id="btn-install-portable-pgdump" onclick="installPortablePgDump(this)" class="neumorph-btn-cyan py-1.5 px-3 text-[10px] font-bold uppercase font-mono">Install Portable pg_dump</button>
+                            <button type="button" id="btn-cancel-pgdump-install" onclick="cancelInstallPgDump(this)" class="hidden neumorph-btn py-1.5 px-3 text-[10px] font-bold uppercase font-mono text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50">Cancel Install</button>
+                            <button type="button" onclick="togglePgDumpSetup()" class="neumorph-btn opacity-80 py-1.5 px-3 text-[10px] font-bold uppercase font-mono">Setup Guide</button>
+                            <button type="button" onclick="recheckPgDump(this)" class="neumorph-btn opacity-80 py-1.5 px-3 text-[10px] font-bold uppercase font-mono">Recheck</button>
+                        </div>
+                    </div>
+
+                    <div id="pgdump-alert-ok" class="hidden rounded-lg border border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-950/20 p-3 text-xs text-emerald-800 dark:text-emerald-300">
+                        <div class="flex items-start gap-2">
+                            <span class="text-base leading-none">✓</span>
+                            <div>
+                                <p class="font-bold font-mono">pg_dump ready</p>
+                                <p id="pgdump-ok-version" class="text-[10px] mt-1 opacity-80 font-mono"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pgdump-alert-mismatch" class="hidden rounded-lg border border-red-300 dark:border-red-900/60 bg-red-50 dark:bg-red-950/25 p-3 text-xs text-red-900 dark:text-red-200 mt-2">
+                        <div class="flex items-start gap-2">
+                            <span class="text-base leading-none">✕</span>
+                            <div>
+                                <p class="font-bold font-mono">pg_dump version mismatch</p>
+                                <p id="pgdump-mismatch-msg" class="text-[10px] mt-1 leading-relaxed opacity-90"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pgdump-alert-missing" class="hidden rounded-lg border border-amber-300 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/25 p-3 text-xs text-amber-900 dark:text-amber-200 mt-2">
+                        <div class="flex items-start gap-2">
+                            <span class="text-base leading-none">⚠</span>
+                            <div>
+                                <p class="font-bold font-mono">pg_dump not found</p>
+                                <p id="pgdump-missing-msg" class="text-[10px] mt-1 leading-relaxed opacity-90">Click <strong>Install Portable pg_dump</strong> above or run <code class="text-orange-600">npm run setup:pgdump</code></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="pgdump-server-version" class="hidden text-[10px] text-slate-400 mt-2 font-mono"></p>
+                    <p id="pgdump-portable-hint" class="hidden text-[10px] text-slate-400 mt-2 font-mono">Portable bundle not installed yet — recommended for easy setup without PostgreSQL system install.</p>
+
+                    <div id="pgdump-install-progress" class="hidden mt-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                            <span id="pgdump-progress-label" class="font-bold text-orange-600 dark:text-orange-400">Installing portable pg_dump...</span>
+                            <span id="pgdump-progress-percent" class="text-slate-500">0%</span>
+                        </div>
+                        <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <div id="pgdump-progress-bar" class="h-full rounded-full bg-orange-500 transition-all duration-300 ease-out" style="width:0%"></div>
+                        </div>
+                        <p id="pgdump-progress-message" class="text-[10px] text-slate-500 font-mono">Starting...</p>
+                        <div id="pgdump-progress-log-wrap" class="hidden pt-1 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400 font-mono">Activity log</p>
+                                <span id="pgdump-log-refresh-hint" class="hidden text-[9px] text-slate-400 font-mono">Refresh otomatis tiap 3 detik</span>
+                            </div>
+                            <div id="pgdump-progress-log" class="pgdump-activity-log rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 space-y-1 text-[10px] font-mono text-slate-600 dark:text-slate-400"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- pg_dump setup panel -->
+                <section id="pgdump-setup-panel" class="hidden glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// Setup pg_dump on Server</h3>
+                        <div class="flex gap-2 flex-wrap" id="pgdump-guide-tabs">
+                            <button type="button" data-pgdump-tab="portable" id="pgdump-tab-portable" class="neumorph-btn-cyan py-1.5 px-3 text-[10px] font-bold font-mono">Portable (recommended)</button>
+                            <button type="button" data-pgdump-tab="linux" id="pgdump-tab-linux" class="neumorph-btn opacity-60 py-1.5 px-3 text-[10px] font-bold font-mono">Linux</button>
+                            <button type="button" data-pgdump-tab="windows" id="pgdump-tab-windows" class="neumorph-btn opacity-60 py-1.5 px-3 text-[10px] font-bold font-mono">Windows</button>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mb-4 font-mono">Recommended: <code class="text-orange-500">npm run setup:pgdump</code> downloads PostgreSQL client into <code class="text-orange-500">tools/postgresql/</code> (~50MB, one-time per server).</p>
+                    <div id="pgdump-guide-steps" class="space-y-3"></div>
+                    <button type="button" onclick="togglePgDumpSetup(false)" class="mt-4 text-[10px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-mono">Close guide</button>
+                </section>
+
+                <!-- Schedule -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// Automated Backup Schedule</h3>
+                        <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+                            <input type="checkbox" id="backup-enabled" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4">
+                            <span class="font-semibold text-slate-600 dark:text-slate-300">Enable scheduled backup</span>
+                        </label>
+                    </div>
+
+                    <form id="schedule-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="retro-label">Schedule Preset</label>
+                                <select id="backup-preset" class="retro-input text-xs py-2">
+                                    <option value="hourly">Every hour</option>
+                                    <option value="every_6h">Every 6 hours</option>
+                                    <option value="daily_2am" selected>Daily at 02:00</option>
+                                    <option value="daily_3am">Daily at 03:00</option>
+                                    <option value="weekly_sun">Weekly (Sunday 02:00)</option>
+                                    <option value="monthly">Monthly (1st day 02:00)</option>
+                                    <option value="custom">Custom cron expression</option>
+                                </select>
+                            </div>
+                            <div id="custom-cron-wrap" class="hidden">
+                                <label class="retro-label">Custom Cron</label>
+                                <input type="text" id="backup-cron" class="retro-input text-xs py-2 font-mono" placeholder="0 2 * * *">
+                                <p class="text-[9px] text-slate-400 mt-1 font-mono">Format: minute hour day month weekday (Asia/Jakarta)</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <label class="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="backup-include-project" class="rounded text-orange-600" checked>
+                                <span>Backup project folder (excl. node_modules, backups)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="backup-include-database" class="rounded text-orange-600" checked>
+                                <span>Backup PostgreSQL database (pg_dump)</span>
+                            </label>
+                        </div>
+
+                        <div id="schedule-status" class="text-[10px] text-slate-400 font-mono"></div>
+                        <div id="schedule-success" class="hidden text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-lg p-2">✓ Schedule saved</div>
+                        <button type="submit" class="neumorph-btn-cyan py-2 px-6 text-xs font-bold">Save Schedule</button>
+                    </form>
+                </section>
+
+                <!-- Destinations -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80 space-y-6">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// Backup Destinations</h3>
+
+                    <!-- Local -->
+                    <div class="border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                        <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                            <input type="checkbox" id="local-enabled" class="rounded text-orange-600" checked>
+                            <span>Local server storage</span>
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="retro-label">Retention (days)</label>
+                                <input type="number" id="local-retention" class="retro-input text-xs py-2" min="1" max="365" value="14">
+                            </div>
+                            <div class="flex items-end text-[10px] text-slate-400 font-mono pb-2">Stored in <code class="text-orange-500">/backups</code> on this server</div>
+                        </div>
+                    </div>
+
+                    <!-- SFTP -->
+                    <div class="border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                        <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                            <input type="checkbox" id="sftp-enabled" class="rounded text-orange-600">
+                            <span>SFTP remote upload</span>
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div><label class="retro-label">Host</label><input type="text" id="sftp-host" class="retro-input text-xs py-2" placeholder="sftp.example.com"></div>
+                            <div><label class="retro-label">Port</label><input type="number" id="sftp-port" class="retro-input text-xs py-2" value="22"></div>
+                            <div><label class="retro-label">Username</label><input type="text" id="sftp-user" class="retro-input text-xs py-2"></div>
+                            <div><label class="retro-label">Password</label><input type="password" id="sftp-pass" class="retro-input text-xs py-2" placeholder="Leave blank to keep current"></div>
+                            <div class="md:col-span-2"><label class="retro-label">Remote path</label><input type="text" id="sftp-path" class="retro-input text-xs py-2" value="/backups"></div>
+                        </div>
+                        <button type="button" onclick="testConnection('sftp')" class="text-xs font-bold text-orange-600 hover:underline font-mono">Test SFTP connection</button>
+                    </div>
+
+                    <!-- FTP -->
+                    <div class="border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                        <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                            <input type="checkbox" id="ftp-enabled" class="rounded text-orange-600">
+                            <span>FTP remote upload</span>
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div><label class="retro-label">Host</label><input type="text" id="ftp-host" class="retro-input text-xs py-2" placeholder="ftp.example.com"></div>
+                            <div><label class="retro-label">Port</label><input type="number" id="ftp-port" class="retro-input text-xs py-2" value="21"></div>
+                            <div><label class="retro-label">Username</label><input type="text" id="ftp-user" class="retro-input text-xs py-2"></div>
+                            <div><label class="retro-label">Password</label><input type="password" id="ftp-pass" class="retro-input text-xs py-2" placeholder="Leave blank to keep current"></div>
+                            <div><label class="retro-label">Remote path</label><input type="text" id="ftp-path" class="retro-input text-xs py-2" value="/backups"></div>
+                            <div class="flex items-end pb-1">
+                                <label class="flex items-center gap-2 text-xs cursor-pointer">
+                                    <input type="checkbox" id="ftp-secure" class="rounded text-orange-600">
+                                    <span>Use FTPS (secure)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="button" onclick="testConnection('ftp')" class="text-xs font-bold text-orange-600 hover:underline font-mono">Test FTP connection</button>
+                    </div>
+
+                    <div id="dest-success" class="hidden text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-lg p-2">✓ Destinations saved</div>
+                    <button type="button" onclick="saveDestinations()" class="neumorph-btn-cyan py-2 px-6 text-xs font-bold">Save Destinations</button>
+                </section>
+
+                <!-- Manual run & history -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// Run & History</h3>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button type="button" id="btn-run-backup" onclick="runBackupNow()" class="neumorph-btn-cyan py-2 px-4 text-xs font-bold">Run Backup Now</button>
+                            <button type="button" id="btn-cancel-backup-run" onclick="cancelBackupRun(this)" class="hidden neumorph-btn py-2 px-4 text-xs font-bold text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50">Cancel Backup</button>
+                        </div>
+                    </div>
+
+                    <div id="backup-run-progress" class="hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                            <span id="backup-progress-label" class="font-bold text-orange-600 dark:text-orange-400">Running backup...</span>
+                            <span id="backup-progress-percent" class="text-slate-500">0%</span>
+                        </div>
+                        <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <div id="backup-progress-bar" class="h-full rounded-full bg-orange-500 transition-all duration-300 ease-out" style="width:0%"></div>
+                        </div>
+                        <p id="backup-progress-message" class="text-[10px] text-slate-500 font-mono">Starting...</p>
+                        <div id="backup-progress-log-wrap" class="hidden pt-1 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400 font-mono">Activity log</p>
+                                <span id="backup-log-refresh-hint" class="hidden text-[9px] text-slate-400 font-mono">Refresh otomatis tiap 3 detik</span>
+                            </div>
+                            <div id="backup-progress-log" class="pgdump-activity-log rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 space-y-1 text-[10px] font-mono text-slate-600 dark:text-slate-400"></div>
+                        </div>
+                    </div>
+                    <div id="run-status" class="hidden text-xs text-slate-500 font-mono"></div>
+
+                    <div>
+                        <h4 class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono mb-2">Recent runs</h4>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead class="bg-slate-50 dark:bg-slate-900/50 text-[10px] font-bold uppercase text-slate-400 font-mono">
+                                    <tr>
+                                        <th class="py-2 px-3">Time</th>
+                                        <th class="py-2 px-3">Status</th>
+                                        <th class="py-2 px-3">File</th>
+                                        <th class="py-2 px-3">Destinations</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-body" class="text-xs">
+                                    <tr><td colspan="4" class="py-4 text-center text-slate-400">No backup history yet</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono mb-2">Local backups (download from server)</h4>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead class="bg-slate-50 dark:bg-slate-900/50 text-[10px] font-bold uppercase text-slate-400 font-mono">
+                                    <tr>
+                                        <th class="py-2 px-3">File</th>
+                                        <th class="py-2 px-3">Size</th>
+                                        <th class="py-2 px-3">Created</th>
+                                        <th class="py-2 px-3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="local-files-body" class="text-xs">
+                                    <tr><td colspan="4" class="py-4 text-center text-slate-400">No local backup files</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>

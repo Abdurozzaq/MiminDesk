@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Helpdesk | Admin - RBAC Config</title>
+    <link class="theme-stylesheet" rel="stylesheet" href="/dist/style.css">
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex transition-colors duration-200">
+
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 z-40 backdrop-blur-sm transition-opacity duration-300 md:hidden"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="app-sidebar">
+        <div class="shrink-0 h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800">
+            <span id="sidebar-company-name" class="font-bold text-lg text-slate-900 dark:text-slate-50 tracking-tight">Enterprise Desk</span>
+        </div>
+        
+        <nav class="flex-1 min-h-0 px-4 py-6 flex flex-col justify-between overflow-y-auto">
+            <div class="space-y-1.5">
+                <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest font-mono mb-2 px-4">Workspace</span>
+                <button onclick="window.location.href='/tickets'" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-655 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <span>Dashboard & Tickets</span>
+                </button>
+                <button onclick="window.location.href='/tickets?tab=create'" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-655 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <span>Create Ticket</span>
+                </button>
+                <button onclick="window.location.href='/admin'" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold bg-orange-50 dark:bg-orange-950/20 text-orange-600 dark:text-orange-400 border border-transparent">
+                    <span>Admin Console</span>
+                </button>
+            </div>
+            
+            <div class="space-y-1.5 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <span class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest font-mono mb-2 px-4">Personal settings</span>
+                <button onclick="window.location.href='/profile'" id="nav-profile" class="w-full flex items-center space-x-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-655 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent">
+                    <span>My Profile</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="shrink-0 p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between text-xs">
+            <div class="truncate mr-2">
+                <p id="sidebar-user-name" class="font-semibold text-slate-850 dark:text-slate-200 truncate">Loading User...</p>
+                <p id="sidebar-user-dept" class="text-[10px] text-slate-400 truncate">Loading Dept...</p>
+            </div>
+            <button onclick="logout()" class="p-2 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-650 dark:bg-slate-800 dark:hover:bg-red-950/30 text-slate-500 dark:text-slate-400 border border-transparent text-[10px] font-bold">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="app-main">
+        
+        <!-- Topbar Header -->
+        <header class="admin-topbar">
+            <div class="flex min-w-0 items-center gap-2">
+                <button onclick="toggleSidebar(true)" class="shrink-0 rounded-lg bg-slate-100 p-2 text-slate-600 focus:outline-none dark:bg-slate-800 dark:text-slate-300 md:hidden">
+                    Menu
+                </button>
+                <span class="truncate font-bold font-mono text-xs uppercase tracking-wide text-slate-400 dark:text-slate-500 sm:text-sm">
+                    <span class="md:hidden">Admin Console</span>
+                    <span class="hidden md:inline">Administration Portal</span>
+                </span>
+            </div>
+
+            <button onclick="toggleTheme()" id="theme-toggle" class="shrink-0 rounded-lg bg-slate-100 p-2 text-[10px] font-semibold text-slate-600 select-none hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 sm:text-xs">
+                Toggle Mode
+            </button>
+        </header>
+
+        <!-- Inner Content Area -->
+        <main class="admin-main">
+            
+            <div class="admin-nav-mobile">
+                <label class="retro-label">Admin Section</label>
+                <select class="retro-input py-2.5 text-xs" onchange="window.location.href=this.value">
+                    <option value="/admin/users">Users</option>
+                    <option value="/admin/rbac" selected>RBAC Config</option>
+                    <option value="/admin/departments">Departments</option>
+                    <option value="/admin/canned">Canned Reply</option>
+                    <option value="/admin/config">System Config</option>
+                </select>
+            </div>
+
+            <div class="admin-tabs-desktop">
+                <button onclick="window.location.href='/admin/users'" class="admin-tab-btn neumorph-btn opacity-60">
+                    Users
+                </button>
+                <button onclick="window.location.href='/admin/rbac'" class="admin-tab-btn neumorph-btn-cyan">
+                    RBAC Config
+                </button>
+                <button onclick="window.location.href='/admin/departments'" class="admin-tab-btn neumorph-btn opacity-60">
+                    Departments
+                </button>
+                <button onclick="window.location.href='/admin/canned'" class="admin-tab-btn neumorph-btn opacity-60">
+                    Canned Reply
+                </button>
+                <button onclick="window.location.href='/admin/config'" class="admin-tab-btn neumorph-btn opacity-60">
+                    System Config
+                </button>
+            </div>
+
+            <!-- Content views -->
+            <div class="space-y-6">
+                <!-- Create Custom Role Card -->
+                <div class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// Create Custom Role</h3>
+                    <form id="create-role-form" class="flex flex-col sm:flex-row gap-4 items-end">
+                        <div class="flex-grow w-full">
+                            <label class="retro-label">New Role Name</label>
+                            <input type="text" id="newRoleName" class="retro-input text-xs py-2" placeholder="e.g. Support Specialist" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto neumorph-btn-cyan text-xs font-bold py-2.5 px-6 uppercase tracking-wider font-mono shrink-0">Create Role</button>
+                    </form>
+                    <div id="role-notice" class="text-xs font-bold hidden mt-3 p-3 rounded-lg"></div>
+                </div>
+
+                <!-- RBAC Configurator Section -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80 space-y-4 text-slate-700 dark:text-slate-200">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// Role Permissions Configurator</h3>
+                    <div>
+                        <label class="retro-label">Select Target Role</label>
+                        <select id="rbac-role-select" onchange="loadRolePermissions(this.value)" class="retro-input text-xs py-2"></select>
+                    </div>
+
+                    <div class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-4">
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">Authorized Permissions Checklist</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-655 dark:text-slate-300">
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-view_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">view_tickets</p>
+                                    <p class="text-[10px] text-slate-400">View workspace dashboard & active tickets</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-create_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">create_tickets</p>
+                                    <p class="text-[10px] text-slate-400">Create new helpdesk support requests</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-reply_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">reply_tickets</p>
+                                    <p class="text-[10px] text-slate-400">Reply chat & manage ticket lifecycle</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-delegate_tickets" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">delegate_tickets</p>
+                                    <p class="text-[10px] text-slate-400">Escalate or route tickets to other divisions</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-manage_canned_responses" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">manage_canned_responses</p>
+                                    <p class="text-[10px] text-slate-400">Manage chat CMS quick response templates</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-manage_company" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">manage_company</p>
+                                    <p class="text-[10px] text-slate-400">Register internal staff, agents, and departments</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-slate-50 dark:bg-slate-900/40 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors select-none cursor-pointer">
+                                <input type="checkbox" id="perm-manage_roles" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4 border-slate-300 dark:border-slate-700">
+                                <div>
+                                    <p class="font-bold text-slate-800 dark:text-slate-100 font-mono">manage_roles</p>
+                                    <p class="text-[10px] text-slate-400">Edit RBAC role system permissions checklist</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <button onclick="saveRolePermissions()" class="w-full neumorph-btn-cyan text-xs font-bold py-2.5 uppercase tracking-wider font-mono">Save Permissions Matrix</button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let cachedRoles = [];
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (open) {
+                sidebar.classList.add('sidebar-open');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.remove('sidebar-open');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        async function fetchMe() {
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) throw new Error('Unauthorized');
+                currentUser = await res.json();
+                
+                document.getElementById('sidebar-user-name').innerText = currentUser.name;
+                document.getElementById('sidebar-user-dept').innerText = currentUser.department || 'EXTERNAL CLIENT';
+
+                if (!currentUser.permissions.includes('manage_company')) {
+                    window.location.href = '/tickets';
+                }
+            } catch (err) {
+                window.location.href = '/login';
+            }
+        }
+
+        async function loadConfig() {
+            try {
+                const res = await fetch('/api/wizard/config');
+                const config = await res.json();
+                document.getElementById('sidebar-company-name').innerText = config.companyName;
+            } catch (err) {}
+        }
+
+        async function loadRbacWorkspace() {
+            try {
+                const res = await fetch('/api/auth/roles');
+                cachedRoles = await res.json();
+                const select = document.getElementById('rbac-role-select');
+                const prevVal = select.value;
+                select.innerHTML = '';
+                cachedRoles.forEach(r => {
+                    const opt = document.createElement('option');
+                    opt.value = r.id;
+                    opt.innerText = r.name;
+                    select.appendChild(opt);
+                });
+                
+                // Select previous value if still exists, else select first role
+                if (prevVal && cachedRoles.some(r => r.id === prevVal)) {
+                    select.value = prevVal;
+                    loadRolePermissions(prevVal);
+                } else if (cachedRoles.length > 0) {
+                    loadRolePermissions(cachedRoles[0].id);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function loadRolePermissions(roleId) {
+            const role = cachedRoles.find(r => r.id === roleId);
+            if (!role) return;
+
+            const permissions = role.permissions || [];
+            const list = ["view_tickets", "create_tickets", "reply_tickets", "delegate_tickets", "manage_canned_responses", "manage_company", "manage_roles"];
+            list.forEach(p => {
+                document.getElementById(`perm-${p}`).checked = permissions.includes(p);
+            });
+        }
+
+        async function saveRolePermissions() {
+            const roleId = document.getElementById('rbac-role-select').value;
+            const list = ["view_tickets", "create_tickets", "reply_tickets", "delegate_tickets", "manage_canned_responses", "manage_company", "manage_roles"];
+            const permissions = list.filter(p => document.getElementById(`perm-${p}`).checked);
+
+            try {
+                const res = await fetch(`/api/auth/roles/${roleId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ permissions })
+                });
+                if (res.ok) {
+                    alert('Permissions saved successfully.');
+                    loadRbacWorkspace();
+                } else {
+                    alert('Failed to save permissions matrix.');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Custom role creation
+        document.getElementById('create-role-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const notice = document.getElementById('role-notice');
+            notice.className = 'hidden';
+            
+            const name = document.getElementById('newRoleName').value;
+
+            try {
+                const res = await fetch('/api/auth/roles', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name })
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    document.getElementById('create-role-form').reset();
+                    notice.innerText = `Role "${name}" created successfully.`;
+                    notice.className = 'text-xs font-bold text-emerald-650 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-250 p-3 block';
+                    await loadRbacWorkspace();
+                    // Auto select the new role
+                    if (data.role && data.role.id) {
+                        document.getElementById('rbac-role-select').value = data.role.id;
+                        loadRolePermissions(data.role.id);
+                    }
+                } else {
+                    notice.innerText = data.error || 'Failed to create custom role.';
+                    notice.className = 'text-xs font-bold text-red-555 bg-red-550/10 border border-red-250 p-3 block';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        async function logout() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login';
+        }
+
+        async function boot() {
+            await fetchMe();
+            await loadConfig();
+            await loadRbacWorkspace();
+        }
+
+        boot();
+    </script>
+</body>
+</html>
