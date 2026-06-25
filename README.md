@@ -1,88 +1,88 @@
 # MiminDesk
 
-**Helpdesk internal untuk tim support Anda — self-hosted, siap branding perusahaan, tanpa langganan SaaS bulanan.**
+**Internal helpdesk for your support team — self-hosted, company-branded, with no monthly SaaS subscription.**
 
-MiminDesk membantu bisnis menangani permintaan support secara terstruktur: dari tiket masuk, delegasi antar departemen, hingga laporan dan backup data — semuanya dikelola dari satu workspace yang bisa dipasang di server Anda sendiri.
-
----
-
-## Untuk siapa?
-
-| Peran | Manfaat utama |
-|-------|----------------|
-| **Pemilik bisnis / IT Manager** | Kendali penuh atas data, branding perusahaan, backup, dan pembaruan sistem |
-| **Head of Department** | Delegasi tiket, canned response, laporan performa tim |
-| **Agent & Staff** | Inbox terpusat, status jelas, riwayat percakapan lengkap |
-| **Customer / End-user** | Portal sederhana untuk buat tiket dan pantau progress |
+MiminDesk helps businesses handle support requests in a structured way: from incoming tickets and cross-department delegation to reports and data backups — all managed from a single workspace you deploy on your own server.
 
 ---
 
-## Nilai bisnis utama
+## Who is it for?
 
-### Satu workspace untuk seluruh operasi support
-Dashboard tiket dengan ringkasan status (Open, In Progress, Resolved), pencarian, filter departemen, dan prioritas — agar tim tidak kehilangan track permintaan pelanggan.
-
-### Struktur organisasi yang rapi
-Kelola **departemen**, **role**, dan **hak akses** per pengguna. Tiket bisa didelegasikan ke tim yang tepat dengan audit trail lengkap.
-
-### Branding perusahaan Anda
-Nama dan identitas perusahaan tampil di sidebar, halaman login, dan seluruh workspace — bukan label generik. Cocok untuk helpdesk internal maupun portal support eksternal.
-
-### Respons lebih cepat dengan canned response
-Template balasan siap pakai mempercepat agent menangani tiket berulang tanpa mengetik dari nol.
-
-### Laporan untuk keputusan manajemen
-Ekspor data tiket ke CSV dengan filter — pantau volume, status, dan beban kerja tim.
-
-### Backup & pemulihan data
-Jadwal backup otomatis (lokal, SFTP, FTP) dengan arsip database PostgreSQL — perlindungan data operasional tanpa proses manual setiap hari.
-
-### Pembaruan aplikasi dari Admin Console
-**Super Admin** dapat memperbarui instalasi langsung dari browser: tarik versi terbaru dari repository Git, jalankan `npm install`, rebuild CSS, dan restart server — tanpa SSH manual. [Pelajari fitur ini →](docs/user/admin-update.html)
+| Role | Key benefits |
+|------|----------------|
+| **Business owner / IT manager** | Full control over data, company branding, backups, and system updates |
+| **Head of department** | Ticket delegation, canned responses, team performance reports |
+| **Agents & staff** | Centralized inbox, clear status, full conversation history |
+| **Customers / end-users** | Simple portal to create tickets and track progress |
 
 ---
 
-## Fitur dalam satu pandangan
+## Core business value
 
-- Setup wizard via browser (tanpa coding untuk instalasi awal)
-- Manajemen tiket lengkap (buat, balas, delegasi, flag, audit)
-- RBAC dengan role default + custom role
-- Notifikasi tiket baru & delegasi
-- Admin Console: users, RBAC, departemen, canned reply, config, backup, logs, **app update**
+### One workspace for all support operations
+Ticket dashboard with status summaries (Open, In Progress, Resolved), search, department filters, and priority — so your team never loses track of customer requests.
+
+### Clean organizational structure
+Manage **departments**, **roles**, and **per-user permissions**. Tickets can be delegated to the right team with a full audit trail.
+
+### Your company branding
+Your company name and identity appear in the sidebar, login pages, and across the workspace — not a generic label. Suitable for internal helpdesks and external support portals alike.
+
+### Faster responses with canned replies
+Ready-made reply templates help agents handle recurring tickets without typing from scratch.
+
+### Reports for management decisions
+Export ticket data to CSV with filters — monitor volume, status, and team workload.
+
+### Backup & data recovery
+Scheduled automatic backups (local, SFTP, FTP) with PostgreSQL database archives — operational data protection without daily manual work.
+
+### App updates from the Admin Console
+**Super Admins** can update the installation directly from the browser: pull the latest version from a Git repository, run `npm install`, rebuild CSS, and restart the server — no manual SSH required. [Learn about this feature →](docs/user/admin-update.html)
+
+---
+
+## Features at a glance
+
+- Browser-based setup wizard (no coding required for initial installation)
+- Full ticket management (create, reply, delegate, flag, audit)
+- RBAC with default roles + custom roles
+- New ticket & delegation notifications
+- Admin Console: users, RBAC, departments, canned replies, config, backup, logs, **app update**
 - Dark / light mode
-- Self-hosted — data tetap di infrastruktur Anda
+- Self-hosted — your data stays on your infrastructure
 
 ---
 
-## Dokumentasi
+## Documentation
 
-Panduan lengkap tersedia di folder [`docs/`](docs/index.html):
+Full guides are available in the [`docs/`](docs/index.html) folder:
 
-| Panduan | Isi | Link |
-|---------|-----|------|
-| **Pengguna** | Instalasi, wizard, tiket, admin console, backup, auto-update | [docs/user/index.html](docs/user/index.html) |
-| **Developer** | Deploy production, environment, database, API | [docs/developer/index.html](docs/developer/index.html) |
-| **Kontributor** | Arsitektur, modul, pola kode, kontribusi | [docs/contributor/index.html](docs/contributor/index.html) |
+| Guide | Contents | Link |
+|-------|----------|------|
+| **Users** | Installation, wizard, tickets, admin console, backup, auto-update | [docs/user/index.html](docs/user/index.html) |
+| **Developers** | Production deployment, environment, database, API | [docs/developer/index.html](docs/developer/index.html) |
+| **Contributors** | Architecture, modules, code patterns, contributing | [docs/contributor/index.html](docs/contributor/index.html) |
 
-**Mulai dari sini:** [docs/index.html](docs/index.html)
+**Start here:** [docs/index.html](docs/index.html)
 
 ---
 
-## Mulai cepat
+## Quick start
 
 ```bash
 git clone https://github.com/Abdurozzaq/MiminDesk.git
 cd MiminDesk
 npm run install:app
-# Atur .env (PostgreSQL + JWT_SECRET)
+# Configure .env (PostgreSQL + JWT_SECRET)
 npm run dev
-# Buka http://localhost:3000 → ikuti Setup Wizard
+# Open http://localhost:3000 → follow the Setup Wizard
 ```
 
-Detail instalasi: [Panduan Instalasi Pengguna](docs/user/installation.html) · [Panduan Developer](docs/developer/installation.html)
+Installation details: [User installation guide](docs/user/installation.html) · [Developer installation guide](docs/developer/installation.html)
 
 ---
 
-## Lisensi & dukungan
+## License & support
 
-MiminDesk dikembangkan sebagai sistem helpdesk self-hosted untuk kebutuhan operasional support internal dan eksternal. Untuk pertanyaan teknis dan panduan operasional, rujuk dokumentasi di atas.
+MiminDesk is built as a self-hosted helpdesk for internal and external support operations. For technical questions and operational guidance, refer to the documentation above.
