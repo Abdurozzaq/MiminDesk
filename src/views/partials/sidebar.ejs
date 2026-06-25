@@ -8,7 +8,7 @@
 %>
 <aside id="sidebar" class="app-sidebar">
     <div class="shrink-0 h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800">
-        <span id="sidebar-company-name" class="font-bold text-lg text-slate-900 dark:text-slate-50 tracking-tight">MiminDesk</span>
+        <span id="sidebar-company-name" class="font-bold text-lg text-slate-900 dark:text-slate-50 tracking-tight"><%= typeof companyName !== 'undefined' ? companyName : 'MiminDesk' %></span>
     </div>
 
     <nav class="flex-1 min-h-0 px-4 py-6 flex flex-col justify-between overflow-y-auto">

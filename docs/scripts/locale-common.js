@@ -12,7 +12,7 @@ module.exports = {
           'user-login': 'Login & Registrasi', 'user-tickets': 'Manajemen Tiket', 'user-notifications': 'Notifikasi',
           'user-profile': 'Profil Akun', 'user-reports': 'Laporan Tiket', 'user-admin-overview': 'Gambaran Admin',
           'user-admin-users': 'Kelola Pengguna', 'user-admin-depts': 'Departemen', 'user-admin-rbac': 'Role & Hak Akses',
-          'user-admin-canned': 'Balasan Cepat', 'user-admin-config': 'Konfigurasi Sistem', 'user-admin-backup': 'Backup Database',
+          'user-admin-canned': 'Balasan Cepat', 'user-admin-config': 'Konfigurasi Sistem', 'user-admin-update': 'Pembaruan Aplikasi', 'user-admin-backup': 'Backup Database',
           'user-admin-logs': 'Log Sistem', 'user-troubleshooting': 'Pemecahan Masalah'
         }
       },
@@ -51,7 +51,7 @@ module.exports = {
           'user-login': 'Login & Registration', 'user-tickets': 'Ticket Management', 'user-notifications': 'Notifications',
           'user-profile': 'Account Profile', 'user-reports': 'Ticket Reports', 'user-admin-overview': 'Admin Overview',
           'user-admin-users': 'Manage Users', 'user-admin-depts': 'Departments', 'user-admin-rbac': 'Roles & Permissions',
-          'user-admin-canned': 'Canned Responses', 'user-admin-config': 'System Config', 'user-admin-backup': 'Database Backup',
+          'user-admin-canned': 'Canned Responses', 'user-admin-config': 'System Config', 'user-admin-update': 'App Update', 'user-admin-backup': 'Database Backup',
           'user-admin-logs': 'System Logs', 'user-troubleshooting': 'Troubleshooting'
         }
       },
@@ -90,7 +90,7 @@ module.exports = {
           'user-login': 'Connexion & Inscription', 'user-tickets': 'Gestion des tickets', 'user-notifications': 'Notifications',
           'user-profile': 'Profil du compte', 'user-reports': 'Rapports de tickets', 'user-admin-overview': 'Vue Admin',
           'user-admin-users': 'Gérer les utilisateurs', 'user-admin-depts': 'Départements', 'user-admin-rbac': 'Rôles & Permissions',
-          'user-admin-canned': 'Réponses prédéfinies', 'user-admin-config': 'Config système', 'user-admin-backup': 'Sauvegarde BDD',
+          'user-admin-canned': 'Réponses prédéfinies', 'user-admin-config': 'Config système', 'user-admin-update': 'Mise à jour', 'user-admin-backup': 'Sauvegarde BDD',
           'user-admin-logs': 'Journaux système', 'user-troubleshooting': 'Dépannage'
         }
       },
@@ -129,7 +129,7 @@ module.exports = {
           'user-login': 'ログイン & 登録', 'user-tickets': 'チケット管理', 'user-notifications': '通知',
           'user-profile': 'アカウントプロフィール', 'user-reports': 'チケットレポート', 'user-admin-overview': '管理概要',
           'user-admin-users': 'ユーザー管理', 'user-admin-depts': '部門', 'user-admin-rbac': 'ロール & 権限',
-          'user-admin-canned': '定型返信', 'user-admin-config': 'システム設定', 'user-admin-backup': 'DBバックアップ',
+          'user-admin-canned': '定型返信', 'user-admin-config': 'システム設定', 'user-admin-update': 'アプリ更新', 'user-admin-backup': 'DBバックアップ',
           'user-admin-logs': 'システムログ', 'user-troubleshooting': 'トラブルシューティング'
         }
       },
@@ -168,7 +168,7 @@ module.exports = {
           'user-login': '登录 & 注册', 'user-tickets': '工单管理', 'user-notifications': '通知',
           'user-profile': '账户资料', 'user-reports': '工单报告', 'user-admin-overview': '管理概览',
           'user-admin-users': '用户管理', 'user-admin-depts': '部门', 'user-admin-rbac': '角色 & 权限',
-          'user-admin-canned': '预设回复', 'user-admin-config': '系统配置', 'user-admin-backup': '数据库备份',
+          'user-admin-canned': '预设回复', 'user-admin-config': '系统配置', 'user-admin-update': '应用更新', 'user-admin-backup': '数据库备份',
           'user-admin-logs': '系统日志', 'user-troubleshooting': '故障排除'
         }
       },
@@ -207,7 +207,7 @@ module.exports = {
           'user-login': 'Вход & Регистрация', 'user-tickets': 'Управление тикетами', 'user-notifications': 'Уведомления',
           'user-profile': 'Профиль аккаунта', 'user-reports': 'Отчёты по тикетам', 'user-admin-overview': 'Обзор админки',
           'user-admin-users': 'Управление пользователями', 'user-admin-depts': 'Отделы', 'user-admin-rbac': 'Роли & Права',
-          'user-admin-canned': 'Шаблоны ответов', 'user-admin-config': 'Конфигурация системы', 'user-admin-backup': 'Резервное копирование БД',
+          'user-admin-canned': 'Шаблоны ответов', 'user-admin-config': 'Конфигурация системы', 'user-admin-update': 'Обновление приложения', 'user-admin-backup': 'Резервное копирование БД',
           'user-admin-logs': 'Системные логи', 'user-troubleshooting': 'Устранение неполадок'
         }
       },

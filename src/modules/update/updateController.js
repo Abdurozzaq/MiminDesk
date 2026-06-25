@@ -36,10 +36,13 @@ const saveSettings = async (req, res) => {
         next.repoUrl = updateService.normalizeRepoUrl(next.repoUrl);
 
         if (req.body.detect !== false) {
-            const detection = await updateService.detectRepository(next);
+            const detection = await updateService.detectRepository({ repoUrl: next.repoUrl });
             next.useAuth = detection.needsAuth;
             if (detection.defaultBranch && !req.body.branch) {
                 next.branch = detection.defaultBranch;
+            }
+            if (detection.needsAuth && next.token) {
+                await updateService.verifyRepositoryAccess(next);
             }
         }
 
@@ -67,7 +70,7 @@ const detectRepo = async (req, res) => {
     try {
         const current = await updateService.loadConfig();
         const merged = updateService.mergeConfigUpdate(current, req.body || {});
-        const detection = await updateService.detectRepository(merged);
+        const detection = await updateService.detectRepository({ repoUrl: merged.repoUrl });
         res.json({ success: true, detection });
     } catch (err) {
         console.error('[UPDATE] detectRepo failed:', err);

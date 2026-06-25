@@ -1,6 +1,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><%= title %></title>
+<% if (typeof titleSuffix !== 'undefined' && titleSuffix) { %>
+<meta name="page-title-suffix" content="<%= titleSuffix %>">
+<% } %>
 <link rel="stylesheet" href="/dist/style.css">
 <% if (typeof extraCss !== 'undefined' && extraCss) { extraCss.forEach(function(href) { %>
 <link rel="stylesheet" href="<%= href %>">

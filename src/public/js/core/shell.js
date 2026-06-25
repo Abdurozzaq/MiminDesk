@@ -29,17 +29,26 @@ window.MiminShell = {
         }
     },
 
+    applyBrandName(name) {
+        const sidebarEl = document.getElementById('sidebar-company-name');
+        const topbarEl = document.getElementById('topbar-company-name');
+        if (sidebarEl && sidebarEl.innerText !== name) sidebarEl.innerText = name;
+        if (topbarEl && topbarEl.innerText !== name) topbarEl.innerText = name;
+        document.querySelectorAll('[data-brand-name]').forEach(el => {
+            if (el.innerText !== name) el.innerText = name;
+        });
+
+        const suffixEl = document.querySelector('meta[name="page-title-suffix"]');
+        const suffix = suffixEl?.content || document.title.split(' | ').slice(1).join(' | ');
+        if (suffix) document.title = `${name} | ${suffix}`;
+    },
+
     async loadCompanyName() {
         try {
             const res = await fetch('/api/wizard/config');
             const config = await res.json();
             const name = config.companyName || 'MiminDesk';
-            const sidebarEl = document.getElementById('sidebar-company-name');
-            const topbarEl = document.getElementById('topbar-company-name');
-            if (sidebarEl) sidebarEl.innerText = name;
-            if (topbarEl) topbarEl.innerText = name;
-            const brandEls = document.querySelectorAll('[data-brand-name]');
-            brandEls.forEach(el => { el.innerText = name; });
+            this.applyBrandName(name);
             return config;
         } catch (err) {
             return null;

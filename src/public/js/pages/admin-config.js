@@ -12,7 +12,7 @@ document.getElementById('brand-form').addEventListener('submit', async (e) => {
                 const data = await res.json();
                 if (data.success) {
                     document.getElementById('brand-success').classList.remove('hidden');
-                    document.getElementById('sidebar-company-name').innerText = companyName;
+                    MiminShell.applyBrandName(companyName);
                     setTimeout(() => document.getElementById('brand-success').classList.add('hidden'), 3000);
                 }
             } catch (err) {

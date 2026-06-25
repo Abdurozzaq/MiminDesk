@@ -27,6 +27,7 @@
     'user/admin-rbac.html': 'user-admin-rbac',
     'user/admin-canned.html': 'user-admin-canned',
     'user/admin-config.html': 'user-admin-config',
+    'user/admin-update.html': 'user-admin-update',
     'user/admin-backup.html': 'user-admin-backup',
     'user/admin-logs.html': 'user-admin-logs',
     'user/troubleshooting.html': 'user-troubleshooting',

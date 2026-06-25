@@ -52,11 +52,33 @@ function redactSecrets(text) {
         .replace(/(github_pat_[A-Za-z0-9_]+)/g, 'github_pat_***');
 }
 
+function gitArgv(args, options = {}) {
+    if (!options.noCredentials) return args;
+    // Ignore system/user credential helpers (GCM, wincred, etc.) for this invocation.
+    return [
+        '-c', 'credential.helper=',
+        '-c', 'credential.useHttpPath=true',
+        ...args
+    ];
+}
+
+function isolatedGitEnv() {
+    return {
+        GIT_TERMINAL_PROMPT: '0',
+        GCM_INTERACTIVE: 'never',
+        GIT_ASKPASS: 'true'
+    };
+}
+
 function runGit(args, options = {}) {
-    const result = spawnSync('git', args, {
+    const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
+    if (options.noCredentials) {
+        Object.assign(env, isolatedGitEnv());
+    }
+    const result = spawnSync('git', gitArgv(args, options), {
         cwd: PROJECT_ROOT,
         encoding: 'utf8',
-        env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+        env,
         timeout: options.timeout || 180000
     });
     if (result.error) throw result.error;
@@ -231,6 +253,9 @@ function authLooksRequired(errorMessage) {
         || msg.includes('could not read username')
         || msg.includes('invalid username or password')
         || msg.includes('repository not found')
+        || msg.includes('terminal prompts disabled')
+        || msg.includes('password authentication is not supported')
+        || msg.includes('support for password authentication was removed')
         || msg.includes('403')
         || msg.includes('401');
 }
@@ -248,8 +273,9 @@ async function detectRepository(configInput) {
         message: ''
     };
 
+    // Detection is always anonymous — never use saved/form tokens or Git Credential Manager.
     try {
-        const out = runGit(['ls-remote', '--heads', cleanUrl], { timeout: 60000 });
+        const out = runGit(['ls-remote', '--heads', cleanUrl], { timeout: 60000, noCredentials: true });
         result.accessible = true;
         result.isPublic = true;
         result.needsAuth = false;
@@ -263,21 +289,60 @@ async function detectRepository(configInput) {
         }
     }
 
+    result.needsAuth = true;
+    result.isPublic = false;
+    result.message = 'Private repository or authentication required. Save GitHub username and token in MiminDesk settings before updating.';
+    return result;
+}
+
+/** List branches using MiminDesk HTTP auth only (no Git Credential Manager). */
+async function listRemoteBranches(configInput) {
+    const config = { ...DEFAULT_CONFIG, ...configInput };
+    const cleanUrl = normalizeRepoUrl(config.repoUrl);
+
+    try {
+        const out = runGit(['ls-remote', '--heads', cleanUrl], { timeout: 60000, noCredentials: true });
+        const branches = parseBranchList(out);
+        return {
+            branches,
+            defaultBranch: guessDefaultBranch(branches),
+            needsAuth: false,
+            isPublic: true,
+            accessible: true
+        };
+    } catch (publicErr) {
+        if (!authLooksRequired(publicErr.message)) {
+            throw new Error(publicErr.message);
+        }
+    }
+
     if (!config.token) {
-        result.needsAuth = true;
-        result.isPublic = false;
-        result.message = 'Private repository or authentication required. Provide GitHub username and personal access token.';
-        return result;
+        return {
+            branches: [],
+            defaultBranch: null,
+            needsAuth: true,
+            isPublic: false,
+            accessible: false
+        };
     }
 
     const authUrl = buildAuthenticatedUrl(cleanUrl, config.username, config.token);
-    const out = runGit(['ls-remote', '--heads', authUrl], { timeout: 60000 });
-    result.accessible = true;
-    result.isPublic = false;
-    result.needsAuth = true;
-    result.branches = parseBranchList(out);
-    result.defaultBranch = guessDefaultBranch(result.branches);
-    result.message = 'Private repository accessible with provided credentials.';
+    const out = runGit(['ls-remote', '--heads', authUrl], { timeout: 60000, noCredentials: true });
+    const branches = parseBranchList(out);
+    return {
+        branches,
+        defaultBranch: guessDefaultBranch(branches),
+        needsAuth: true,
+        isPublic: false,
+        accessible: true
+    };
+}
+
+async function verifyRepositoryAccess(configInput) {
+    const result = await listRemoteBranches(configInput);
+    if (!result.accessible) {
+        throw new Error('Cannot access repository with saved MiminDesk credentials. Check username/token and try again.');
+    }
     return result;
 }
 
@@ -302,29 +367,27 @@ function guessDefaultBranch(branches) {
 }
 
 function ensureOriginRemote(cleanUrl) {
+    const url = normalizeRepoUrl(cleanUrl);
     try {
-        runGit(['remote', 'get-url', REMOTE_NAME]);
-        runGit(['remote', 'set-url', REMOTE_NAME, cleanUrl]);
+        runGit(['remote', 'get-url', REMOTE_NAME], { noCredentials: true });
+        runGit(['remote', 'set-url', REMOTE_NAME, url], { noCredentials: true });
     } catch {
-        runGit(['remote', 'add', REMOTE_NAME, cleanUrl]);
+        runGit(['remote', 'add', REMOTE_NAME, url], { noCredentials: true });
     }
 }
 
 async function listBranches(configInput) {
-    const detection = await detectRepository(configInput);
-    return {
-        branches: detection.branches,
-        defaultBranch: detection.defaultBranch,
-        needsAuth: detection.needsAuth,
-        isPublic: detection.isPublic,
-        accessible: detection.accessible
-    };
+    return listRemoteBranches(configInput);
 }
 
 async function performGitUpdate(config, onProgress) {
     const cleanUrl = normalizeRepoUrl(config.repoUrl);
     const branch = config.branch || 'master';
-    const needsAuth = Boolean(config.useAuth && config.token);
+    const needsAuth = Boolean(config.useAuth);
+
+    if (needsAuth && !config.token) {
+        throw new Error('Private repository requires GitHub username and token in App Update settings.');
+    }
 
     ensureGitRepository(config, onProgress);
 
@@ -334,26 +397,26 @@ async function performGitUpdate(config, onProgress) {
         ? buildAuthenticatedUrl(cleanUrl, config.username, config.token)
         : cleanUrl;
 
-    if (needsAuth) runGit(['remote', 'set-url', REMOTE_NAME, fetchUrl]);
+    runGit(['remote', 'set-url', REMOTE_NAME, fetchUrl], { noCredentials: true });
     try {
-        runGit(['fetch', REMOTE_NAME, branch], { timeout: 240000 });
+        runGit(['fetch', REMOTE_NAME, branch], { timeout: 240000, noCredentials: true });
     } finally {
-        runGit(['remote', 'set-url', REMOTE_NAME, cleanUrl]);
+        runGit(['remote', 'set-url', REMOTE_NAME, cleanUrl], { noCredentials: true });
     }
 
     onProgress?.({ phase: 'checking_out', percent: 45, message: `Checking out ${branch}...` });
     const remoteRef = `${REMOTE_NAME}/${branch}`;
     try {
-        runGit(['checkout', branch]);
+        runGit(['checkout', branch], { noCredentials: true });
     } catch {
-        runGit(['checkout', '-B', branch, remoteRef]);
+        runGit(['checkout', '-B', branch, remoteRef], { noCredentials: true });
     }
 
     onProgress?.({ phase: 'resetting', percent: 60, message: `Resetting to ${remoteRef}...` });
-    runGit(['reset', '--hard', remoteRef]);
+    runGit(['reset', '--hard', remoteRef], { noCredentials: true });
 
-    const commit = runGit(['rev-parse', '--short', 'HEAD']);
-    const subject = runGit(['log', '-1', '--pretty=%s']);
+    const commit = runGit(['rev-parse', '--short', 'HEAD'], { noCredentials: true });
+    const subject = runGit(['log', '-1', '--pretty=%s'], { noCredentials: true });
 
     onProgress?.({ phase: 'installing', percent: 80, message: 'Running npm install...' });
     runCommand('npm', ['install'], { timeout: 600000 });
@@ -388,6 +451,8 @@ module.exports = {
     sanitizeConfigForClient,
     mergeConfigUpdate,
     detectRepository,
+    listRemoteBranches,
+    verifyRepositoryAccess,
     listBranches,
     performGitUpdate
 };

@@ -255,7 +255,7 @@ document.getElementById('btn-detect-repo').addEventListener('click', async () =>
         const res = await fetch('/api/update/detect', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formPayload())
+            body: JSON.stringify({ repoUrl: document.getElementById('update-repo-url').value.trim() })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Detection failed');

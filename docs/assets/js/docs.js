@@ -22,6 +22,7 @@
           { href: 'admin-rbac.html', id: 'user-admin-rbac' },
           { href: 'admin-canned.html', id: 'user-admin-canned' },
           { href: 'admin-config.html', id: 'user-admin-config' },
+          { href: 'admin-update.html', id: 'user-admin-update' },
           { href: 'admin-backup.html', id: 'user-admin-backup' },
           { href: 'admin-logs.html', id: 'user-admin-logs' }
         ]},

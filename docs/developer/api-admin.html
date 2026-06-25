@@ -55,6 +55,18 @@
         <tr><td>POST</td><td>/clear-cache</td><td>Remove temp dirs, reset idle jobs</td></tr>
       </table>
 
+      <h2>/api/update (manage_company + Super Admin)</h2>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Description</th></tr>
+        <tr><td>GET</td><td>/status</td><td>Git info, saved config (token masked), job state</td></tr>
+        <tr><td>PUT</td><td>/config</td><td>Save repo URL, branch, credentials, restart flag</td></tr>
+        <tr><td>POST</td><td>/detect</td><td>Test public/private repo access</td></tr>
+        <tr><td>POST</td><td>/branches</td><td>List remote branches</td></tr>
+        <tr><td>POST</td><td>/run</td><td>Start background update job (git fetch/reset, npm install)</td></tr>
+        <tr><td>GET</td><td>/progress</td><td>Poll update job percent, logs, result</td></tr>
+      </table>
+      <p>Config disimpan di <code>SystemConfig</code> key <code>app_update_config</code>. User guide: <a href="../user/admin-update.html">App Update</a>.</p>
+
       <h2>Log Entry Format (JSONL)</h2>
       <pre><code>{
   "timestamp": "2025-06-21T10:30:00.000Z",

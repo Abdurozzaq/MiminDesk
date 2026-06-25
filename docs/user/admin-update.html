@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembaruan Aplikasi — MiminDesk Docs</title>
+  <link rel="stylesheet" href="../assets/css/docs.css">
+</head>
+<body data-section="user" data-page-id="user-admin-update">
+  <nav class="vp-nav"><div class="vp-nav-inner">
+    <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
+    <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
+    <div class="vp-nav-links">
+      <a class="vp-nav-link active" href="index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../developer/index.html" data-i18n="nav.developer">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html" data-i18n="nav.contributor">Contributor</a>
+    </div>
+  </div></nav>
+  <div class="vp-layout">
+    <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
+    <main class="vp-content" id="vp-i18n-content">
+      <h1>Pembaruan Aplikasi (Admin → App Update)</h1>
+      <p>Halaman <code>/admin/update</code> memungkinkan <strong>Super Admin</strong> memperbarui instalasi MiminDesk langsung dari browser — menarik kode terbaru dari repository Git, menginstal dependensi, rebuild CSS, dan (opsional) me-restart server.</p>
+
+      <div class="vp-tip">
+        <div class="vp-tip-title">Kapan fitur ini berguna?</div>
+        <ul style="margin:0;padding-left:20px;">
+          <li>Server production tanpa akses SSH rutin</li>
+          <li>Tim IT ingin prosedur update yang standar dan tercatat di System Logs</li>
+          <li>Instalasi dari ZIP yang belum punya folder <code>.git</code> — sistem bisa inisialisasi Git otomatis</li>
+        </ul>
+      </div>
+
+      <h2>Akses & Permission</h2>
+      <ul>
+        <li>Butuh login + permission <code>manage_company</code> (sama seperti tab admin lainnya)</li>
+        <li>Operasi update (<strong>Save Settings</strong>, <strong>Update Now</strong>) hanya untuk role <strong>Super Admin</strong></li>
+        <li>User lain yang membuka <code>/admin</code> akan di-redirect jika tidak berwenang</li>
+      </ul>
+
+      <h2>Alur Konfigurasi</h2>
+      <ol class="vp-steps">
+        <li>Buka <strong>Admin Console → App Update</strong></li>
+        <li>Periksa status instalasi Git di panel <em>Current Installation</em></li>
+        <li>Isi <strong>Repository URL</strong> (default: <code>https://github.com/Abdurozzaq/MiminDesk</code>) dan <strong>Branch</strong></li>
+        <li>Klik <strong>Detect Repository</strong> untuk cek repo publik/privat</li>
+        <li>Untuk repo privat: isi username GitHub + Personal Access Token (scope <code>repo</code>)</li>
+        <li>Klik <strong>Load</strong> untuk daftar branch remote (opsional)</li>
+        <li>Simpan dengan <strong>Save Settings</strong></li>
+      </ol>
+
+      <h2>Deteksi Repository</h2>
+      <table>
+        <tr><th>Hasil</th><th>Artinya</th><th>Tindakan</th></tr>
+        <tr><td>Public repository</td><td>Repo bisa diakses tanpa kredensial</td><td>Langsung simpan & update</td></tr>
+        <tr><td>Private / auth required</td><td>Butuh token GitHub</td><td>Isi username + token, detect ulang</td></tr>
+        <tr><td>Not accessible</td><td>URL salah atau kredensial invalid</td><td>Perbaiki URL/token lalu coba lagi</td></tr>
+      </table>
+
+      <h2>Menjalankan Auto-Update</h2>
+      <p>Klik <strong>Update Now</strong>. Sistem menjalankan langkah berikut di background:</p>
+      <ol>
+        <li><code>git init</code> + <code>git remote add origin</code> — jika belum ada repo lokal</li>
+        <li><code>git fetch</code> dari branch yang dikonfigurasi</li>
+        <li><code>git checkout</code> + <code>git reset --hard origin/&lt;branch&gt;</code></li>
+        <li><code>npm install</code></li>
+        <li>Rebuild Tailwind CSS (<code>style.css</code>) jika diperlukan</li>
+        <li>Restart server — jika opsi <em>Restart server automatically after update</em> aktif</li>
+      </ol>
+      <p>Progress bar dan activity log di UI diperbarui via polling API setiap ~2,5 detik.</p>
+
+      <h2>Instalasi Tanpa Git (ZIP)</h2>
+      <p>Jika MiminDesk dipasang dari arsip ZIP tanpa folder <code>.git</code>, panel akan menampilkan peringatan <em>Git belum diinisialisasi</em>. Saat <strong>Save Settings</strong> atau <strong>Update Now</strong> pertama kali, sistem otomatis menjalankan <code>git init</code> dan menghubungkan remote <code>origin</code> sesuai URL yang disimpan.</p>
+
+      <h2>Opsi Restart Otomatis</h2>
+      <ul>
+        <li><strong>Aktif (default):</strong> setelah update selesai, proses server baru di-spawn. Halaman mungkin terputus sebentar; refresh browser setelah ~10 detik.</li>
+        <li><strong>PM2 / nodemon / systemd:</strong> server lama dihentikan dan supervisor menjalankan ulang instance baru.</li>
+        <li><strong>Nonaktif:</strong> kode terbaru sudah ter-pull, tetapi Anda harus restart server manual.</li>
+      </ul>
+
+      <h2>Prasyarat & Persiapan</h2>
+      <table>
+        <tr><th>Item</th><th>Keterangan</th></tr>
+        <tr><td>Git</td><td>Binary <code>git</code> harus tersedia di PATH server</td></tr>
+        <tr><td>Node.js & npm</td><td>Digunakan saat fase <code>npm install</code></td></tr>
+        <tr><td>Backup database</td><td><strong>Wajib</strong> sebelum update production — gunakan <a href="admin-backup.html">Admin → Backup</a></td></tr>
+        <tr><td>Working tree bersih</td><td>Perubahan lokal pada file ter-track harus di-commit atau di-stash; jika tidak, update ditolak</td></tr>
+        <tr><td>Hak tulis folder app</td><td>User proses Node harus bisa menulis ke direktori instalasi</td></tr>
+      </table>
+
+      <div class="vp-warning">
+        <div class="vp-warning-title">Peringatan penting</div>
+        <ul style="margin:0;padding-left:20px;">
+          <li><strong>Perubahan kode lokal akan ditimpa</strong> — <code>git reset --hard</code> menyamakan working tree dengan remote branch.</li>
+          <li>File <code>.env</code> dan data database <strong>tidak</strong> dihapus oleh proses update (keduanya di luar reset Git, kecuali Anda mengubahnya di repo).</li>
+          <li>Selalu backup database sebelum update di lingkungan production.</li>
+          <li>Token GitHub disimpan terenkripsi di database (<code>SystemConfig</code> key <code>app_update_config</code>); di API response token di-mask.</li>
+        </ul>
+      </div>
+
+      <h2>Setelah Update Berhasil</h2>
+      <ul>
+        <li>Panel <em>Current Installation</em> menampilkan commit hash terbaru</li>
+        <li>Timestamp update terakhir tersimpan di konfigurasi</li>
+        <li>Entri log dicatat di <a href="admin-logs.html">Admin → System Logs</a> (kategori Tools)</li>
+        <li>Verifikasi aplikasi: login, buka workspace tiket, cek tidak ada error di log</li>
+      </ul>
+
+      <h2>Troubleshooting Singkat</h2>
+      <table>
+        <tr><th>Gejala</th><th>Solusi</th></tr>
+        <tr><td>Uncommitted changes detected</td><td>Commit/stash perubahan lokal atau deploy ulang dari salinan bersih</td></tr>
+        <tr><td>Authentication failed</td><td>Perbarui GitHub PAT dengan scope <code>repo</code></td></tr>
+        <tr><td>Update interrupted setelah restart</td><td>Job ditandai gagal; jalankan <strong>Update Now</strong> lagi</td></tr>
+        <tr><td>Halaman tidak bisa diakses setelah update</td><td>Cek PM2/systemd logs; pastikan port dan <code>.env</code> masih valid</td></tr>
+        <tr><td><code>npm install</code> gagal</td><td>SSH ke server, jalankan manual di folder app, perbaiki error dependency</td></tr>
+      </table>
+
+      <p>Untuk prosedur deploy manual (tanpa UI), lihat juga <a href="../developer/deployment.html">Deployment Production</a>.</p>
+
+      <div class="vp-footer"><a href="admin-config.html">← System Config</a> · <a href="admin-backup.html">Backup →</a></div>
+    </main>
+  </div>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/docs.js"></script>
+</body>
+</html>

@@ -40,6 +40,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 const wizardMiddleware = require('./core/wizardMiddleware');
 app.use(wizardMiddleware);
 
+const brandMiddleware = require('./core/brandMiddleware');
+app.use(brandMiddleware);
+
 // 2. Register Module API Routes
 const wizardRoutes = require('./modules/wizard/wizardRoutes');
 const authRoutes = require('./modules/auth/authRoutes');
@@ -95,7 +98,7 @@ app.get('/register', (req, res) => {
 app.get('/tickets', (req, res) => {
     renderPage(res, 'tickets', {
         layout: 'layouts/workspace',
-        title: 'Enterprise Helpdesk | Workspace',
+        titleSuffix: 'Workspace',
         workspaceMode: 'tabs',
         showNotifications: true,
         pageScripts: ['/js/pages/tickets.js']
@@ -105,7 +108,7 @@ app.get('/tickets', (req, res) => {
 app.get('/reports', authMiddleware, checkPermission('view_ticket_reports'), (req, res) => {
     renderPage(res, 'reports', {
         layout: 'layouts/workspace',
-        title: 'Enterprise Helpdesk | Ticket Reports',
+        titleSuffix: 'Ticket Reports',
         workspaceMode: 'links',
         activeNav: 'reports',
         topbarLabel: 'Ticket Reports',
@@ -116,7 +119,7 @@ app.get('/reports', authMiddleware, checkPermission('view_ticket_reports'), (req
 app.get('/tickets/:id', (req, res) => {
     renderPage(res, 'ticket-detail', {
         layout: 'layouts/workspace',
-        title: 'Enterprise Helpdesk | Ticket Details',
+        titleSuffix: 'Ticket Details',
         workspaceMode: 'links',
         topbarPartial: 'ticket-detail-topbar',
         mainClass: 'flex-grow p-4 md:p-6 space-y-6 overflow-y-auto w-full max-w-4xl mx-auto flex flex-col min-h-0',
@@ -127,7 +130,7 @@ app.get('/tickets/:id', (req, res) => {
 app.get('/admin/users', (req, res) => {
     renderPage(res, 'admin-users', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - Users',
+        titleSuffix: 'Admin - Users',
         activeTab: 'users',
         pageScripts: ['/js/pages/admin-users.js']
     });
@@ -136,7 +139,7 @@ app.get('/admin/users', (req, res) => {
 app.get('/admin/rbac', (req, res) => {
     renderPage(res, 'admin-rbac', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - RBAC Config',
+        titleSuffix: 'Admin - RBAC Config',
         activeTab: 'rbac',
         pageScripts: ['/js/pages/admin-rbac.js']
     });
@@ -145,7 +148,7 @@ app.get('/admin/rbac', (req, res) => {
 app.get('/admin/departments', (req, res) => {
     renderPage(res, 'admin-departments', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - Departments',
+        titleSuffix: 'Admin - Departments',
         activeTab: 'departments',
         pageScripts: ['/js/pages/admin-departments.js']
     });
@@ -154,7 +157,7 @@ app.get('/admin/departments', (req, res) => {
 app.get('/admin/canned', (req, res) => {
     renderPage(res, 'admin-canned', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - Canned Reply',
+        titleSuffix: 'Admin - Canned Reply',
         activeTab: 'canned',
         pageScripts: ['/js/pages/admin-canned.js']
     });
@@ -163,7 +166,7 @@ app.get('/admin/canned', (req, res) => {
 app.get('/admin/config', (req, res) => {
     renderPage(res, 'admin-config', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - System Config',
+        titleSuffix: 'Admin - System Config',
         activeTab: 'config',
         pageScripts: ['/js/pages/admin-config.js']
     });
@@ -172,7 +175,7 @@ app.get('/admin/config', (req, res) => {
 app.get('/admin/update', (req, res) => {
     renderPage(res, 'admin-update', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - App Update',
+        titleSuffix: 'Admin - App Update',
         activeTab: 'update',
         pageScripts: ['/js/pages/admin-update.js']
     });
@@ -181,7 +184,7 @@ app.get('/admin/update', (req, res) => {
 app.get('/admin/backup', (req, res) => {
     renderPage(res, 'admin-backup', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - Backup',
+        titleSuffix: 'Admin - Backup',
         activeTab: 'backup',
         pageScripts: ['/js/pages/admin-backup.js']
     });
@@ -190,7 +193,7 @@ app.get('/admin/backup', (req, res) => {
 app.get('/admin/logs', (req, res) => {
     renderPage(res, 'admin-logs', {
         layout: 'layouts/admin',
-        title: 'Enterprise Helpdesk | Admin - System Logs',
+        titleSuffix: 'Admin - System Logs',
         activeTab: 'logs',
         pageScripts: ['/js/pages/admin-logs.js']
     });
@@ -203,7 +206,7 @@ app.get('/admin', (req, res) => {
 app.get('/profile', (req, res) => {
     renderPage(res, 'profile', {
         layout: 'layouts/workspace',
-        title: 'Enterprise Helpdesk | Profile',
+        titleSuffix: 'Profile',
         workspaceMode: 'links',
         activeNav: 'profile',
         topbarLabel: 'My Account Clearance',
