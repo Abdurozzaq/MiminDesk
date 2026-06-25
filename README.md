@@ -6,6 +6,11 @@ MiminDesk helps businesses handle support requests in a structured way: from inc
 
 ---
 
+<img width="1918" height="1030" alt="light" src="https://github.com/user-attachments/assets/19b0630f-b3a2-4842-8363-7bc51686e17b" />
+<img width="1918" height="1026" alt="dark" src="https://github.com/user-attachments/assets/c9b38edb-c607-4bb0-b539-00a6aaaeff74" />
+
+
+
 ## Who is it for?
 
 | Role | Key benefits |
