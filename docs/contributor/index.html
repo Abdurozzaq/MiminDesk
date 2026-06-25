@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pengenalan Kontributor — MiminDesk Docs</title>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
-<body data-section="contributor">
+<body data-section="contributor" data-page-id="contrib-index">
   <nav class="vp-nav"><div class="vp-nav-inner">
     <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
     <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
     <div class="vp-nav-links">
-      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
-      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
+      <a class="vp-nav-link" href="../user/index.html" data-i18n="nav.user">Users</a>
+      <a class="vp-nav-link" href="../developer/index.html" data-i18n="nav.developer">Developer</a>
       <a class="vp-nav-link active" href="index.html">Kontributor</a>
     </div>
   </div></nav>
   <div class="vp-layout">
     <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
-    <main class="vp-content">
+    <main class="vp-content" id="vp-i18n-content">
       <h1>Panduan Kontributor</h1>
       <p>Dokumentasi untuk developer yang ingin <strong>customize, extend fitur, atau berkontribusi</strong> ke repository GitHub MiminDesk.</p>
 
@@ -66,6 +66,7 @@ npm run tailwind     # Terminal 2 (if editing CSS)</code></pre>
       <div class="vp-footer"><a href="architecture.html">Arsitektur Aplikasi →</a></div>
     </main>
   </div>
+  <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/docs.js"></script>
 </body>
 </html>

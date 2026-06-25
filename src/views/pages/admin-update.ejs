@@ -1,0 +1,111 @@
+            <div class="space-y-6">
+                <!-- Git status -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// Current Installation</h3>
+                    <div id="update-git-ok" class="hidden rounded-lg border border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-950/20 p-3 text-xs text-emerald-800 dark:text-emerald-300">
+                        <p class="font-bold font-mono">Git repository detected</p>
+                        <p id="update-git-info" class="text-[10px] mt-1 font-mono opacity-90"></p>
+                    </div>
+                    <div id="update-git-missing" class="hidden rounded-lg border border-blue-300 dark:border-blue-800/60 bg-blue-50 dark:bg-blue-950/25 p-3 text-xs text-blue-900 dark:text-blue-200">
+                        <p class="font-bold font-mono">Git belum diinisialisasi</p>
+                        <p class="text-[10px] mt-1 font-mono opacity-90">Instalasi ZIP / tanpa <code>.git</code> akan otomatis di-setup saat <strong>Save Settings</strong> atau <strong>Update Now</strong> (<code>git init</code> + <code>git remote add origin</code>).</p>
+                    </div>
+                    <div id="update-git-dirty" class="hidden rounded-lg border border-red-300 dark:border-red-900/60 bg-red-50 dark:bg-red-950/25 p-3 text-xs text-red-900 dark:text-red-200 mt-2">
+                        <p class="font-bold font-mono">Uncommitted changes detected</p>
+                        <p class="text-[10px] mt-1 font-mono opacity-90">Commit or stash local changes before running an update.</p>
+                    </div>
+                    <p id="update-last-run" class="hidden text-[10px] text-slate-400 mt-3 font-mono"></p>
+                </section>
+
+                <!-- Repository settings -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 mb-4 uppercase tracking-wider font-mono">// Update Source (Git)</h3>
+
+                    <form id="update-config-form" class="space-y-4 text-slate-700 dark:text-slate-200">
+                        <div>
+                            <label class="retro-label">Repository URL</label>
+                            <input type="url" id="update-repo-url" class="retro-input text-xs py-2" placeholder="https://github.com/Abdurozzaq/MiminDesk" required>
+                            <p class="text-[9px] text-slate-400 mt-1 font-mono">HTTPS Git URL. Default: <code class="text-orange-500">https://github.com/Abdurozzaq/MiminDesk</code></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="retro-label">Branch</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="update-branch" class="retro-input text-xs py-2 flex-1" placeholder="master" required>
+                                    <button type="button" id="btn-load-branches" class="neumorph-btn opacity-80 py-2 px-3 text-[10px] font-bold font-mono shrink-0">Load</button>
+                                </div>
+                                <select id="update-branch-select" class="hidden retro-input text-xs py-2 mt-2 w-full"></select>
+                            </div>
+                            <div>
+                                <label class="retro-label">Repository visibility</label>
+                                <div id="update-visibility-badge" class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-2.5 text-[10px] font-mono text-slate-500">
+                                    Click <strong>Detect Repository</strong> to check public/private access.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="update-auth-section" class="hidden space-y-4 border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-slate-50/50 dark:bg-slate-900/30">
+                            <p class="text-[10px] font-bold text-slate-500 font-mono uppercase tracking-wider">HTTP Authentication (private repos)</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="retro-label">Username / Email</label>
+                                    <input type="text" id="update-username" class="retro-input text-xs py-2" placeholder="GitHub username or email" autocomplete="username">
+                                </div>
+                                <div>
+                                    <label class="retro-label">GitHub Token (password)</label>
+                                    <input type="password" id="update-token" class="retro-input text-xs py-2" placeholder="ghp_... or github_pat_..." autocomplete="new-password">
+                                    <p class="text-[9px] text-slate-400 mt-1 font-mono">Personal Access Token with <code>repo</code> scope. Leave blank to keep saved token.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="btn-detect-repo" class="neumorph-btn opacity-80 py-2 px-4 text-xs font-bold">Detect Repository</button>
+                            <button type="submit" class="neumorph-btn-cyan py-2 px-6 text-xs font-bold">Save Settings</button>
+                        </div>
+
+                        <label class="flex items-center gap-2 text-xs cursor-pointer select-none pt-1">
+                            <input type="checkbox" id="update-restart-after" class="rounded text-orange-600 focus:ring-orange-500 w-4 h-4" checked>
+                            <span class="font-semibold text-slate-600 dark:text-slate-300">Restart server automatically after update</span>
+                        </label>
+                        <p class="text-[9px] text-slate-400 font-mono">Spawns a new <code>node src/server.js</code> process after update. Under PM2/nodemon, exits and lets the supervisor restart.</p>
+
+                        <div id="update-config-success" class="hidden text-xs text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 rounded-lg p-2 flex items-center space-x-2">
+                            <span>✓</span>
+                            <span>Update settings saved.</span>
+                        </div>
+                        <div id="update-config-error" class="hidden text-xs text-red-600 dark:text-red-400 font-bold bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-lg p-2"></div>
+                    </form>
+                </section>
+
+                <!-- Run update -->
+                <section class="glass-card shadow-lg border border-slate-100 dark:border-slate-800/80">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-xs font-bold text-orange-655 dark:text-orange-500 uppercase tracking-wider font-mono">// Run Auto-Update</h3>
+                            <p class="text-[10px] text-slate-400 mt-1 font-mono">First run: <code class="text-orange-500">git init</code> + <code class="text-orange-500">git remote add origin</code> (if needed), then <code class="text-orange-500">git fetch → checkout → reset --hard</code>, then <code class="text-orange-500">npm install</code>.</p>
+                        </div>
+                        <button type="button" id="btn-run-update" class="neumorph-btn-cyan py-2 px-5 text-xs font-bold shrink-0">Update Now</button>
+                    </div>
+
+                    <div class="rounded-lg border border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-950/20 p-3 text-[10px] text-amber-900 dark:text-amber-200 font-mono leading-relaxed">
+                        <strong>Super Admin only.</strong> Local code changes will be discarded to match the remote branch. Server restarts automatically when enabled (page may disconnect briefly).
+                    </div>
+
+                    <div id="update-progress" class="hidden mt-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                            <span id="update-progress-label" class="font-bold text-orange-600 dark:text-orange-400">Updating...</span>
+                            <span id="update-progress-percent" class="text-slate-500">0%</span>
+                        </div>
+                        <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <div id="update-progress-bar" class="h-full rounded-full bg-orange-500 transition-all duration-300 ease-out" style="width:0%"></div>
+                        </div>
+                        <p id="update-progress-message" class="text-[10px] text-slate-500 font-mono">Starting...</p>
+                        <div id="update-progress-log-wrap" class="hidden pt-1 border-t border-slate-200 dark:border-slate-800">
+                            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-400 font-mono mb-1">Activity log</p>
+                            <div id="update-progress-log" class="max-h-40 overflow-y-auto rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 space-y-1 text-[10px] font-mono text-slate-600 dark:text-slate-400"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>

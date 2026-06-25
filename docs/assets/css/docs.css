@@ -110,9 +110,87 @@ a:hover { color: var(--vp-c-brand-dark); text-decoration: underline; }
   text-decoration: none;
 }
 
+/* ── Language Switcher ── */
+.vp-lang-switcher {
+  position: relative;
+  margin-left: auto;
+}
+
+.vp-lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.vp-lang-btn:hover {
+  border-color: var(--vp-c-brand-light);
+  color: var(--vp-c-brand);
+}
+
+.vp-lang-caret {
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+.vp-lang-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 160px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 6px;
+  z-index: 200;
+}
+
+.vp-lang-menu.open { display: block; }
+
+.vp-lang-option {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.vp-lang-option:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand);
+}
+
+.vp-lang-option.active {
+  background: rgba(230, 81, 0, 0.08);
+  color: var(--vp-c-brand);
+  font-weight: 500;
+}
+
+.vp-nav-links {
+  margin-left: 0;
+}
+
 .vp-nav-toggle {
   display: none;
-  margin-left: auto;
+  margin-left: 8px;
   background: none;
   border: 1px solid var(--vp-c-border);
   border-radius: 6px;
@@ -478,7 +556,21 @@ tr:nth-child(even) td { background: var(--vp-c-bg-soft); }
     padding: 24px 20px 64px;
   }
 
-  .vp-nav-toggle { display: block; }
+  .vp-nav-inner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .vp-lang-switcher {
+    margin-left: auto;
+    order: 2;
+  }
+
+  .vp-nav-toggle {
+    display: block;
+    order: 3;
+  }
+
   .vp-nav-links { display: none; }
 
   .vp-hero h1 { font-size: 2rem; }

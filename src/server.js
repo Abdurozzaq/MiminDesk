@@ -48,6 +48,7 @@ const ticketsRoutes = require('./modules/tickets/ticketsRoutes');
 const cannedRoutes = require('./modules/canned/cannedRoutes');
 const backupRoutes = require('./modules/backup/backupRoutes');
 const adminLogsRoutes = require('./modules/adminLogs/adminLogsRoutes');
+const updateRoutes = require('./modules/update/updateRoutes');
 const { initBackupScheduler } = require('./modules/backup/backupScheduler');
 const systemLogService = require('./modules/adminLogs/systemLogService');
 
@@ -58,6 +59,7 @@ app.use('/api/tickets', ticketsRoutes);
 app.use('/api/canned-responses', cannedRoutes);
 app.use('/api/backup', backupRoutes);
 app.use('/api/admin/logs', adminLogsRoutes);
+app.use('/api/update', updateRoutes);
 
 // 3. Frontend EJS Pages
 app.get('/wizard', (req, res) => {
@@ -164,6 +166,15 @@ app.get('/admin/config', (req, res) => {
         title: 'Enterprise Helpdesk | Admin - System Config',
         activeTab: 'config',
         pageScripts: ['/js/pages/admin-config.js']
+    });
+});
+
+app.get('/admin/update', (req, res) => {
+    renderPage(res, 'admin-update', {
+        layout: 'layouts/admin',
+        title: 'Enterprise Helpdesk | Admin - App Update',
+        activeTab: 'update',
+        pageScripts: ['/js/pages/admin-update.js']
     });
 });
 

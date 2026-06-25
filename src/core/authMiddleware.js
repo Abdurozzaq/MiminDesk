@@ -62,4 +62,11 @@ const checkPermission = (requiredPermission) => {
     };
 };
 
-module.exports = { authMiddleware, checkPermission };
+const checkSuperAdmin = (req, res, next) => {
+    if (!req.user?.Role || req.user.Role.name !== 'Super Admin') {
+        return res.status(403).json({ error: 'Only Super Admin can manage application updates.' });
+    }
+    next();
+};
+
+module.exports = { authMiddleware, checkPermission, checkSuperAdmin };

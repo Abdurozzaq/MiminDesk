@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>API Overview — Developer</title>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
-<body data-section="developer">
+<body data-section="developer" data-page-id="dev-api-overview">
   <nav class="vp-nav"><div class="vp-nav-inner">
     <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
     <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
     <div class="vp-nav-links">
-      <a class="vp-nav-link" href="../user/index.html">Pengguna</a>
+      <a class="vp-nav-link" href="../user/index.html" data-i18n="nav.user">Users</a>
       <a class="vp-nav-link active" href="index.html">Developer</a>
-      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+      <a class="vp-nav-link" href="../contributor/index.html" data-i18n="nav.contributor">Contributor</a>
     </div>
   </div></nav>
   <div class="vp-layout">
     <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
-    <main class="vp-content">
+    <main class="vp-content" id="vp-i18n-content">
       <h1>API Overview</h1>
       <p>Semua API routes diprefix <code>/api/</code>. Auth via JWT cookie <code>token</code> (httpOnly).</p>
 
@@ -65,6 +65,7 @@ curl -b cookies.txt "http://localhost:3000/api/tickets?page=1&limit=10"</code></
       <div class="vp-footer"><a href="deployment.html">← Deployment</a> · <a href="api-auth.html">Auth API →</a></div>
     </main>
   </div>
+  <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/docs.js"></script>
 </body>
 </html>

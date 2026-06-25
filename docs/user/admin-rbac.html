@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Role & Hak Akses — MiminDesk Docs</title>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
-<body data-section="user">
+<body data-section="user" data-page-id="user-admin-rbac">
   <nav class="vp-nav"><div class="vp-nav-inner">
     <a class="vp-nav-title" href="../index.html"><span class="vp-logo">MD</span> MiminDesk Docs</a>
     <button class="vp-nav-toggle" id="vp-sidebar-toggle">☰</button>
     <div class="vp-nav-links">
       <a class="vp-nav-link active" href="index.html">Pengguna</a>
-      <a class="vp-nav-link" href="../developer/index.html">Developer</a>
-      <a class="vp-nav-link" href="../contributor/index.html">Kontributor</a>
+      <a class="vp-nav-link" href="../developer/index.html" data-i18n="nav.developer">Developer</a>
+      <a class="vp-nav-link" href="../contributor/index.html" data-i18n="nav.contributor">Contributor</a>
     </div>
   </div></nav>
   <div class="vp-layout">
     <aside class="vp-sidebar" id="vp-sidebar"><nav id="vp-sidebar-nav"></nav></aside>
-    <main class="vp-content">
+    <main class="vp-content" id="vp-i18n-content">
       <h1>Role & Hak Akses (RBAC)</h1>
       <p>Halaman <code>/admin/rbac</code> menampilkan matrix permission per role. Edit matrix butuh permission <code>manage_roles</code>.</p>
 
@@ -61,6 +61,7 @@
       <div class="vp-footer"><a href="admin-departments.html">← Departemen</a> · <a href="admin-canned.html">Canned Response →</a></div>
     </main>
   </div>
+  <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/docs.js"></script>
 </body>
 </html>

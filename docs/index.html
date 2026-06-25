@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MiminDesk Documentation</title>
   <link rel="stylesheet" href="assets/css/docs.css">
 </head>
-<body>
+<body data-page-id="home">
   <nav class="vp-nav">
     <div class="vp-nav-inner">
       <a class="vp-nav-title" href="index.html">
@@ -14,14 +14,14 @@
         MiminDesk Docs
       </a>
       <div class="vp-nav-links">
-        <a class="vp-nav-link" href="user/index.html">Pengguna</a>
-        <a class="vp-nav-link" href="developer/index.html">Developer</a>
-        <a class="vp-nav-link" href="contributor/index.html">Kontributor</a>
+        <a class="vp-nav-link" href="user/index.html" data-i18n="nav.user">Users</a>
+        <a class="vp-nav-link" href="developer/index.html" data-i18n="nav.developer">Developer</a>
+        <a class="vp-nav-link" href="contributor/index.html" data-i18n="nav.contributor">Contributor</a>
       </div>
     </div>
   </nav>
 
-  <main class="vp-content-wide" style="max-width:960px;margin:0 auto;padding-top:calc(var(--vp-nav-height) + 48px);">
+  <main class="vp-content-wide" id="vp-i18n-content" style="max-width:960px;margin:0 auto;padding-top:calc(var(--vp-nav-height) + 48px);">
     <div class="vp-hero">
       <h1>MiminDesk Documentation</h1>
       <p>Sistem helpdesk enterprise self-hosted untuk manajemen tiket support. Pilih jalur dokumentasi sesuai peran Anda.</p>
@@ -85,5 +85,7 @@ http://localhost:3000</code></pre>
       MiminDesk Documentation &mdash; Support Ticket Management System v1.0.0
     </div>
   </main>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/docs.js"></script>
 </body>
 </html>
